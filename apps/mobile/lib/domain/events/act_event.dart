@@ -1,0 +1,205 @@
+/// The immutable record of something the user did.
+///
+/// Events are only ever appended. Corrections are new events
+/// (for example [WirdUncompleted] after [WirdCompleted]).
+library;
+
+import 'dart:convert';
+
+import '../shared/local_date.dart';
+
+/// Envelope shared by every event. The [payload] carries the typed body.
+class ActEvent {
+  const ActEvent({
+    required this.id,
+    required this.payload,
+    required this.occurredAt,
+    required this.recordedAt,
+    required this.localDate,
+    required this.deviceId,
+  });
+
+  /// UUID v7: time-ordered and globally unique, the merge key for sync.
+  final String id;
+  final EventPayload payload;
+
+  /// When the act happened, in UTC.
+  final DateTime occurredAt;
+
+  /// When this device wrote the event, in UTC.
+  final DateTime recordedAt;
+
+  /// The user's calendar day when the act happened, fixed at write time.
+  final LocalDate localDate;
+  final String deviceId;
+
+  String get type => payload.type;
+  int get version => payload.version;
+
+  Map<String, Object?> toJson() => {
+        'id': id,
+        'type': type,
+        'v': version,
+        'payload': payload.toJson(),
+        'occurredAt': occurredAt.toUtc().millisecondsSinceEpoch,
+        'recordedAt': recordedAt.toUtc().millisecondsSinceEpoch,
+        'localDate': localDate.toString(),
+        'deviceId': deviceId,
+      };
+
+  factory ActEvent.fromJson(Map<String, Object?> json) => ActEvent(
+        id: json['id']! as String,
+        payload: EventPayload.decode(
+          json['type']! as String,
+          (json['v'] as int?) ?? 1,
+          (json['payload']! as Map).cast<String, Object?>(),
+        ),
+        occurredAt: DateTime.fromMillisecondsSinceEpoch(
+            json['occurredAt']! as int,
+            isUtc: true),
+        recordedAt: DateTime.fromMillisecondsSinceEpoch(
+            json['recordedAt']! as int,
+            isUtc: true),
+        localDate: LocalDate.parse(json['localDate']! as String),
+        deviceId: json['deviceId']! as String,
+      );
+
+  String encode() => jsonEncode(toJson());
+
+  @override
+  bool operator ==(Object other) => other is ActEvent && other.id == id;
+
+  @override
+  int get hashCode => id.hashCode;
+}
+
+/// Typed body of an event. Add new kinds here and to [decode].
+sealed class EventPayload {
+  const EventPayload();
+
+  String get type;
+
+  /// Schema version of this payload. Bump it and add an upcaster in
+  /// [decode] when a payload's shape changes.
+  int get version => 1;
+
+  Map<String, Object?> toJson();
+
+  static EventPayload decode(String type, int version, Map<String, Object?> j) {
+    switch (type) {
+      case WirdCompleted.kType:
+        return WirdCompleted(wirdId: j['wirdId']! as String);
+      case WirdUncompleted.kType:
+        return WirdUncompleted(wirdId: j['wirdId']! as String);
+      case PageMemorized.kType:
+        return PageMemorized(page: j['page']! as int);
+      case PageReviewed.kType:
+        return PageReviewed(
+          page: j['page']! as int,
+          grade: ReviewGrade.values.byName(j['grade']! as String),
+          mistakes: (j['mistakes'] as int?) ?? 0,
+        );
+      case DhikrSessionCompleted.kType:
+        return DhikrSessionCompleted(
+          setId: j['setId']! as String,
+          count: j['count']! as int,
+        );
+      case ReadingLogged.kType:
+        return ReadingLogged(
+          bookId: j['bookId']! as String,
+          pages: j['pages']! as int,
+        );
+      default:
+        return UnknownPayload(type: type, raw: j);
+    }
+  }
+}
+
+/// A wird was done on the event's [ActEvent.localDate].
+final class WirdCompleted extends EventPayload {
+  const WirdCompleted({required this.wirdId});
+  static const kType = 'wird.completed';
+  final String wirdId;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'wirdId': wirdId};
+}
+
+/// Cancels a [WirdCompleted] for the same wird and day.
+final class WirdUncompleted extends EventPayload {
+  const WirdUncompleted({required this.wirdId});
+  static const kType = 'wird.uncompleted';
+  final String wirdId;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'wirdId': wirdId};
+}
+
+/// A mushaf page (1–604) was memorized for the first time.
+final class PageMemorized extends EventPayload {
+  const PageMemorized({required this.page});
+  static const kType = 'page.memorized';
+  final int page;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'page': page};
+}
+
+/// How well a page was recalled during a review.
+enum ReviewGrade { again, hard, good, easy }
+
+/// A memorized page was reviewed.
+final class PageReviewed extends EventPayload {
+  const PageReviewed({
+    required this.page,
+    required this.grade,
+    this.mistakes = 0,
+  });
+  static const kType = 'page.reviewed';
+  final int page;
+  final ReviewGrade grade;
+  final int mistakes;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() =>
+      {'page': page, 'grade': grade.name, 'mistakes': mistakes};
+}
+
+/// A dhikr set (for example the evening adhkar) was finished.
+final class DhikrSessionCompleted extends EventPayload {
+  const DhikrSessionCompleted({required this.setId, required this.count});
+  static const kType = 'dhikr.session';
+  final String setId;
+  final int count;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'setId': setId, 'count': count};
+}
+
+/// Pages read in a book.
+final class ReadingLogged extends EventPayload {
+  const ReadingLogged({required this.bookId, required this.pages});
+  static const kType = 'reading.logged';
+  final String bookId;
+  final int pages;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'bookId': bookId, 'pages': pages};
+}
+
+/// An event written by a newer app version. Kept as-is so it survives
+/// round trips and sync, and is ignored by projections that do not know it.
+final class UnknownPayload extends EventPayload {
+  const UnknownPayload({required this.type, required this.raw});
+  @override
+  final String type;
+  final Map<String, Object?> raw;
+  @override
+  Map<String, Object?> toJson() => raw;
+}

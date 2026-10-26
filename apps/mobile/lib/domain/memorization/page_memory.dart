@@ -1,0 +1,147 @@
+import 'dart:math' as math;
+
+import '../events/act_event.dart';
+import 'mushaf.dart';
+
+/// Memory state of one mushaf page, inspired by the FSRS model.
+class PageMemory {
+  const PageMemory({
+    required this.page,
+    required this.stabilityDays,
+    required this.lastReviewed,
+    required this.memorizedAt,
+    this.reviews = 0,
+    this.lapses = 0,
+  });
+
+  final int page;
+
+  /// Days until recall falls to 90%. Grows with each successful review.
+  final double stabilityDays;
+  final DateTime lastReviewed;
+  final DateTime memorizedAt;
+  final int reviews;
+  final int lapses;
+
+  static const _factor = 19 / 81;
+  static const _decay = -0.5;
+
+  /// Probability of recalling the page at [now]: 1 right after a review,
+  /// exactly 0.9 after [stabilityDays].
+  double retrievability(DateTime now) {
+    final days = math.max(0, now.difference(lastReviewed).inMinutes / 1440);
+    return math.pow(1 + _factor * days / stabilityDays, _decay).toDouble();
+  }
+
+  /// When recall is expected to drop to 90%.
+  DateTime get dueAt =>
+      lastReviewed.add(Duration(minutes: (stabilityDays * 1440).round()));
+
+  bool isDue(DateTime now) => !now.isBefore(dueAt);
+
+  /// Pages memorized within [days] are in near review (مراجعة قريبة).
+  bool isRecent(DateTime now, {int days = 30}) =>
+      now.difference(memorizedAt).inDays < days;
+}
+
+/// Turns page events into memory states. Pure: same events, same result.
+class MemoryModel {
+  const MemoryModel({this.initialStabilityDays = 1, this.minStabilityDays = 0.5});
+
+  final double initialStabilityDays;
+  final double minStabilityDays;
+
+  /// The state after a review graded [grade] at [at].
+  PageMemory review(PageMemory m, ReviewGrade grade, DateTime at) {
+    final r = m.retrievability(at);
+    // Reviewing a page that was closer to forgotten strengthens it more.
+    final s = switch (grade) {
+      ReviewGrade.again => math.max(minStabilityDays, m.stabilityDays * 0.3),
+      ReviewGrade.hard => m.stabilityDays * 1.2,
+      ReviewGrade.good => m.stabilityDays * (1.8 + 1.2 * (1 - r)),
+      ReviewGrade.easy => m.stabilityDays * (2.5 + 1.5 * (1 - r)),
+    };
+    return PageMemory(
+      page: m.page,
+      stabilityDays: s,
+      lastReviewed: at,
+      memorizedAt: m.memorizedAt,
+      reviews: m.reviews + 1,
+      lapses: m.lapses + (grade == ReviewGrade.again ? 1 : 0),
+    );
+  }
+
+  /// Maps a recitation result to a grade.
+  static ReviewGrade gradeFromMistakes(int mistakes, {int hesitations = 0}) {
+    if (mistakes >= 3) return ReviewGrade.again;
+    if (mistakes >= 1) return ReviewGrade.hard;
+    return hesitations == 0 ? ReviewGrade.easy : ReviewGrade.good;
+  }
+
+  /// Folds [events] (any order) into the current state of every page.
+  Map<int, PageMemory> replay(Iterable<ActEvent> events) {
+    final sorted = events.toList()
+      ..sort((a, b) => a.occurredAt.compareTo(b.occurredAt));
+    final pages = <int, PageMemory>{};
+    for (final e in sorted) {
+      switch (e.payload) {
+        case PageMemorized(:final page) when Mushaf.isValidPage(page):
+          pages[page] = PageMemory(
+            page: page,
+            stabilityDays: initialStabilityDays,
+            lastReviewed: e.occurredAt,
+            memorizedAt: e.occurredAt,
+          );
+        case PageReviewed(:final page, :final grade):
+          final m = pages[page];
+          if (m != null) pages[page] = review(m, grade, e.occurredAt);
+        default:
+          break;
+      }
+    }
+    return pages;
+  }
+}
+
+/// Today's memorization work, built like a traditional halaqa:
+/// new memorization, near review and far review.
+class ReviewPlan {
+  const ReviewPlan({required this.newPages, required this.near, required this.far});
+  final List<int> newPages;
+  final List<int> near;
+  final List<int> far;
+  int get total => newPages.length + near.length + far.length;
+}
+
+class ReviewPlanner {
+  const ReviewPlanner({this.newPerDay = 1, this.farCapacity = 10, this.nearWindowDays = 30});
+
+  final int newPerDay;
+
+  /// Most far-review pages to schedule in one day.
+  final int farCapacity;
+  final int nearWindowDays;
+
+  /// [nextNewPage] is the page the user is memorizing next, if any.
+  ReviewPlan plan(Map<int, PageMemory> memory, DateTime now, {int? nextNewPage}) {
+    final due = memory.values.where((m) => m.isDue(now)).toList()
+      ..sort((a, b) => a.retrievability(now).compareTo(b.retrievability(now)));
+    final near = [
+      for (final m in due)
+        if (m.isRecent(now, days: nearWindowDays)) m.page
+    ]..sort();
+    final far = [
+      for (final m in due)
+        if (!m.isRecent(now, days: nearWindowDays)) m.page
+    ].take(farCapacity).toList();
+    final newPages = <int>[];
+    if (nextNewPage != null) {
+      for (var p = nextNewPage;
+          newPages.length < newPerDay && Mushaf.isValidPage(p);
+          p++) {
+        if (!memory.containsKey(p)) newPages.add(p);
+      }
+    }
+    return ReviewPlan(newPages: newPages, near: near, far: far);
+  }
+}

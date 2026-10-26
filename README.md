@@ -1,0 +1,59 @@
+# أثر · Athar
+
+تطبيق لحياة المسلم: الأوراد المرتبطة بأوقات الصلاة، وحفظ القرآن ومراجعته، والتدبر، والقراءة، وتحليلات تقيس **الثبات** لا الكثرة.
+
+> «أحبُّ الأعمال إلى الله أدومُها وإن قلّ»
+
+A Muslim life companion: prayer‑anchored daily devotions (awrad), Quran memorization with spaced review, a reflection journal, reading tracking, and analytics that measure **consistency**, not volume. Offline‑first.
+
+## Repository layout
+
+```
+athar/
+├── apps/
+│   └── mobile/          Flutter app (Android + iOS), package id com.athar.app
+├── packages/
+│   └── quran-data/      Verified Quran text and mushaf metadata (planned)
+├── docs/
+│   ├── ARCHITECTURE.md  System design: event log, projections, sync
+│   └── adr/             Architecture decision records
+└── .github/workflows/   CI: analyze + test on every push
+```
+
+The sync API (`apps/api`) comes in a later phase. Phase 1 runs entirely on the device.
+
+## Getting started (mobile)
+
+Requirements: Flutter 3.47.x (stable), Dart 3.12+.
+
+```bash
+cd apps/mobile
+flutter pub get
+flutter test          # domain + widget tests
+flutter run           # on a connected device or emulator
+```
+
+Drift generates database code. After changing a table in `lib/data/db/`, regenerate it:
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+Generated `*.g.dart` files are committed, so a fresh clone builds without this step.
+
+## Status
+
+| Phase | Scope | State |
+|---|---|---|
+| 1 · Foundation | Event log, prayer times, awrad, consistency score, Today screen | done |
+| 1 · Mushaf | Mushaf map, spaced review engine, memorization plan | next |
+| 2 | Recitation, tadabbur journal, books, Friday review | planned |
+| 3 | Companions, halaqa dashboard, sync API, watch | planned |
+
+## Today screen
+
+<img src="docs/screenshots/today.png" width="320" alt="Today screen">
+
+## Content integrity
+
+Quran text and adhkar must come from verified sources (King Fahd Glorious Quran Printing Complex / Tanzil) with checksums, and be reviewed by a qualified reviewer before any release. Nothing in this repository generates or paraphrases Quran text or tafsir.

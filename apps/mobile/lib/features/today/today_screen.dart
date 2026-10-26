@@ -1,0 +1,373 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hijri/hijri_calendar.dart';
+
+import '../../app/providers.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/panel.dart';
+import '../../domain/awrad/wird.dart';
+import '../../domain/prayer/prayer_times.dart';
+import '../../l10n/gen/app_localizations.dart';
+import 'today_state.dart';
+
+class TodayScreen extends ConsumerWidget {
+  const TodayScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(todayStateProvider);
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: switch (state) {
+          AsyncData(:final value) => _TodayBody(state: value),
+          AsyncError(:final error) => Center(child: Text('$error', style: AppText.muted(13))),
+          _ => const Center(child: CircularProgressIndicator()),
+        },
+      ),
+    );
+  }
+}
+
+class _TodayBody extends ConsumerWidget {
+  const _TodayBody({required this.state});
+  final TodayState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final name = ref.watch(settingsRepositoryProvider).userName;
+    final greeting = state.now.hour < 12 ? l.greetingMorning : l.greetingEvening;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(hijriLabel(state.now), style: AppText.muted(12)),
+                  Text(
+                    name == null || name.isEmpty ? greeting : l.greetingWithName(greeting, name),
+                    style: AppText.display(22),
+                  ),
+                ],
+              ),
+            ),
+            IconButton.filledTonal(
+              tooltip: l.settings,
+              onPressed: () => context.push('/settings'),
+              style: IconButton.styleFrom(backgroundColor: AppColors.panel2),
+              icon: const Icon(Icons.tune_rounded, color: AppColors.text, size: 20),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        _PrayerStrip(day: state.day, now: state.now),
+        const SizedBox(height: 12),
+        _ConsistencyCard(state: state),
+        const SizedBox(height: 12),
+        _PlanCard(state: state),
+        const SizedBox(height: 12),
+        _AwradCard(state: state),
+      ],
+    );
+  }
+}
+
+const _hijriMonths = [
+  'محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
+  'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة',
+];
+
+/// e.g. "15 جمادى الأولى 1448 هـ" (Umm al-Qura).
+String hijriLabel(DateTime t) {
+  final h = HijriCalendar.fromDate(t);
+  return '${h.hDay} ${_hijriMonths[h.hMonth - 1]} ${h.hYear} هـ';
+}
+
+String prayerLabel(AppLocalizations l, PrayerName p) => switch (p) {
+      PrayerName.fajr || PrayerName.nextFajr => l.prayerFajr,
+      PrayerName.sunrise => l.prayerSunrise,
+      PrayerName.dhuhr => l.prayerDhuhr,
+      PrayerName.asr => l.prayerAsr,
+      PrayerName.maghrib => l.prayerMaghrib,
+      PrayerName.isha => l.prayerIsha,
+    };
+
+String _hm(DateTime t) {
+  final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
+  return '$h:${t.minute.toString().padLeft(2, '0')}';
+}
+
+String _countdown(Duration d) {
+  final m = math.max(0, d.inMinutes + 1);
+  return '${m ~/ 60}:${(m % 60).toString().padLeft(2, '0')}';
+}
+
+class _PrayerStrip extends StatelessWidget {
+  const _PrayerStrip({required this.day, required this.now});
+  final PrayerDay day;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final next = day.nextPrayer(now);
+    const five = [PrayerName.fajr, PrayerName.dhuhr, PrayerName.asr, PrayerName.maghrib, PrayerName.isha];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            for (final p in five)
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  decoration: BoxDecoration(
+                    color: p == next ? AppColors.dawn.withValues(alpha: 0.12) : null,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(children: [
+                    Text(prayerLabel(l, p),
+                        style: AppText.body(11.5, color: p == next ? AppColors.dawn : AppColors.muted)),
+                    Text(_hm(day[p]),
+                        style: AppText.body(12.5,
+                            w: FontWeight.w500,
+                            color: p == next
+                                ? AppColors.dawn
+                                : now.isAfter(day[p])
+                                    ? AppColors.muted
+                                    : AppColors.text)),
+                  ]),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          l.nextPrayerIn(prayerLabel(l, next), _countdown(day[next].difference(now))),
+          textAlign: TextAlign.center,
+          style: AppText.body(12.5, color: AppColors.dawn),
+        ),
+      ],
+    );
+  }
+}
+
+class _ConsistencyCard extends StatelessWidget {
+  const _ConsistencyCard({required this.state});
+  final TodayState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final r = state.report;
+    return Panel(
+      child: Row(children: [
+        SizedBox(
+          width: 96,
+          height: 96,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(end: r.score / 100),
+            duration: const Duration(milliseconds: 700),
+            curve: Curves.easeOutCubic,
+            builder: (_, v, _) => CustomPaint(
+              painter: _RingPainter(v),
+              child: Center(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text('${r.score}', style: AppText.display(28, w: FontWeight.w700)),
+                  Text(l.consistency, style: AppText.muted(10)),
+                ]),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.streakDays(r.streak), style: AppText.display(16)),
+            const SizedBox(height: 4),
+            Text(l.doneOfPlanned(state.doneCount, state.schedule.length), style: AppText.muted(13)),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter(this.value);
+  final double value;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final stroke = 8.0;
+    final arcRect = rect.deflate(stroke / 2);
+    canvas.drawArc(arcRect, 0, math.pi * 2, false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = stroke
+          ..color = const Color(0xFF232B55));
+    canvas.drawArc(arcRect, -math.pi / 2, math.pi * 2 * value, false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = stroke
+          ..strokeCap = StrokeCap.round
+          ..color = AppColors.dawn);
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) => old.value != value;
+}
+
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({required this.state});
+  final TodayState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final p = state.plan;
+    if (p.total == 0) {
+      return Panel(
+        title: l.memorizationPlan,
+        child: Row(children: [
+          Expanded(child: Text(l.planEmpty, style: AppText.muted(13))),
+          TextButton(onPressed: () => context.go('/mushaf'), child: Text(l.planStart)),
+        ]),
+      );
+    }
+    Widget cell(String label, List<int> pages) => Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(color: AppColors.panel2, borderRadius: BorderRadius.circular(14)),
+            child: Column(children: [
+              Text(label, style: AppText.muted(11)),
+              Text(pages.isEmpty
+                  ? '—'
+                  : pages.length == 1
+                      ? 'ص ${pages.first}'
+                      : l.pagesCount(pages.length),
+                  style: AppText.display(15)),
+            ]),
+          ),
+        );
+    return Panel(
+      title: l.memorizationPlan,
+      child: Row(children: [
+        cell(l.planNew, p.newPages),
+        const SizedBox(width: 8),
+        cell(l.planNear, p.near),
+        const SizedBox(width: 8),
+        cell(l.planFar, p.far),
+      ]),
+    );
+  }
+}
+
+String slotLabel(AppLocalizations l, PrayerAnchor a) {
+  if (a.prayer == PrayerName.nextFajr || (a.prayer == PrayerName.fajr && a.offsetMinutes < 0)) {
+    return l.slotBeforeFajr;
+  }
+  if (a.prayer == PrayerName.sunrise) return l.slotDuha;
+  return l.slotAfter(prayerLabel(l, a.prayer));
+}
+
+class _AwradCard extends ConsumerWidget {
+  const _AwradCard({required this.state});
+  final TodayState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final rows = <Widget>[];
+    String? slot;
+    for (final s in state.schedule) {
+      final label = slotLabel(l, s.wird.anchor);
+      if (label != slot) {
+        slot = label;
+        rows.add(Padding(
+          padding: const EdgeInsets.only(top: 10, bottom: 2),
+          child: Row(children: [
+            Text(label, style: AppText.muted(11.5)),
+            const SizedBox(width: 8),
+            const Expanded(child: Divider(height: 1)),
+          ]),
+        ));
+      }
+      rows.add(_WirdTile(item: s));
+    }
+    return Panel(
+      title: l.todayAwrad,
+      trailing: Text('${state.doneCount}/${state.schedule.length}', style: AppText.muted(12)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
+    );
+  }
+}
+
+class _WirdTile extends ConsumerWidget {
+  const _WirdTile({required this.item});
+  final ScheduledWird item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final done = item.done;
+    return Semantics(
+      checked: done,
+      button: true,
+      label: item.wird.title,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () async {
+          HapticFeedback.lightImpact();
+          final messenger = ScaffoldMessenger.of(context);
+          await ref.read(todayActionsProvider).setDone(item.wird, !done);
+          messenger
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(
+              duration: const Duration(seconds: 3),
+              content: Text(done ? l.wirdUndone : l.wirdDoneToast),
+              action: SnackBarAction(
+                label: l.undo,
+                onPressed: () => ref.read(todayActionsProvider).setDone(item.wird, done),
+              ),
+            ));
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
+          child: Row(children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              width: 24,
+              height: 24,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: done ? AppColors.sage : Colors.transparent,
+                border: Border.all(color: done ? AppColors.sage : AppColors.line, width: 2),
+              ),
+              child: done ? const Icon(Icons.check_rounded, size: 15, color: AppColors.surface) : null,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(item.wird.title,
+                    style: AppText.body(14.5, w: FontWeight.w500, color: done ? AppColors.muted : AppColors.text)
+                        .copyWith(decoration: done ? TextDecoration.lineThrough : null, decorationColor: AppColors.muted)),
+                if (item.wird.detail.isNotEmpty) Text(item.wird.detail, style: AppText.muted(12)),
+              ]),
+            ),
+            Text(_hm(item.at), style: AppText.muted(12)),
+          ]),
+        ),
+      ),
+    );
+  }
+}

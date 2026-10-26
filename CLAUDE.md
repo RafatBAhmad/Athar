@@ -1,0 +1,10 @@
+# Athar: working notes
+
+- Mobile app lives in `apps/mobile` (Flutter 3.47, Dart 3.13). Package id `com.athar.app`.
+- Read `docs/ARCHITECTURE.md` before changing data flow. The event log is append-only: never update or delete events; write a compensating event.
+- `lib/domain` is pure Dart (no Flutter imports, no I/O). Every rule there gets a unit test in `test/domain`.
+- Events carry the **worship day** (Fajr to next Fajr) as `localDate`, not the calendar day.
+- After editing a Drift table run `dart run build_runner build --delete-conflicting-outputs`; after editing `lib/l10n/*.arb` run `flutter gen-l10n`. Commit the generated files.
+- UI strings go in `lib/l10n/app_ar.arb` (template) and `app_en.arb`. Arabic is the default locale.
+- Never write or paraphrase Quran text, hadith or tafsir in code. Content comes from verified sources in `packages/quran-data`.
+- Widget tests that use Drift: dispose the tree, `pump(Duration.zero)`, then `tester.runAsync(db.close)`.

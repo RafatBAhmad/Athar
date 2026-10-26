@@ -1,0 +1,77 @@
+# Athar architecture
+
+Athar is offline‑first. Every act of worship the user records is an immutable **event** in a local append‑only log. Every screen reads **projections** computed from that log. Sync, analytics and new features all build on the same log.
+
+## Why an event log
+
+| Need | How the log serves it |
+|---|---|
+| Works with no network | The log lives in SQLite on the device; nothing waits on a server. |
+| Conflict‑free sync across devices | Events are only appended, never edited. Two devices merge by union on event id. |
+| Analytics that improve over time | A new insight (e.g. "your Thursday dip") is a new projection, computed retroactively over the user's whole history. |
+| Undo without data loss | Undo is a compensating event (`wird.uncompleted`), so history stays truthful. |
+| Privacy | The raw log never has to leave the device. Sync can be opt‑in and end‑to‑end encrypted later. |
+
+## Layers (apps/mobile/lib)
+
+```
+domain/     Pure Dart. No Flutter, no I/O. Fully unit-tested.
+  events/         Event envelope + typed payloads (sealed classes)
+  prayer/         Prayer times and prayer-anchored scheduling
+  awrad/          Wird definitions and their anchors
+  consistency/    Consistency score, streaks, lapse (فتور) detection
+  memorization/   Mushaf layout, page memory model, review planning
+data/       Persistence. Drift (SQLite) database, event store, settings.
+features/   Screens and their controllers (Riverpod).
+core/       Theme, clock, ids, shared widgets.
+```
+
+Dependencies point inward: `features → data → domain`. `domain` imports nothing from the other layers, which keeps the rules testable in milliseconds.
+
+## The event envelope
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | UUID v7 | Time‑ordered, globally unique; the merge key for sync. |
+| `type` | string | e.g. `wird.completed`, `page.reviewed`. Namespaced by feature. |
+| `payload` | JSON | Typed in Dart by a sealed class per type. |
+| `occurredAt` | UTC ms | When the act happened (may be back‑dated by the user). |
+| `recordedAt` | UTC ms | When the device wrote it. |
+| `localDate` | `YYYY-MM-DD` | The user's calendar day at the time, fixed at write. Days never shift when the user travels. |
+| `deviceId` | string | Origin device, for sync and debugging. |
+| `v` | int | Payload schema version, for upcasting old events. |
+
+Rules: events are never updated or deleted by app code. A schema change adds a new `v` and an upcaster; old events stay as written.
+
+## Prayer‑anchored time
+
+Awrad are scheduled relative to prayers, not clock times: *after Fajr*, *15 minutes after Asr*, *60 minutes before Fajr*. A `PrayerAnchor(prayer, offset)` resolves against the day's computed prayer times, so reminders move with the sun all year. Prayer times are computed on device (`adhan_dart`) from the user's coordinates and chosen calculation method.
+
+## Consistency, not volume
+
+The headline metric is a 0–100 **consistency score** over the last 30 days:
+
+- A day is **kept** when at least one wird was completed.
+- `score = 100 × (0.7 × keptRatio + 0.3 × completionRatio)`, both weighted toward recent days (half‑life 10 days).
+- A **lapse (فتور)** is a run of 3+ unkept days that follows a kept period. The app answers a lapse with a small re‑entry plan, never with blame.
+
+This rewards a small daily wird over a large irregular one, which is the product's founding principle.
+
+## Memorization model
+
+Each mushaf page has a memory state inspired by FSRS:
+
+- **Stability** `S` (days): the interval after which recall drops to 90%.
+- **Retrievability** `R(t) = (1 + 19/81 · t/S)^(-0.5)`, so `R(S) = 0.9`.
+- A review grades recall (again / hard / good / easy, derived from recitation mistakes) and updates `S`. Reviewing a page that was closer to forgotten earns a larger stability gain (spacing effect).
+- A page is due when `R` falls below 0.9, i.e. `S` days after its last review.
+- The mushaf map paints each page by its current `R`. The daily plan combines new memorization, near review (pages learned in the last 30 days) and far review (lowest `R` first, capped by daily capacity).
+
+## Content integrity
+
+Quran text comes only from verified sources with checksums (see `packages/quran-data`). The app never generates, paraphrases or "summarizes" Quran text or tafsir. AI features, when added, retrieve from licensed tafsir sources and cite them.
+
+## Later phases
+
+- **Sync API** (`apps/api`, NestJS + PostgreSQL): stores encrypted event batches per user; devices pull events they have not seen. Companions and halaqa features read only the projections a user explicitly shares.
+- **Call‑style alarms**: Android full‑screen intent notifications; iOS AlarmKit (iOS 26+). Both deep‑link to the target screen.
