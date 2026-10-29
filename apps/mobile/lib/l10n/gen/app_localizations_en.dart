@@ -273,9 +273,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markMemorized => 'I memorized it today';
 
   @override
-  String get startPlanHere => 'Start my plan here';
-
-  @override
   String recordJuzTitle(int juz) {
     return 'Do you already know Juz $juz?';
   }
@@ -705,7 +702,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Start with what you can keep up daily. You can change it later. Tap the bell to choose a reminder.';
 
   @override
-  String get onbMemoTitle => 'Have you memorized any Quran?';
+  String get onbMemoTitle => 'What do you know now?';
 
   @override
   String get onbMemoNone => 'Not yet';
@@ -729,4 +726,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbFinish => 'Start';
+
+  @override
+  String get planDirectionHint =>
+      'New memorization continues from the first page you have not memorized from this end';
+
+  @override
+  String newStartsAt(int page) {
+    return 'Your new memorization continues at page $page: it moves on from An-Nas or from Al-Fatiha';
+  }
+
+  @override
+  String get knewPageBefore => 'I already know this page';
+
+  @override
+  String get onbMemoDirTitle => 'Where do you start memorizing?';
+
+  @override
+  String get onbFromNas => 'From An-Nas';
+
+  @override
+  String get onbFromNasHint =>
+      'Juz \'Amma first, then backwards. The most common way';
+
+  @override
+  String get onbFromFatiha => 'From Al-Fatiha';
+
+  @override
+  String get onbFromFatihaHint => 'In mushaf order, from Al-Baqarah onwards';
+
+  @override
+  String get onbMemoNoneHintFwd =>
+      'We start with you from Al-Fatiha, a page a day';
+
+  @override
+  String get onbMemoJuz1 => 'I know Juz 1';
+
+  @override
+  String get onbMemoJuz1Hint =>
+      'We record it, schedule its review, and continue from Juz 2';
 }

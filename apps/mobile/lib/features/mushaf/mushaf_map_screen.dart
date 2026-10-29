@@ -28,6 +28,7 @@ class _MushafMapScreenState extends ConsumerState<MushafMapScreen> {
     final memory = ref.watch(pageMemoryProvider).value ?? const <int, PageMemory>{};
     final now = ref.watch(nowProvider).value ?? ref.watch(clockProvider)();
     final plan = ref.watch(memorizationSettingsProvider);
+    final next = nextNewPage(memory, plan.direction);
     final due = memory.values.where((m) => m.isDue(now)).length;
     return Scaffold(
       appBar: AppBar(
@@ -50,14 +51,14 @@ class _MushafMapScreenState extends ConsumerState<MushafMapScreen> {
             const SizedBox(width: 8),
             _Stat(label: l.statDue, value: '$due', unit: l.statPage),
             const SizedBox(width: 8),
-            _Stat(label: l.statNext, value: plan.nextPage == null ? '—' : '${plan.nextPage}', unit: ''),
+            _Stat(label: l.statNext, value: next == null ? '—' : '$next', unit: ''),
           ]),
           const SizedBox(height: 14),
           MushafMap(
             memory: memory,
             now: now,
             selected: _selected,
-            nextNew: plan.nextPage,
+            nextNew: next,
             onPage: (p) async {
               setState(() => _selected = p);
               await showPageSheet(context, p);
@@ -135,7 +136,6 @@ class _PageSheet extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final m = ref.watch(pageMemoryProvider).value?[page];
     final now = ref.watch(clockProvider)();
-    final plan = ref.watch(memorizationSettingsProvider);
     final names = Mushaf.surahNamesOn(page).join(' · ');
     return SafeArea(
       child: Padding(
@@ -177,16 +177,6 @@ class _PageSheet extends ConsumerWidget {
               },
               child: Text(l.openPage),
             ),
-            if (m == null && plan.nextPage != page) ...[
-              const SizedBox(height: 8),
-              OutlinedButton(
-                onPressed: () {
-                  ref.read(memorizationSettingsProvider.notifier).update(plan.copyWith(nextPage: page));
-                  Navigator.pop(context);
-                },
-                child: Text(l.startPlanHere),
-              ),
-            ],
           ],
         ),
       ),

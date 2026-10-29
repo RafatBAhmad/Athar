@@ -147,21 +147,10 @@ class MemorizationActions {
   LocalDate get _day => _ref.read(worshipDayProvider).date;
   EventStore get _store => _ref.read(eventStoreProvider);
 
-  /// A page memorized today as part of the plan. Moves the plan forward.
-  Future<void> memorizeNew(int page) async {
-    await _store.append(PageMemorized(page: page), day: _day);
-    final m = _ref.read(memorizationSettingsProvider);
-    final memory = _ref.read(pageMemoryProvider).value ?? const {};
-    var next = page + m.direction;
-    while (next >= 1 && next <= 604 && memory.containsKey(next)) {
-      next += m.direction;
-    }
-    if (m.nextPage == page || m.nextPage == null) {
-      await _ref.read(memorizationSettingsProvider.notifier).update(
-            m.copyWith(nextPage: next.clamp(1, 604)),
-          );
-    }
-  }
+  /// A page memorized today. The plan moves on by itself, because the next
+  /// page is the first unmemorized one from An-Nas or Al-Fatiha.
+  Future<void> memorizeNew(int page) =>
+      _store.append(PageMemorized(page: page), day: _day);
 
   /// Pages the user knew before the app (for example a whole juz).
   Future<void> recordKnown(Iterable<int> pages, PriorStrength strength) async {

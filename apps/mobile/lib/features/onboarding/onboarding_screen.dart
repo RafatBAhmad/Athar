@@ -12,7 +12,7 @@ import '../alarms/alarm_providers.dart';
 import '../alarms/alarm_sheet.dart';
 import '../today/today_screen.dart';
 
-enum _MemoStart { none, amma, more }
+enum _MemoStart { none, firstJuz, more }
 
 /// First launch: who you are, where you pray, which awrad, and where your
 /// memorization stands. Everything here can be changed later.
@@ -33,6 +33,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     for (final w in defaultAwrad) w.id: w.id.startsWith('adhkar') ? AlarmStyle.notification : AlarmStyle.none,
   };
   _MemoStart _memo = _MemoStart.none;
+
+  /// -1 from An-Nas, +1 from Al-Fatiha.
+  int _direction = -1;
   bool _saving = false;
 
   static const _steps = 4;
@@ -68,16 +71,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           wantsAlarm.contains(AlarmStyle.call) ? AlarmStyle.call : AlarmStyle.notification);
     }
 
-    final memo = ref.read(memorizationSettingsProvider.notifier);
-    switch (_memo) {
-      case _MemoStart.none:
-        await memo.update(ref.read(memorizationSettingsProvider).copyWith(nextPage: 604, direction: -1));
-      case _MemoStart.amma:
-        await ref.read(memorizationActionsProvider).recordKnown(Mushaf.pagesOf(30), PriorStrength.strong);
-        await memo.update(ref.read(memorizationSettingsProvider)
-            .copyWith(nextPage: Mushaf.juzStartPages[29] - 1, direction: -1));
-      case _MemoStart.more:
-        break;
+    await ref.read(memorizationSettingsProvider.notifier)
+        .update(ref.read(memorizationSettingsProvider).copyWith(direction: _direction));
+    if (_memo == _MemoStart.firstJuz) {
+      await ref.read(memorizationActionsProvider)
+          .recordKnown(Mushaf.pagesOf(_direction < 0 ? 30 : 1), PriorStrength.strong);
     }
     await settings.setOnboarded();
     if (mounted) context.go(_memo == _MemoStart.more ? '/mushaf' : '/today');
@@ -119,7 +117,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   onToggle: (id) => setState(() => _chosen.contains(id) ? _chosen.remove(id) : _chosen.add(id)),
                   onAlarm: (id, s) => setState(() => _alarms[id] = s),
                 ),
-                _MemoStep(value: _memo, onChanged: (m) => setState(() => _memo = m)),
+                _MemoStep(
+                  value: _memo,
+                  direction: _direction,
+                  onChanged: (m) => setState(() => _memo = m),
+                  onDirection: (d) => setState(() => _direction = d),
+                ),
               ],
             ),
           ),
@@ -261,15 +264,21 @@ class _AwradStep extends StatelessWidget {
 }
 
 class _MemoStep extends StatelessWidget {
-  const _MemoStep({required this.value, required this.onChanged});
+  const _MemoStep({
+    required this.value,
+    required this.direction,
+    required this.onChanged,
+    required this.onDirection,
+  });
   final _MemoStart value;
+  final int direction;
   final ValueChanged<_MemoStart> onChanged;
+  final ValueChanged<int> onDirection;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    Widget option(_MemoStart v, String title, String hint) {
-      final selected = v == value;
+    Widget option(bool selected, VoidCallback onTap, String title, String hint) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: Material(
@@ -280,7 +289,7 @@ class _MemoStep extends StatelessWidget {
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(16),
-            onTap: () => onChanged(v),
+            onTap: onTap,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(children: [
@@ -300,12 +309,23 @@ class _MemoStep extends StatelessWidget {
       );
     }
 
+    Widget start(_MemoStart v, String title, String hint) =>
+        option(v == value, () => onChanged(v), title, hint);
+    final back = direction < 0;
+
     return ListView(padding: const EdgeInsets.fromLTRB(24, 28, 24, 16), children: [
-      Text(l.onbMemoTitle, style: AppText.display(26)),
+      Text(l.onbMemoDirTitle, style: AppText.display(26)),
       const SizedBox(height: 16),
-      option(_MemoStart.none, l.onbMemoNone, l.onbMemoNoneHint),
-      option(_MemoStart.amma, l.onbMemoAmma, l.onbMemoAmmaHint),
-      option(_MemoStart.more, l.onbMemoMore, l.onbMemoMoreHint),
+      option(back, () => onDirection(-1), l.onbFromNas, l.onbFromNasHint),
+      option(!back, () => onDirection(1), l.onbFromFatiha, l.onbFromFatihaHint),
+      const SizedBox(height: 14),
+      Text(l.onbMemoTitle, style: AppText.display(20)),
+      const SizedBox(height: 12),
+      start(_MemoStart.none, l.onbMemoNone, back ? l.onbMemoNoneHint : l.onbMemoNoneHintFwd),
+      back
+          ? start(_MemoStart.firstJuz, l.onbMemoAmma, l.onbMemoAmmaHint)
+          : start(_MemoStart.firstJuz, l.onbMemoJuz1, l.onbMemoJuz1Hint),
+      start(_MemoStart.more, l.onbMemoMore, l.onbMemoMoreHint),
     ]);
   }
 }

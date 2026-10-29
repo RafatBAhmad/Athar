@@ -216,7 +216,9 @@ class _ActionBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final memory = ref.watch(pageMemoryProvider).value?[page];
+    final all = ref.watch(pageMemoryProvider).value ?? const <int, PageMemory>{};
+    final memory = all[page];
+    final next = nextNewPage(all, ref.watch(memorizationSettingsProvider).direction);
     final now = ref.watch(clockProvider)();
     final actions = ref.read(memorizationActionsProvider);
     final messenger = ScaffoldMessenger.of(context);
@@ -237,7 +239,7 @@ class _ActionBar extends ConsumerWidget {
         color: AppColors.panel,
         border: Border(top: BorderSide(color: AppColors.line)),
       ),
-      child: memory == null
+      child: memory == null && page == next
           ? FilledButton.icon(
               icon: const Icon(Icons.auto_awesome_rounded),
               label: Text(l.markMemorized),
@@ -249,6 +251,25 @@ class _ActionBar extends ConsumerWidget {
                   ..showSnackBar(SnackBar(content: Text(l.memorizedLogged)));
               },
             )
+          : memory == null
+          // New memorization only moves on from An-Nas or Al-Fatiha, so a page
+          // elsewhere can only be recorded as already known.
+          ? Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text(l.newStartsAt(next!), // this page is unmemorized, so next exists
+                  textAlign: TextAlign.center, style: AppText.muted(12.5)),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.history_edu_rounded),
+                label: Text(l.knewPageBefore),
+                onPressed: () async {
+                  HapticFeedback.mediumImpact();
+                  await actions.recordKnown([page], PriorStrength.medium);
+                  messenger
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(SnackBar(content: Text(l.memorizedLogged)));
+                },
+              ),
+            ])
           : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
                 Expanded(child: Text(l.howWasReview, style: AppText.muted(12.5))),

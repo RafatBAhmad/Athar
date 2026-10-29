@@ -518,12 +518,6 @@ abstract class AppLocalizations {
   /// **'حفظتها اليوم'**
   String get markMemorized;
 
-  /// No description provided for @startPlanHere.
-  ///
-  /// In ar, this message translates to:
-  /// **'ابدأ خطة الحفظ من هنا'**
-  String get startPlanHere;
-
   /// No description provided for @recordJuzTitle.
   ///
   /// In ar, this message translates to:
@@ -1205,7 +1199,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbMemoTitle.
   ///
   /// In ar, this message translates to:
-  /// **'هل تحفظ شيئاً من القرآن؟'**
+  /// **'وماذا تحفظ الآن؟'**
   String get onbMemoTitle;
 
   /// No description provided for @onbMemoNone.
@@ -1249,6 +1243,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ابدأ رحلتك'**
   String get onbFinish;
+
+  /// No description provided for @planDirectionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدأ الحفظ الجديد من أول صفحة لم تحفظها من هذا الطرف'**
+  String get planDirectionHint;
+
+  /// No description provided for @newStartsAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظك الجديد يبدأ من الصفحة {page}، فالحفظ يمضي من الناس أو من الفاتحة'**
+  String newStartsAt(int page);
+
+  /// No description provided for @knewPageBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحفظ هذه الصفحة من قبل'**
+  String get knewPageBefore;
+
+  /// No description provided for @onbMemoDirTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أين تبدأ الحفظ؟'**
+  String get onbMemoDirTitle;
+
+  /// No description provided for @onbFromNas.
+  ///
+  /// In ar, this message translates to:
+  /// **'من سورة الناس'**
+  String get onbFromNas;
+
+  /// No description provided for @onbFromNasHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزء عمّ أولاً ثم ما قبله، وهي الطريقة الأشيع'**
+  String get onbFromNasHint;
+
+  /// No description provided for @onbFromFatiha.
+  ///
+  /// In ar, this message translates to:
+  /// **'من سورة الفاتحة'**
+  String get onbFromFatiha;
+
+  /// No description provided for @onbFromFatihaHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'على ترتيب المصحف من البقرة فما بعدها'**
+  String get onbFromFatihaHint;
+
+  /// No description provided for @onbMemoNoneHintFwd.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبدأ معك من سورة الفاتحة، صفحة كل يوم'**
+  String get onbMemoNoneHintFwd;
+
+  /// No description provided for @onbMemoJuz1.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحفظ الجزء الأول'**
+  String get onbMemoJuz1;
+
+  /// No description provided for @onbMemoJuz1Hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسجله محفوظاً ونجدول مراجعته، ونكمل من الجزء الثاني'**
+  String get onbMemoJuz1Hint;
 }
 
 class _AppLocalizationsDelegate

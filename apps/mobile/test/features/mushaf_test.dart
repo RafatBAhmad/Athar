@@ -32,6 +32,20 @@ void main() {
     await app.dispose(tester);
   });
 
+  testWidgets('a page off the plan can only be recorded as known', (tester) async {
+    final app = await pumpAthar(tester, now: now);
+    push(tester, '/page/300');
+    await tester.pumpAndSettle();
+
+    expect(find.text('حفظتها اليوم'), findsNothing);
+    expect(find.textContaining('يبدأ من الصفحة 604'), findsOneWidget);
+    await tester.tap(find.text('أحفظ هذه الصفحة من قبل'));
+    await tester.pumpAndSettle();
+    expect(await app.eventTypes(tester), [PageMemorized.kType]);
+    expect(find.text('جيدة'), findsOneWidget); // now reviewable
+    await app.dispose(tester);
+  });
+
   testWidgets('hiding verses lets the reader test themselves', (tester) async {
     final app = await pumpAthar(tester, now: now);
     push(tester, '/page/1');

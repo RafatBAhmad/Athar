@@ -77,6 +77,7 @@ Each mushaf page has a memory state inspired by FSRS:
 - **Retrievability** `R(t) = (1 + 19/81 · t/S)^(-0.5)`, so `R(S) = 0.9`.
 - A review grades recall (again / hard / good / easy, derived from recitation mistakes) and updates `S`. Reviewing a page that was closer to forgotten earns a larger stability gain (spacing effect).
 - A page is due when `R` falls below 0.9, i.e. `S` days after its last review.
+- New memorization starts from one end of the mushaf only: An-Nas going back (Juz 'Amma first) or Al-Fatiha going forward. The next page is not stored; it is the first unmemorized page from that end, derived from the log. Pages elsewhere can only be recorded as known before.
 - The mushaf map paints each page by its current `R`. The daily plan combines new memorization, near review (pages learned in the last 30 days) and far review (lowest `R` first, capped by daily capacity).
 
 ## Reminders and call-style alarms

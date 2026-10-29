@@ -40,6 +40,27 @@ void main() {
     await app.dispose(tester);
   });
 
+  testWidgets('memorizing from Al-Fatiha with Juz 1 known continues at Juz 2', (tester) async {
+    final app = await pumpAthar(tester, now: now, onboarded: false);
+    for (final step in ['لنبدأ', 'التالي', 'التالي']) {
+      await tester.tap(find.text(step));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('أحفظ جزء عمّ'), findsOneWidget);
+    await tester.tap(find.text('من سورة الفاتحة'));
+    await tester.pumpAndSettle();
+    expect(find.text('أحفظ جزء عمّ'), findsNothing);
+    await tester.tap(find.text('أحفظ الجزء الأول'));
+    await tester.tap(find.text('ابدأ رحلتك'));
+    await tester.pumpAndSettle();
+
+    expect((await app.eventTypes(tester)).where((t) => t == PageMemorized.kType), hasLength(21));
+    await tester.tap(find.text('المصحف'));
+    await tester.pumpAndSettle();
+    expect(find.text('22'), findsOneWidget); // next page to memorize
+    await app.dispose(tester);
+  });
+
   testWidgets('choosing a call-style alarm schedules it and offers a preview', (tester) async {
     final app = await pumpAthar(tester, now: now);
     expect(app.alarms.current, isEmpty);

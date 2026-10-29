@@ -67,10 +67,10 @@ void main() {
       400: PageMemory(page: 400, stabilityDays: 30,
           lastReviewed: now.subtract(const Duration(days: 1)), memorizedAt: t0),
     };
-    final plan = const ReviewPlanner().plan(memory, now, nextNewPage: 299);
+    final plan = const ReviewPlanner().plan(memory, now);
     expect(plan.near, [300]);
     expect(plan.far, [10, 11]);
-    expect(plan.newPages, [299]);
+    expect(plan.newPages, [604]);
   });
 
   test('pages known before the app start with the given stability', () {
@@ -95,13 +95,36 @@ void main() {
     expect(plan.far.every((p) => p >= 582), isTrue);
   });
 
-  test('new pages follow the chosen direction and skip memorized ones', () {
-    final memory = {
-      603: PageMemory(page: 603, stabilityDays: 99, lastReviewed: t0, memorizedAt: t0),
-    };
-    final plan = const ReviewPlanner(newPerDay: 2)
-        .plan(memory, t0, nextNewPage: 604, direction: -1);
-    expect(plan.newPages, [604, 602]);
+  PageMemory known(int p) =>
+      PageMemory(page: p, stabilityDays: 99, lastReviewed: t0, memorizedAt: t0);
+
+  test('new pages start from An-Nas going back and skip memorized ones', () {
+    final memory = {604: known(604), 603: known(603), 601: known(601)};
+    final plan = const ReviewPlanner(newPerDay: 2).plan(memory, t0, direction: -1);
+    expect(plan.newPages, [602, 600]);
+    expect(nextNewPage(memory, -1), 602);
+  });
+
+  test('new pages start from Al-Fatiha going forward', () {
+    final memory = {for (final p in Mushaf.pagesOf(30)) p: known(p), 1: known(1)};
+    final plan = const ReviewPlanner(newPerDay: 3).plan(memory, t0, direction: 1);
+    expect(plan.newPages, [2, 3, 4]);
+    expect(nextNewPage(memory, 1), 2);
+  });
+
+  test('a pre-known juz in the chosen direction moves the start past it', () {
+    final amma = {for (final p in Mushaf.pagesOf(30)) p: known(p)};
+    expect(nextNewPage(amma, -1), Mushaf.juzStartPages[29] - 1);
+    final first = {for (final p in Mushaf.pagesOf(1)) p: known(p)};
+    expect(nextNewPage(first, 1), Mushaf.juzStartPages[1]);
+    expect(nextNewPage(first, -1), 604);
+  });
+
+  test('nothing new once the whole mushaf is memorized', () {
+    final all = {for (var p = 1; p <= Mushaf.pageCount; p++) p: known(p)};
+    expect(nextNewPage(all, -1), isNull);
+    expect(nextNewPage(all, 1), isNull);
+    expect(const ReviewPlanner().plan(all, t0).newPages, isEmpty);
   });
 
   test('grades follow recitation mistakes', () {

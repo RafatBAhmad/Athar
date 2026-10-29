@@ -159,7 +159,6 @@
   "notMemorized": "لم تُحفظ بعد.",
   "openPage": "افتح الصفحة",
   "markMemorized": "حفظتها اليوم",
-  "startPlanHere": "ابدأ خطة الحفظ من هنا",
   "recordJuzTitle": "هل تحفظ الجزء {juz} من قبل؟",
   "@recordJuzTitle": {
     "placeholders": {
@@ -421,12 +420,30 @@
   "onbCity": "مدينتك، لحساب أوقات الصلاة",
   "onbAwradTitle": "اختر أورادك",
   "onbAwradBody": "ابدأ بالقليل الذي تستطيع المداومة عليه. يمكنك التعديل لاحقاً. المس الجرس لاختيار التنبيه.",
-  "onbMemoTitle": "هل تحفظ شيئاً من القرآن؟",
+  "onbMemoTitle": "وماذا تحفظ الآن؟",
   "onbMemoNone": "لم أبدأ بعد",
   "onbMemoNoneHint": "نبدأ معك من سورة الناس، صفحة كل يوم",
   "onbMemoAmma": "أحفظ جزء عمّ",
   "onbMemoAmmaHint": "نسجله محفوظاً ونجدول مراجعته، ونكمل من جزء تبارك",
   "onbMemoMore": "أحفظ أكثر",
   "onbMemoMoreHint": "سجّل ما تحفظه جزءاً جزءاً من خريطة المصحف",
-  "onbFinish": "ابدأ رحلتك"
+  "onbFinish": "ابدأ رحلتك",
+  "planDirectionHint": "يبدأ الحفظ الجديد من أول صفحة لم تحفظها من هذا الطرف",
+  "newStartsAt": "حفظك الجديد يبدأ من الصفحة {page}، فالحفظ يمضي من الناس أو من الفاتحة",
+  "@newStartsAt": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "knewPageBefore": "أحفظ هذه الصفحة من قبل",
+  "onbMemoDirTitle": "من أين تبدأ الحفظ؟",
+  "onbFromNas": "من سورة الناس",
+  "onbFromNasHint": "جزء عمّ أولاً ثم ما قبله، وهي الطريقة الأشيع",
+  "onbFromFatiha": "من سورة الفاتحة",
+  "onbFromFatihaHint": "على ترتيب المصحف من البقرة فما بعدها",
+  "onbMemoNoneHintFwd": "نبدأ معك من سورة الفاتحة، صفحة كل يوم",
+  "onbMemoJuz1": "أحفظ الجزء الأول",
+  "onbMemoJuz1Hint": "نسجله محفوظاً ونجدول مراجعته، ونكمل من الجزء الثاني"
 }

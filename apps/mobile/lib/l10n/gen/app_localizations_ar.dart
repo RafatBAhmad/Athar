@@ -281,9 +281,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get markMemorized => 'حفظتها اليوم';
 
   @override
-  String get startPlanHere => 'ابدأ خطة الحفظ من هنا';
-
-  @override
   String recordJuzTitle(int juz) {
     return 'هل تحفظ الجزء $juz من قبل؟';
   }
@@ -723,7 +720,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'ابدأ بالقليل الذي تستطيع المداومة عليه. يمكنك التعديل لاحقاً. المس الجرس لاختيار التنبيه.';
 
   @override
-  String get onbMemoTitle => 'هل تحفظ شيئاً من القرآن؟';
+  String get onbMemoTitle => 'وماذا تحفظ الآن؟';
 
   @override
   String get onbMemoNone => 'لم أبدأ بعد';
@@ -746,4 +743,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onbFinish => 'ابدأ رحلتك';
+
+  @override
+  String get planDirectionHint =>
+      'يبدأ الحفظ الجديد من أول صفحة لم تحفظها من هذا الطرف';
+
+  @override
+  String newStartsAt(int page) {
+    return 'حفظك الجديد يبدأ من الصفحة $page، فالحفظ يمضي من الناس أو من الفاتحة';
+  }
+
+  @override
+  String get knewPageBefore => 'أحفظ هذه الصفحة من قبل';
+
+  @override
+  String get onbMemoDirTitle => 'من أين تبدأ الحفظ؟';
+
+  @override
+  String get onbFromNas => 'من سورة الناس';
+
+  @override
+  String get onbFromNasHint => 'جزء عمّ أولاً ثم ما قبله، وهي الطريقة الأشيع';
+
+  @override
+  String get onbFromFatiha => 'من سورة الفاتحة';
+
+  @override
+  String get onbFromFatihaHint => 'على ترتيب المصحف من البقرة فما بعدها';
+
+  @override
+  String get onbMemoNoneHintFwd => 'نبدأ معك من سورة الفاتحة، صفحة كل يوم';
+
+  @override
+  String get onbMemoJuz1 => 'أحفظ الجزء الأول';
+
+  @override
+  String get onbMemoJuz1Hint =>
+      'نسجله محفوظاً ونجدول مراجعته، ونكمل من الجزء الثاني';
 }

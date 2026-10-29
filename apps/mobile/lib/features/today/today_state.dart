@@ -82,7 +82,7 @@ TodayState buildTodayState({
     schedule: scheduleDay(awrad, day, done[day.date] ?? const {}),
     report: report,
     plan: ReviewPlanner(newPerDay: memorization.pagesPerDay)
-        .plan(memory, now, nextNewPage: memorization.nextPage, direction: memorization.direction),
+        .plan(memory, now, direction: memorization.direction),
   );
 }
 

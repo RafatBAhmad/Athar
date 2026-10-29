@@ -129,10 +129,9 @@ class ReviewPlanner {
   final int farCapacity;
   final int nearWindowDays;
 
-  /// [nextNewPage] is the page the user is memorizing next, if any;
-  /// [direction] is +1 (towards An-Nas) or -1 (towards Al-Fatiha).
-  ReviewPlan plan(Map<int, PageMemory> memory, DateTime now,
-      {int? nextNewPage, int direction = 1}) {
+  /// New pages continue from the first unmemorized page in [direction]:
+  /// -1 starts at An-Nas and moves towards Al-Fatiha, +1 the reverse.
+  ReviewPlan plan(Map<int, PageMemory> memory, DateTime now, {int direction = -1}) {
     final due = memory.values.where((m) => m.isDue(now)).toList()
       ..sort((a, b) => a.retrievability(now).compareTo(b.retrievability(now)));
     final near = [
@@ -144,13 +143,24 @@ class ReviewPlanner {
         if (!m.isRecent(now, days: nearWindowDays)) m.page
     ].take(farCapacity).toList();
     final newPages = <int>[];
-    if (nextNewPage != null) {
-      for (var p = nextNewPage;
-          newPages.length < newPerDay && Mushaf.isValidPage(p);
-          p += direction) {
-        if (!memory.containsKey(p)) newPages.add(p);
-      }
+    for (var p = memorizationStart(direction);
+        newPages.length < newPerDay && Mushaf.isValidPage(p);
+        p += direction) {
+      if (!memory.containsKey(p)) newPages.add(p);
     }
     return ReviewPlan(newPages: newPages, near: near, far: far);
   }
+}
+
+/// Memorization starts from one end of the mushaf only: An-Nas (page 604)
+/// going back, or Al-Fatiha (page 1) going forward.
+int memorizationStart(int direction) => direction < 0 ? Mushaf.pageCount : 1;
+
+/// The next page to memorize: the first page not yet memorized, counting
+/// from the start of [direction]. Null once the whole mushaf is memorized.
+int? nextNewPage(Map<int, PageMemory> memory, int direction) {
+  for (var p = memorizationStart(direction); Mushaf.isValidPage(p); p += direction) {
+    if (!memory.containsKey(p)) return p;
+  }
+  return null;
 }
