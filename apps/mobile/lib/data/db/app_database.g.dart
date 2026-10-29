@@ -608,6 +608,16 @@ class $AwradTable extends Awrad with TableInfo<$AwradTable, WirdRow> {
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _alarmMeta = const VerificationMeta('alarm');
+  @override
+  late final GeneratedColumn<String> alarm = GeneratedColumn<String>(
+    'alarm',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('none'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -618,6 +628,7 @@ class $AwradTable extends Awrad with TableInfo<$AwradTable, WirdRow> {
     kind,
     sortOrder,
     archived,
+    alarm,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -690,6 +701,12 @@ class $AwradTable extends Awrad with TableInfo<$AwradTable, WirdRow> {
         archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta),
       );
     }
+    if (data.containsKey('alarm')) {
+      context.handle(
+        _alarmMeta,
+        alarm.isAcceptableOrUnknown(data['alarm']!, _alarmMeta),
+      );
+    }
     return context;
   }
 
@@ -731,6 +748,10 @@ class $AwradTable extends Awrad with TableInfo<$AwradTable, WirdRow> {
         DriftSqlType.bool,
         data['${effectivePrefix}archived'],
       )!,
+      alarm: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}alarm'],
+      )!,
     );
   }
 
@@ -749,6 +770,9 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
   final String kind;
   final int sortOrder;
   final bool archived;
+
+  /// [AlarmStyle] name. Added in schema 2.
+  final String alarm;
   const WirdRow({
     required this.id,
     required this.title,
@@ -758,6 +782,7 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
     required this.kind,
     required this.sortOrder,
     required this.archived,
+    required this.alarm,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -770,6 +795,7 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
     map['kind'] = Variable<String>(kind);
     map['sort_order'] = Variable<int>(sortOrder);
     map['archived'] = Variable<bool>(archived);
+    map['alarm'] = Variable<String>(alarm);
     return map;
   }
 
@@ -783,6 +809,7 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
       kind: Value(kind),
       sortOrder: Value(sortOrder),
       archived: Value(archived),
+      alarm: Value(alarm),
     );
   }
 
@@ -800,6 +827,7 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
       kind: serializer.fromJson<String>(json['kind']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
       archived: serializer.fromJson<bool>(json['archived']),
+      alarm: serializer.fromJson<String>(json['alarm']),
     );
   }
   @override
@@ -814,6 +842,7 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
       'kind': serializer.toJson<String>(kind),
       'sortOrder': serializer.toJson<int>(sortOrder),
       'archived': serializer.toJson<bool>(archived),
+      'alarm': serializer.toJson<String>(alarm),
     };
   }
 
@@ -826,6 +855,7 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
     String? kind,
     int? sortOrder,
     bool? archived,
+    String? alarm,
   }) => WirdRow(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -835,6 +865,7 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
     kind: kind ?? this.kind,
     sortOrder: sortOrder ?? this.sortOrder,
     archived: archived ?? this.archived,
+    alarm: alarm ?? this.alarm,
   );
   WirdRow copyWithCompanion(AwradCompanion data) {
     return WirdRow(
@@ -850,6 +881,7 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
       kind: data.kind.present ? data.kind.value : this.kind,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
       archived: data.archived.present ? data.archived.value : this.archived,
+      alarm: data.alarm.present ? data.alarm.value : this.alarm,
     );
   }
 
@@ -863,7 +895,8 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
           ..write('anchorOffset: $anchorOffset, ')
           ..write('kind: $kind, ')
           ..write('sortOrder: $sortOrder, ')
-          ..write('archived: $archived')
+          ..write('archived: $archived, ')
+          ..write('alarm: $alarm')
           ..write(')'))
         .toString();
   }
@@ -878,6 +911,7 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
     kind,
     sortOrder,
     archived,
+    alarm,
   );
   @override
   bool operator ==(Object other) =>
@@ -890,7 +924,8 @@ class WirdRow extends DataClass implements Insertable<WirdRow> {
           other.anchorOffset == this.anchorOffset &&
           other.kind == this.kind &&
           other.sortOrder == this.sortOrder &&
-          other.archived == this.archived);
+          other.archived == this.archived &&
+          other.alarm == this.alarm);
 }
 
 class AwradCompanion extends UpdateCompanion<WirdRow> {
@@ -902,6 +937,7 @@ class AwradCompanion extends UpdateCompanion<WirdRow> {
   final Value<String> kind;
   final Value<int> sortOrder;
   final Value<bool> archived;
+  final Value<String> alarm;
   final Value<int> rowid;
   const AwradCompanion({
     this.id = const Value.absent(),
@@ -912,6 +948,7 @@ class AwradCompanion extends UpdateCompanion<WirdRow> {
     this.kind = const Value.absent(),
     this.sortOrder = const Value.absent(),
     this.archived = const Value.absent(),
+    this.alarm = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AwradCompanion.insert({
@@ -923,6 +960,7 @@ class AwradCompanion extends UpdateCompanion<WirdRow> {
     required String kind,
     this.sortOrder = const Value.absent(),
     this.archived = const Value.absent(),
+    this.alarm = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        title = Value(title),
@@ -937,6 +975,7 @@ class AwradCompanion extends UpdateCompanion<WirdRow> {
     Expression<String>? kind,
     Expression<int>? sortOrder,
     Expression<bool>? archived,
+    Expression<String>? alarm,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -948,6 +987,7 @@ class AwradCompanion extends UpdateCompanion<WirdRow> {
       if (kind != null) 'kind': kind,
       if (sortOrder != null) 'sort_order': sortOrder,
       if (archived != null) 'archived': archived,
+      if (alarm != null) 'alarm': alarm,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -961,6 +1001,7 @@ class AwradCompanion extends UpdateCompanion<WirdRow> {
     Value<String>? kind,
     Value<int>? sortOrder,
     Value<bool>? archived,
+    Value<String>? alarm,
     Value<int>? rowid,
   }) {
     return AwradCompanion(
@@ -972,6 +1013,7 @@ class AwradCompanion extends UpdateCompanion<WirdRow> {
       kind: kind ?? this.kind,
       sortOrder: sortOrder ?? this.sortOrder,
       archived: archived ?? this.archived,
+      alarm: alarm ?? this.alarm,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1003,6 +1045,9 @@ class AwradCompanion extends UpdateCompanion<WirdRow> {
     if (archived.present) {
       map['archived'] = Variable<bool>(archived.value);
     }
+    if (alarm.present) {
+      map['alarm'] = Variable<String>(alarm.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1020,6 +1065,7 @@ class AwradCompanion extends UpdateCompanion<WirdRow> {
           ..write('kind: $kind, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('archived: $archived, ')
+          ..write('alarm: $alarm, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1309,6 +1355,7 @@ typedef $$AwradTableCreateCompanionBuilder = AwradCompanion Function({
   required String kind,
   Value<int> sortOrder,
   Value<bool> archived,
+  Value<String> alarm,
   Value<int> rowid,
 });
 typedef $$AwradTableUpdateCompanionBuilder = AwradCompanion Function({
@@ -1320,6 +1367,7 @@ typedef $$AwradTableUpdateCompanionBuilder = AwradCompanion Function({
   Value<String> kind,
   Value<int> sortOrder,
   Value<bool> archived,
+  Value<String> alarm,
   Value<int> rowid,
 });
 
@@ -1368,6 +1416,11 @@ class $$AwradTableFilterComposer extends Composer<_$AppDatabase, $AwradTable> {
 
   ColumnFilters<bool> get archived => $composableBuilder(
     column: $table.archived,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get alarm => $composableBuilder(
+    column: $table.alarm,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1420,6 +1473,11 @@ class $$AwradTableOrderingComposer
     column: $table.archived,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get alarm => $composableBuilder(
+    column: $table.alarm,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AwradTableAnnotationComposer
@@ -1458,6 +1516,9 @@ class $$AwradTableAnnotationComposer
 
   GeneratedColumn<bool> get archived =>
       $composableBuilder(column: $table.archived, builder: (column) => column);
+
+  GeneratedColumn<String> get alarm =>
+      $composableBuilder(column: $table.alarm, builder: (column) => column);
 }
 
 class $$AwradTableTableManager
@@ -1496,6 +1557,7 @@ class $$AwradTableTableManager
                 Value<String> kind = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
+                Value<String> alarm = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AwradCompanion(
                 id: id,
@@ -1506,6 +1568,7 @@ class $$AwradTableTableManager
                 kind: kind,
                 sortOrder: sortOrder,
                 archived: archived,
+                alarm: alarm,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -1518,6 +1581,7 @@ class $$AwradTableTableManager
                 required String kind,
                 Value<int> sortOrder = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
+                Value<String> alarm = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AwradCompanion.insert(
                 id: id,
@@ -1528,6 +1592,7 @@ class $$AwradTableTableManager
                 kind: kind,
                 sortOrder: sortOrder,
                 archived: archived,
+                alarm: alarm,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

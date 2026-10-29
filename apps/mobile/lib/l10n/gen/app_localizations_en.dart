@@ -600,4 +600,133 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get alarmTitle => 'Reminder';
+
+  @override
+  String get alarmNone => 'No reminder';
+
+  @override
+  String get alarmNotification => 'Notification';
+
+  @override
+  String get alarmNotificationHint =>
+      'A normal notification at the wird\'s time';
+
+  @override
+  String get alarmCall => 'Call-style alarm';
+
+  @override
+  String get alarmCallHint =>
+      'Rings full screen even when locked; answering opens the wird';
+
+  @override
+  String get alarmPreview => 'Try it now';
+
+  @override
+  String get alarmPreviewSent =>
+      'Arriving in 5 seconds. Lock the screen to see it';
+
+  @override
+  String get alarmDenied =>
+      'Notifications are off. Enable them in the phone\'s settings';
+
+  @override
+  String alarmBody(String title) {
+    return 'Time for $title';
+  }
+
+  @override
+  String get callKicker => 'Athar · wird alarm';
+
+  @override
+  String get callAnswer => 'Answer';
+
+  @override
+  String get callLater => 'Later';
+
+  @override
+  String get callSnoozed => 'Reminding you in 10 minutes';
+
+  @override
+  String get focusKicker => 'Time for';
+
+  @override
+  String get focusDone => 'Done';
+
+  @override
+  String get focusOpenReview => 'Open the review page';
+
+  @override
+  String get focusOpenMushaf => 'Open the mushaf';
+
+  @override
+  String get focusBack => 'Not now';
+
+  @override
+  String get welcomeTagline => 'A small wird every day leaves a great trace.';
+
+  @override
+  String get welcomePoint1 =>
+      'Awrad tied to prayer times, moving with them all year';
+
+  @override
+  String get welcomePoint2 =>
+      'A live map of your memorization that shows what needs review';
+
+  @override
+  String get welcomePoint3 =>
+      'Insights that measure consistency and help you return after a lapse';
+
+  @override
+  String get welcomeStart => 'Let\'s begin';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get onbAboutYou => 'About you';
+
+  @override
+  String get onbNameHint => 'Your name (optional)';
+
+  @override
+  String get onbCity => 'Your city, for prayer times';
+
+  @override
+  String get onbAwradTitle => 'Choose your awrad';
+
+  @override
+  String get onbAwradBody =>
+      'Start with what you can keep up daily. You can change it later. Tap the bell to choose a reminder.';
+
+  @override
+  String get onbMemoTitle => 'Have you memorized any Quran?';
+
+  @override
+  String get onbMemoNone => 'Not yet';
+
+  @override
+  String get onbMemoNoneHint => 'We start with you from An-Nas, a page a day';
+
+  @override
+  String get onbMemoAmma => 'I know Juz \'Amma';
+
+  @override
+  String get onbMemoAmmaHint =>
+      'We record it, schedule its review, and continue from Juz Tabarak';
+
+  @override
+  String get onbMemoMore => 'I know more';
+
+  @override
+  String get onbMemoMoreHint =>
+      'Record what you know juz by juz on the mushaf map';
+
+  @override
+  String get onbFinish => 'Start';
 }

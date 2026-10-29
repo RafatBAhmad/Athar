@@ -23,6 +23,12 @@ class AwradRepository {
     await _db.batch((b) => b.insertAll(_db.awrad, defaultAwrad.map(_toRow)));
   }
 
+  /// Every wird, archived ones included (for onboarding and editing).
+  Future<List<Wird>> all() async {
+    final rows = await (_db.select(_db.awrad)..orderBy([(w) => OrderingTerm.asc(w.sortOrder)])).get();
+    return rows.map(_fromRow).toList();
+  }
+
   Future<void> save(Wird w) =>
       _db.into(_db.awrad).insertOnConflictUpdate(_toRow(w));
 
@@ -35,6 +41,7 @@ class AwradRepository {
         kind: w.kind.name,
         sortOrder: Value(w.order),
         archived: Value(w.archived),
+        alarm: Value(w.alarm.name),
       );
 
   static Wird _fromRow(WirdRow r) => Wird(
@@ -45,5 +52,6 @@ class AwradRepository {
         kind: WirdKind.values.byName(r.kind),
         order: r.sortOrder,
         archived: r.archived,
+        alarm: AlarmStyle.values.asNameMap()[r.alarm] ?? AlarmStyle.none,
       );
 }

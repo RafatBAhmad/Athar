@@ -1,58 +1,79 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/alarms/incoming_call_screen.dart';
+import '../features/alarms/wird_focus_screen.dart';
 import '../features/insights/insights_screen.dart';
 import '../features/mushaf/mushaf_map_screen.dart';
 import '../features/mushaf/mushaf_reader_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/today/today_screen.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'providers.dart';
 
-/// Routes. Deep links from call-style alarms will land on these paths.
-GoRouter buildRouter() => GoRouter(
-      initialLocation: '/today',
-      routes: [
-        StatefulShellRoute.indexedStack(
-          builder: (context, state, shell) => HomeShell(shell: shell),
-          branches: [
-            StatefulShellBranch(routes: [
-              GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(path: '/mushaf', builder: (_, _) => const MushafMapScreen()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(
-                path: '/tadabbur',
-                builder: (context, _) => ComingSoonScreen(
-                  title: AppLocalizations.of(context).tabTadabbur,
-                  description: AppLocalizations.of(context).comingSoonTadabbur,
-                  icon: Icons.edit_note_rounded,
-                ),
+/// Where the app opens. `main` overrides it when a reminder launched the app.
+final initialLocationProvider = Provider<String>((ref) => '/today');
+
+/// The app's routes. Reminders deep-link to `/call/:wird` and `/wird/:wird`.
+final routerProvider = Provider<GoRouter>((ref) {
+  // Read, not watched: the router must survive settings changes.
+  final settings = ref.read(settingsRepositoryProvider);
+  return GoRouter(
+    initialLocation: ref.watch(initialLocationProvider),
+    redirect: (context, state) {
+      final onWelcome = state.matchedLocation == '/welcome';
+      if (!settings.onboarded && !onWelcome) return '/welcome';
+      if (settings.onboarded && onWelcome) return '/today';
+      return null;
+    },
+    routes: [
+      GoRoute(path: '/welcome', builder: (_, _) => const OnboardingScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => HomeShell(shell: shell),
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: '/mushaf', builder: (_, _) => const MushafMapScreen()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/tadabbur',
+              builder: (context, _) => ComingSoonScreen(
+                title: AppLocalizations.of(context).tabTadabbur,
+                description: AppLocalizations.of(context).comingSoonTadabbur,
+                icon: Icons.edit_note_rounded,
               ),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(
-                path: '/books',
-                builder: (context, _) => ComingSoonScreen(
-                  title: AppLocalizations.of(context).tabBooks,
-                  description: AppLocalizations.of(context).comingSoonBooks,
-                  icon: Icons.local_library_rounded,
-                ),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/books',
+              builder: (context, _) => ComingSoonScreen(
+                title: AppLocalizations.of(context).tabBooks,
+                description: AppLocalizations.of(context).comingSoonBooks,
+                icon: Icons.local_library_rounded,
               ),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(path: '/insights', builder: (_, _) => const InsightsScreen()),
-            ]),
-          ],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: '/insights', builder: (_, _) => const InsightsScreen()),
+          ]),
+        ],
+      ),
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+      GoRoute(
+        path: '/page/:page',
+        builder: (_, state) => MushafReaderScreen(
+          initialPage: (int.tryParse(state.pathParameters['page']!) ?? 1).clamp(1, 604),
         ),
-        GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
-        GoRoute(
-          path: '/page/:page',
-          builder: (_, state) => MushafReaderScreen(
-            initialPage: (int.tryParse(state.pathParameters['page']!) ?? 1).clamp(1, 604),
-          ),
-        ),
-      ],
-    );
+      ),
+      GoRoute(path: '/call/:wird', builder: (_, state) => IncomingCallScreen(wirdId: state.pathParameters['wird']!)),
+      GoRoute(path: '/wird/:wird', builder: (_, state) => WirdFocusScreen(wirdId: state.pathParameters['wird']!)),
+    ],
+  );
+});

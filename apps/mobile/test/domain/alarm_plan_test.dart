@@ -1,0 +1,59 @@
+import 'package:athar/domain/alarms/alarm_plan.dart';
+import 'package:athar/domain/awrad/wird.dart';
+import 'package:athar/domain/prayer/prayer_times.dart';
+import 'package:athar/domain/shared/local_date.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const calc = PrayerCalculator(PrayerSettings(latitude: 31.7683, longitude: 35.2137));
+  const offset = Duration(hours: 2);
+  const today = LocalDate(2026, 11, 2);
+  final days = [calc.compute(today, utcOffset: offset), calc.compute(today.addDays(1), utcOffset: offset)];
+  final awrad = [
+    for (final w in defaultAwrad)
+      w.id == 'adhkar-masa'
+          ? w.copyWith(alarm: AlarmStyle.call)
+          : w.id == 'adhkar-sabah'
+              ? w.copyWith(alarm: AlarmStyle.notification)
+              : w,
+  ];
+
+  test('only awrad with an alarm are planned, in time order', () {
+    final noon = DateTime(2026, 11, 2, 12);
+    final plan = planAlarms(awrad: awrad, days: days, now: noon);
+    expect(plan.map((a) => (a.wird.id, a.day)), [
+      ('adhkar-masa', today),
+      ('adhkar-sabah', today.addDays(1)),
+      ('adhkar-masa', today.addDays(1)),
+    ]);
+    expect(plan.first.style, AlarmStyle.call);
+    expect(plan.first.at, days.first[PrayerName.asr].add(const Duration(minutes: 30)));
+  });
+
+  test('past times and awrad already done are skipped', () {
+    final evening = DateTime(2026, 11, 2, 20);
+    final plan = planAlarms(
+      awrad: awrad,
+      days: days,
+      now: evening,
+      done: {today.addDays(1): {'adhkar-sabah'}},
+    );
+    expect(plan.map((a) => a.wird.id), ['adhkar-masa']);
+    expect(plan.single.day, today.addDays(1));
+  });
+
+  test('ids are stable per day and wird, and distinct', () {
+    final a = planAlarms(awrad: awrad, days: days, now: DateTime(2026, 11, 2, 1));
+    final b = planAlarms(awrad: awrad, days: days, now: DateTime(2026, 11, 2, 1));
+    expect(a.map((x) => x.id), b.map((x) => x.id));
+    expect(a.map((x) => x.id).toSet().length, a.length);
+    expect(alarmId(today, 3), isNot(alarmId(today.addDays(1), 3)));
+    expect(snoozeId(alarmId(today, 3)), isNot(alarmId(today, 3)));
+  });
+
+  test('never more than the platform limit', () {
+    final many = [for (var i = 0; i < 40; i++) defaultAwrad.first.copyWith(alarm: AlarmStyle.notification)];
+    final week = [for (var d = 0; d < 7; d++) calc.compute(today.addDays(d), utcOffset: offset)];
+    expect(planAlarms(awrad: many, days: week, now: DateTime(2026, 11, 1)).length, maxPendingAlarms);
+  });
+}

@@ -79,6 +79,12 @@ Each mushaf page has a memory state inspired by FSRS:
 - A page is due when `R` falls below 0.9, i.e. `S` days after its last review.
 - The mushaf map paints each page by its current `R`. The daily plan combines new memorization, near review (pages learned in the last 30 days) and far review (lowest `R` first, capped by daily capacity).
 
+## Reminders and call-style alarms
+
+Each wird has an `AlarmStyle`: none, notification, or call. `domain/alarms/alarm_plan.dart` turns the awrad and the next three worship days into concrete times (skipping past times and awrad already done), capped at 48 so iOS's 64-notification limit is never reached. Ids are stable per (day, wird), so rescheduling replaces rather than duplicates.
+
+`alarmSyncProvider` reschedules whenever the awrad, the prayer settings or the day's completions change. On Android a call-style alarm uses the alarm audio stream, rings until answered (for up to a minute), and opens full screen over the lock screen (`USE_FULL_SCREEN_INTENT`, `showWhenLocked`). The app then shows `/call/:wird`; Answer opens `/wird/:wird`, Later snoozes for ten minutes (also from the notification while the app is closed).
+
 ## Content integrity
 
 Quran text comes only from verified sources with checksums (see `packages/quran-data`). The app never generates, paraphrases or "summarizes" Quran text or tafsir. AI features, when added, retrieve from licensed tafsir sources and cite them.
@@ -86,4 +92,4 @@ Quran text comes only from verified sources with checksums (see `packages/quran-
 ## Later phases
 
 - **Sync API** (`apps/api`, NestJS + PostgreSQL): stores encrypted event batches per user; devices pull events they have not seen. Companions and halaqa features read only the projections a user explicitly shares.
-- **Call‑style alarms**: Android full‑screen intent notifications; iOS AlarmKit (iOS 26+). Both deep‑link to the target screen.
+- **iOS AlarmKit**: on iOS the call-style alarm is currently a regular notification with Answer/Later actions. AlarmKit (iOS 26) will give it a full-screen alert that breaks through silent mode; it needs native Swift code and an Xcode build.

@@ -622,4 +622,128 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get alarmTitle => 'التنبيه';
+
+  @override
+  String get alarmNone => 'بدون تنبيه';
+
+  @override
+  String get alarmNotification => 'إشعار';
+
+  @override
+  String get alarmNotificationHint => 'إشعار عادي في وقت الورد';
+
+  @override
+  String get alarmCall => 'منبّه كالاتصال';
+
+  @override
+  String get alarmCallHint =>
+      'يرنّ بملء الشاشة حتى لو كان الهاتف مقفلاً، والإجابة تفتح الورد مباشرة';
+
+  @override
+  String get alarmPreview => 'جرّبه الآن';
+
+  @override
+  String get alarmPreviewSent => 'سيصلك بعد 5 ثوانٍ. أقفل الشاشة لترى شكله';
+
+  @override
+  String get alarmDenied => 'لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف';
+
+  @override
+  String alarmBody(String title) {
+    return 'حان وقت $title';
+  }
+
+  @override
+  String get callKicker => 'أثر · منبّه ورد';
+
+  @override
+  String get callAnswer => 'أجب';
+
+  @override
+  String get callLater => 'لاحقاً';
+
+  @override
+  String get callSnoozed => 'سيذكّرك بعد 10 دقائق';
+
+  @override
+  String get focusKicker => 'حان وقت';
+
+  @override
+  String get focusDone => 'أنجزته';
+
+  @override
+  String get focusOpenReview => 'افتح صفحة المراجعة';
+
+  @override
+  String get focusOpenMushaf => 'افتح المصحف';
+
+  @override
+  String get focusBack => 'ليس الآن';
+
+  @override
+  String get welcomeTagline => 'وردٌ صغير كل يوم، يصنع أثراً كبيراً.';
+
+  @override
+  String get welcomePoint1 =>
+      'أوراد مرتبطة بأوقات الصلاة، تتحرك معها طوال السنة';
+
+  @override
+  String get welcomePoint2 => 'خريطة حية لحفظك، تذكّرك بما يحتاج مراجعة';
+
+  @override
+  String get welcomePoint3 =>
+      'تحليلات تقيس ثباتك، وتعينك على العودة بعد الفتور';
+
+  @override
+  String get welcomeStart => 'لنبدأ';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get onbAboutYou => 'عرّفنا بك';
+
+  @override
+  String get onbNameHint => 'اسمك (اختياري)';
+
+  @override
+  String get onbCity => 'مدينتك، لحساب أوقات الصلاة';
+
+  @override
+  String get onbAwradTitle => 'اختر أورادك';
+
+  @override
+  String get onbAwradBody =>
+      'ابدأ بالقليل الذي تستطيع المداومة عليه. يمكنك التعديل لاحقاً. المس الجرس لاختيار التنبيه.';
+
+  @override
+  String get onbMemoTitle => 'هل تحفظ شيئاً من القرآن؟';
+
+  @override
+  String get onbMemoNone => 'لم أبدأ بعد';
+
+  @override
+  String get onbMemoNoneHint => 'نبدأ معك من سورة الناس، صفحة كل يوم';
+
+  @override
+  String get onbMemoAmma => 'أحفظ جزء عمّ';
+
+  @override
+  String get onbMemoAmmaHint =>
+      'نسجله محفوظاً ونجدول مراجعته، ونكمل من جزء تبارك';
+
+  @override
+  String get onbMemoMore => 'أحفظ أكثر';
+
+  @override
+  String get onbMemoMoreHint => 'سجّل ما تحفظه جزءاً جزءاً من خريطة المصحف';
+
+  @override
+  String get onbFinish => 'ابدأ رحلتك';
 }

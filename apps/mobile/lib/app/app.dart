@@ -1,29 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/theme/app_theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'router.dart';
 
-class AtharApp extends StatefulWidget {
+class AtharApp extends ConsumerWidget {
   const AtharApp({super.key, this.locale = const Locale('ar')});
   final Locale locale;
 
   @override
-  State<AtharApp> createState() => _AtharAppState();
-}
-
-class _AtharAppState extends State<AtharApp> {
-  late final GoRouter _router = buildRouter();
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
-      locale: widget.locale,
+      locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -31,7 +24,7 @@ class _AtharAppState extends State<AtharApp> {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      routerConfig: _router,
+      routerConfig: ref.watch(routerProvider),
     );
   }
 }

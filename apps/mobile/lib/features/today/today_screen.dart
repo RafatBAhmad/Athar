@@ -12,6 +12,7 @@ import '../../core/widgets/panel.dart';
 import '../../domain/awrad/wird.dart';
 import '../../domain/prayer/prayer_times.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../alarms/alarm_sheet.dart';
 import 'today_state.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -490,6 +491,20 @@ class _WirdTile extends ConsumerWidget {
                 ),
               ),
               Text(_hm(item.at), style: AppText.muted(12)),
+              IconButton(
+                tooltip: l.alarmTitle,
+                visualDensity: VisualDensity.compact,
+                onPressed: () => showAlarmSheet(context, item.wird),
+                icon: Icon(
+                  alarmIcon(item.wird.alarm),
+                  size: 19,
+                  color: switch (item.wird.alarm) {
+                    AlarmStyle.none => AppColors.line,
+                    AlarmStyle.notification => AppColors.dawn,
+                    AlarmStyle.call => AppColors.sage,
+                  },
+                ),
+              ),
             ],
           ),
         ),

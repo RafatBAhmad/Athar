@@ -5,6 +5,17 @@ import '../shared/local_date.dart';
 /// What kind of act a wird is. Drives its icon and which screen opens it.
 enum WirdKind { adhkar, quran, prayer, review, reading, custom }
 
+/// How the app reminds the user of a wird.
+enum AlarmStyle {
+  none,
+
+  /// A normal notification.
+  notification,
+
+  /// A full-screen alarm that rings like an incoming call.
+  call,
+}
+
 /// A recurring daily act the user commits to, anchored to a prayer.
 class Wird {
   const Wird({
@@ -15,6 +26,7 @@ class Wird {
     this.detail = '',
     this.order = 0,
     this.archived = false,
+    this.alarm = AlarmStyle.none,
   });
 
   final String id;
@@ -26,8 +38,15 @@ class Wird {
   /// Tie-breaker when two awrad resolve to the same time.
   final int order;
   final bool archived;
+  final AlarmStyle alarm;
 
-  Wird copyWith({String? title, String? detail, PrayerAnchor? anchor, bool? archived}) =>
+  Wird copyWith({
+    String? title,
+    String? detail,
+    PrayerAnchor? anchor,
+    bool? archived,
+    AlarmStyle? alarm,
+  }) =>
       Wird(
         id: id,
         title: title ?? this.title,
@@ -36,6 +55,7 @@ class Wird {
         kind: kind,
         order: order,
         archived: archived ?? this.archived,
+        alarm: alarm ?? this.alarm,
       );
 }
 
@@ -44,7 +64,6 @@ const defaultAwrad = <Wird>[
   Wird(
       id: 'adhkar-sabah',
       title: 'أذكار الصباح',
-      detail: 'بعد الفجر',
       anchor: PrayerAnchor(PrayerName.fajr, 10),
       kind: WirdKind.adhkar,
       order: 0),
@@ -72,7 +91,6 @@ const defaultAwrad = <Wird>[
   Wird(
       id: 'adhkar-masa',
       title: 'أذكار المساء',
-      detail: 'بعد العصر',
       anchor: PrayerAnchor(PrayerName.asr, 30),
       kind: WirdKind.adhkar,
       order: 4),

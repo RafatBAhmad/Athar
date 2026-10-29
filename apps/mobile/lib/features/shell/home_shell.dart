@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/gen/app_localizations.dart';
+import '../alarms/alarm_providers.dart';
 
-/// Bottom navigation around the five main sections.
-class HomeShell extends StatelessWidget {
+/// Bottom navigation around the five main sections. While it is on screen,
+/// scheduled reminders follow every change to the awrad.
+class HomeShell extends ConsumerWidget {
   const HomeShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(alarmSyncProvider);
     final l = AppLocalizations.of(context);
     return Scaffold(
       body: shell,

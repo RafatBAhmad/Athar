@@ -33,6 +33,9 @@ class Awrad extends Table {
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
 
+  /// [AlarmStyle] name. Added in schema 2.
+  TextColumn get alarm => text().withDefault(const Constant('none'))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -44,7 +47,7 @@ class AppDatabase extends _$AppDatabase {
   static QueryExecutor _open() => driftDatabase(name: 'athar');
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -53,6 +56,9 @@ class AppDatabase extends _$AppDatabase {
           await customStatement(
               'CREATE INDEX events_local_date ON events (local_date)');
           await customStatement('CREATE INDEX events_type ON events (type)');
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) await m.addColumn(awrad, awrad.alarm);
         },
       );
 }

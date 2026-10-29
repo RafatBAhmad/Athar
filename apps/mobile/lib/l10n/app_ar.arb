@@ -382,5 +382,51 @@
         "type": "int"
       }
     }
-  }
+  },
+  "alarmTitle": "التنبيه",
+  "alarmNone": "بدون تنبيه",
+  "alarmNotification": "إشعار",
+  "alarmNotificationHint": "إشعار عادي في وقت الورد",
+  "alarmCall": "منبّه كالاتصال",
+  "alarmCallHint": "يرنّ بملء الشاشة حتى لو كان الهاتف مقفلاً، والإجابة تفتح الورد مباشرة",
+  "alarmPreview": "جرّبه الآن",
+  "alarmPreviewSent": "سيصلك بعد 5 ثوانٍ. أقفل الشاشة لترى شكله",
+  "alarmDenied": "لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف",
+  "alarmBody": "حان وقت {title}",
+  "@alarmBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "callKicker": "أثر · منبّه ورد",
+  "callAnswer": "أجب",
+  "callLater": "لاحقاً",
+  "callSnoozed": "سيذكّرك بعد 10 دقائق",
+  "focusKicker": "حان وقت",
+  "focusDone": "أنجزته",
+  "focusOpenReview": "افتح صفحة المراجعة",
+  "focusOpenMushaf": "افتح المصحف",
+  "focusBack": "ليس الآن",
+  "welcomeTagline": "وردٌ صغير كل يوم، يصنع أثراً كبيراً.",
+  "welcomePoint1": "أوراد مرتبطة بأوقات الصلاة، تتحرك معها طوال السنة",
+  "welcomePoint2": "خريطة حية لحفظك، تذكّرك بما يحتاج مراجعة",
+  "welcomePoint3": "تحليلات تقيس ثباتك، وتعينك على العودة بعد الفتور",
+  "welcomeStart": "لنبدأ",
+  "next": "التالي",
+  "back": "رجوع",
+  "onbAboutYou": "عرّفنا بك",
+  "onbNameHint": "اسمك (اختياري)",
+  "onbCity": "مدينتك، لحساب أوقات الصلاة",
+  "onbAwradTitle": "اختر أورادك",
+  "onbAwradBody": "ابدأ بالقليل الذي تستطيع المداومة عليه. يمكنك التعديل لاحقاً. المس الجرس لاختيار التنبيه.",
+  "onbMemoTitle": "هل تحفظ شيئاً من القرآن؟",
+  "onbMemoNone": "لم أبدأ بعد",
+  "onbMemoNoneHint": "نبدأ معك من سورة الناس، صفحة كل يوم",
+  "onbMemoAmma": "أحفظ جزء عمّ",
+  "onbMemoAmmaHint": "نسجله محفوظاً ونجدول مراجعته، ونكمل من جزء تبارك",
+  "onbMemoMore": "أحفظ أكثر",
+  "onbMemoMoreHint": "سجّل ما تحفظه جزءاً جزءاً من خريطة المصحف",
+  "onbFinish": "ابدأ رحلتك"
 }

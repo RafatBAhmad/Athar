@@ -69,6 +69,12 @@ class SettingsRepository {
     await _prefs.setInt(_kMemoPerDay, m.pagesPerDay);
   }
 
+  static const _kOnboarded = 'app.onboarded';
+
+  /// Whether the welcome flow has been completed.
+  bool get onboarded => _prefs.getBool(_kOnboarded) ?? false;
+  Future<void> setOnboarded() => _prefs.setBool(_kOnboarded, true);
+
   String? get userName => _prefs.getString(_kName);
   Future<void> setUserName(String n) => _prefs.setString(_kName, n);
 }

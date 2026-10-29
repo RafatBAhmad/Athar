@@ -1015,6 +1015,240 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count, plural, =1{مرة} =2{مرتان} few{{count} مرات} other{{count} مرة}}'**
   String timesCount(int count);
+
+  /// No description provided for @alarmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيه'**
+  String get alarmTitle;
+
+  /// No description provided for @alarmNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون تنبيه'**
+  String get alarmNone;
+
+  /// No description provided for @alarmNotification.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار'**
+  String get alarmNotification;
+
+  /// No description provided for @alarmNotificationHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار عادي في وقت الورد'**
+  String get alarmNotificationHint;
+
+  /// No description provided for @alarmCall.
+  ///
+  /// In ar, this message translates to:
+  /// **'منبّه كالاتصال'**
+  String get alarmCall;
+
+  /// No description provided for @alarmCallHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرنّ بملء الشاشة حتى لو كان الهاتف مقفلاً، والإجابة تفتح الورد مباشرة'**
+  String get alarmCallHint;
+
+  /// No description provided for @alarmPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّبه الآن'**
+  String get alarmPreview;
+
+  /// No description provided for @alarmPreviewSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيصلك بعد 5 ثوانٍ. أقفل الشاشة لترى شكله'**
+  String get alarmPreviewSent;
+
+  /// No description provided for @alarmDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف'**
+  String get alarmDenied;
+
+  /// No description provided for @alarmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان وقت {title}'**
+  String alarmBody(String title);
+
+  /// No description provided for @callKicker.
+  ///
+  /// In ar, this message translates to:
+  /// **'أثر · منبّه ورد'**
+  String get callKicker;
+
+  /// No description provided for @callAnswer.
+  ///
+  /// In ar, this message translates to:
+  /// **'أجب'**
+  String get callAnswer;
+
+  /// No description provided for @callLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'لاحقاً'**
+  String get callLater;
+
+  /// No description provided for @callSnoozed.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيذكّرك بعد 10 دقائق'**
+  String get callSnoozed;
+
+  /// No description provided for @focusKicker.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان وقت'**
+  String get focusKicker;
+
+  /// No description provided for @focusDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنجزته'**
+  String get focusDone;
+
+  /// No description provided for @focusOpenReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح صفحة المراجعة'**
+  String get focusOpenReview;
+
+  /// No description provided for @focusOpenMushaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح المصحف'**
+  String get focusOpenMushaf;
+
+  /// No description provided for @focusBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس الآن'**
+  String get focusBack;
+
+  /// No description provided for @welcomeTagline.
+  ///
+  /// In ar, this message translates to:
+  /// **'وردٌ صغير كل يوم، يصنع أثراً كبيراً.'**
+  String get welcomeTagline;
+
+  /// No description provided for @welcomePoint1.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوراد مرتبطة بأوقات الصلاة، تتحرك معها طوال السنة'**
+  String get welcomePoint1;
+
+  /// No description provided for @welcomePoint2.
+  ///
+  /// In ar, this message translates to:
+  /// **'خريطة حية لحفظك، تذكّرك بما يحتاج مراجعة'**
+  String get welcomePoint2;
+
+  /// No description provided for @welcomePoint3.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليلات تقيس ثباتك، وتعينك على العودة بعد الفتور'**
+  String get welcomePoint3;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'لنبدأ'**
+  String get welcomeStart;
+
+  /// No description provided for @next.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get next;
+
+  /// No description provided for @back.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get back;
+
+  /// No description provided for @onbAboutYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرّفنا بك'**
+  String get onbAboutYou;
+
+  /// No description provided for @onbNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمك (اختياري)'**
+  String get onbNameHint;
+
+  /// No description provided for @onbCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدينتك، لحساب أوقات الصلاة'**
+  String get onbCity;
+
+  /// No description provided for @onbAwradTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر أورادك'**
+  String get onbAwradTitle;
+
+  /// No description provided for @onbAwradBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ بالقليل الذي تستطيع المداومة عليه. يمكنك التعديل لاحقاً. المس الجرس لاختيار التنبيه.'**
+  String get onbAwradBody;
+
+  /// No description provided for @onbMemoTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تحفظ شيئاً من القرآن؟'**
+  String get onbMemoTitle;
+
+  /// No description provided for @onbMemoNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم أبدأ بعد'**
+  String get onbMemoNone;
+
+  /// No description provided for @onbMemoNoneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبدأ معك من سورة الناس، صفحة كل يوم'**
+  String get onbMemoNoneHint;
+
+  /// No description provided for @onbMemoAmma.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحفظ جزء عمّ'**
+  String get onbMemoAmma;
+
+  /// No description provided for @onbMemoAmmaHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسجله محفوظاً ونجدول مراجعته، ونكمل من جزء تبارك'**
+  String get onbMemoAmmaHint;
+
+  /// No description provided for @onbMemoMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحفظ أكثر'**
+  String get onbMemoMore;
+
+  /// No description provided for @onbMemoMoreHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل ما تحفظه جزءاً جزءاً من خريطة المصحف'**
+  String get onbMemoMoreHint;
+
+  /// No description provided for @onbFinish.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ رحلتك'**
+  String get onbFinish;
 }
 
 class _AppLocalizationsDelegate
