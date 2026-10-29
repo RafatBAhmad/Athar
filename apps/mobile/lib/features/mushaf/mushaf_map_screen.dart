@@ -177,6 +177,17 @@ class _PageSheet extends ConsumerWidget {
               },
               child: Text(l.openPage),
             ),
+            if (m != null) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.record_voice_over_rounded, size: 18),
+                label: Text(l.recitePage),
+                onPressed: () {
+                  Navigator.pop(context);
+                  context.push('/recite/$page');
+                },
+              ),
+            ],
           ],
         ),
       ),

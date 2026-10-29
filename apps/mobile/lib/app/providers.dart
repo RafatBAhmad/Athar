@@ -15,6 +15,7 @@ import '../data/repositories/settings_repository.dart';
 import '../domain/awrad/wird.dart';
 import '../domain/events/act_event.dart';
 import '../domain/memorization/page_memory.dart';
+import '../domain/memorization/recitation.dart';
 import '../domain/prayer/prayer_times.dart';
 import '../domain/shared/local_date.dart';
 
@@ -109,6 +110,12 @@ final pageMemoryProvider = StreamProvider<Map<int, PageMemory>>((ref) => ref
     .watchTypes({PageMemorized.kType, PageReviewed.kType})
     .map(const MemoryModel().replay));
 
+/// Ayat each page was weak on in its latest recitation.
+final weakAyatProvider = StreamProvider<Map<int, Set<int>>>((ref) => ref
+    .watch(eventStoreProvider)
+    .watchTypes({PageReviewed.kType})
+    .map(weakAyatByPage));
+
 /// The verified Quran text, parsed off the UI thread once per launch.
 final quranTextProvider = FutureProvider<QuranText>((ref) async {
   final raw = await rootBundle.loadString(QuranAssets.uthmani);
@@ -164,6 +171,9 @@ class MemorizationActions {
 
   Future<void> review(int page, ReviewGrade grade) =>
       _store.append(PageReviewed(page: page, grade: grade), day: _day);
+
+  /// A finished recitation of one page, with the ayat it stumbled on.
+  Future<void> recited(PageRecitation r) => _store.append(r.toEvent(), day: _day);
 }
 
 final memorizationActionsProvider = Provider(MemorizationActions.new);

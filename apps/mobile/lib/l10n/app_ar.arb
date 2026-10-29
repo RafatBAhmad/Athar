@@ -618,5 +618,51 @@
   "tapToShowBenefit": "تذكّرها أولاً، ثم المس البطاقة",
   "showBenefit": "أظهر الفائدة",
   "forgotIt": "نسيتها",
-  "rememberedIt": "تذكّرتها"
+  "rememberedIt": "تذكّرتها",
+  "reciteTitle": "التسميع",
+  "recitePage": "سمّعها",
+  "recitePageOf": "{index} من {total}",
+  "@recitePageOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reciteHint": "اقرأ الآية من حفظك، ثم أظهرها وقيّم قراءتك بصدق",
+  "hintWord": "كلمة",
+  "showAyah": "أظهر الآية",
+  "ayahCorrect": "صحيحة",
+  "ayahHesitated": "تردّدت",
+  "ayahMistake": "أخطأت",
+  "weakLastTime": "تعثّرت في هذه الآية آخر مرة",
+  "pageRecited": "انتهت الصفحة {page}",
+  "@pageRecited": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "mistakesCount": "{count, plural, =0{بلا أخطاء} =1{خطأ واحد} =2{خطآن} few{{count} أخطاء} other{{count} خطأً}}",
+  "@mistakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hesitationsCount": "{count, plural, =0{بلا تردّد} =1{تردّد واحد} =2{تردّدان} few{{count} تردّدات} other{{count} تردّداً}}",
+  "@hesitationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nextPageToRecite": "الصفحة التالية",
+  "finish": "إنهاء"
 }

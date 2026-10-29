@@ -78,6 +78,7 @@ Each mushaf page has a memory state inspired by FSRS:
 - A review grades recall (again / hard / good / easy, derived from recitation mistakes) and updates `S`. Reviewing a page that was closer to forgotten earns a larger stability gain (spacing effect).
 - A page is due when `R` falls below 0.9, i.e. `S` days after its last review.
 - New memorization starts from one end of the mushaf only: An-Nas going back (Juz 'Amma first) or Al-Fatiha going forward. The next page is not stored; it is the first unmemorized page from that end, derived from the log. Pages elsewhere can only be recorded as known before.
+- **Recitation (تسميع)** tests a page ayah by ayah, like a teacher: the page's first word is given, each further word is a hint, then the reciter reveals the ayah and marks it correct, hesitated or a mistake. An ayah that needed a hint is at best a hesitation. Mistakes and hesitations give the grade, and the review event lists the weak ayat, which are flagged in the reader and in the next recitation. Words are split from the verified text and rejoin to it exactly; a waqf sign never shows on its own.
 - The mushaf map paints each page by its current `R`. The daily plan combines new memorization, near review (pages learned in the last 30 days) and far review (lowest `R` first, capped by daily capacity).
 
 ## Tadabbur journal

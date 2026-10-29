@@ -8,6 +8,7 @@ import '../features/alarms/wird_focus_screen.dart';
 import '../features/insights/insights_screen.dart';
 import '../features/mushaf/mushaf_map_screen.dart';
 import '../features/mushaf/mushaf_reader_screen.dart';
+import '../features/mushaf/recitation_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
@@ -53,6 +54,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           ]),
         ],
       ),
+      GoRoute(
+        path: '/recite/:pages',
+        builder: (_, state) => RecitationScreen(
+          pages: [
+            for (final p in state.pathParameters['pages']!.split(','))
+              if (int.tryParse(p) case final n? when n >= 1 && n <= 604) n
+          ].ifEmpty(604),
+        ),
+      ),
       GoRoute(path: '/benefits', builder: (_, _) => const BenefitReviewScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(
@@ -77,3 +87,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
+
+extension on List<int> {
+  List<int> ifEmpty(int fallback) => isEmpty ? [fallback] : this;
+}

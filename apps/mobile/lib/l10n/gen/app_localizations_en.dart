@@ -1041,4 +1041,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rememberedIt => 'Remembered it';
+
+  @override
+  String get reciteTitle => 'Recitation';
+
+  @override
+  String get recitePage => 'Recite it';
+
+  @override
+  String recitePageOf(int index, int total) {
+    return '$index of $total';
+  }
+
+  @override
+  String get reciteHint =>
+      'Recite the ayah from memory, then show it and grade yourself honestly';
+
+  @override
+  String get hintWord => 'A word';
+
+  @override
+  String get showAyah => 'Show the ayah';
+
+  @override
+  String get ayahCorrect => 'Correct';
+
+  @override
+  String get ayahHesitated => 'Hesitated';
+
+  @override
+  String get ayahMistake => 'Mistake';
+
+  @override
+  String get weakLastTime => 'You stumbled on this ayah last time';
+
+  @override
+  String pageRecited(int page) {
+    return 'Page $page done';
+  }
+
+  @override
+  String mistakesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mistakes',
+      one: '1 mistake',
+      zero: 'no mistakes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hesitationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hesitations',
+      one: '1 hesitation',
+      zero: 'no hesitations',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nextPageToRecite => 'Next page';
+
+  @override
+  String get finish => 'Finish';
 }

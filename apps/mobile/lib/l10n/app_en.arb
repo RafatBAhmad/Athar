@@ -264,5 +264,20 @@
   "tapToShowBenefit": "Recall it first, then tap the card",
   "showBenefit": "Show the benefit",
   "forgotIt": "Forgot it",
-  "rememberedIt": "Remembered it"
+  "rememberedIt": "Remembered it",
+  "reciteTitle": "Recitation",
+  "recitePage": "Recite it",
+  "recitePageOf": "{index} of {total}",
+  "reciteHint": "Recite the ayah from memory, then show it and grade yourself honestly",
+  "hintWord": "A word",
+  "showAyah": "Show the ayah",
+  "ayahCorrect": "Correct",
+  "ayahHesitated": "Hesitated",
+  "ayahMistake": "Mistake",
+  "weakLastTime": "You stumbled on this ayah last time",
+  "pageRecited": "Page {page} done",
+  "mistakesCount": "{count, plural, =0{no mistakes} =1{1 mistake} other{{count} mistakes}}",
+  "hesitationsCount": "{count, plural, =0{no hesitations} =1{1 hesitation} other{{count} hesitations}}",
+  "nextPageToRecite": "Next page",
+  "finish": "Finish"
 }

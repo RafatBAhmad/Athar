@@ -1072,4 +1072,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rememberedIt => 'تذكّرتها';
+
+  @override
+  String get reciteTitle => 'التسميع';
+
+  @override
+  String get recitePage => 'سمّعها';
+
+  @override
+  String recitePageOf(int index, int total) {
+    return '$index من $total';
+  }
+
+  @override
+  String get reciteHint => 'اقرأ الآية من حفظك، ثم أظهرها وقيّم قراءتك بصدق';
+
+  @override
+  String get hintWord => 'كلمة';
+
+  @override
+  String get showAyah => 'أظهر الآية';
+
+  @override
+  String get ayahCorrect => 'صحيحة';
+
+  @override
+  String get ayahHesitated => 'تردّدت';
+
+  @override
+  String get ayahMistake => 'أخطأت';
+
+  @override
+  String get weakLastTime => 'تعثّرت في هذه الآية آخر مرة';
+
+  @override
+  String pageRecited(int page) {
+    return 'انتهت الصفحة $page';
+  }
+
+  @override
+  String mistakesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خطأً',
+      few: '$count أخطاء',
+      two: 'خطآن',
+      one: 'خطأ واحد',
+      zero: 'بلا أخطاء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hesitationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تردّداً',
+      few: '$count تردّدات',
+      two: 'تردّدان',
+      one: 'تردّد واحد',
+      zero: 'بلا تردّد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nextPageToRecite => 'الصفحة التالية';
+
+  @override
+  String get finish => 'إنهاء';
 }

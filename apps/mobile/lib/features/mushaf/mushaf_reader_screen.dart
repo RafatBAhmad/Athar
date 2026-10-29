@@ -41,6 +41,7 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
     final l = AppLocalizations.of(context);
     final text = ref.watch(quranTextProvider);
     final notes = ref.watch(notesProvider).value ?? const <Note>[];
+    final weak = ref.watch(weakAyatProvider).value ?? const <int, Set<int>>{};
     return Scaffold(
       appBar: AppBar(
         title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -68,6 +69,7 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
               text: value,
               hidden: _hidden,
               notes: notes,
+              weak: weak[i + 1] ?? const {},
               onAyah: (surah, ayah) => _showAyahSheet(context, surah, ayah, value),
             ),
           ),
@@ -137,12 +139,16 @@ class _PageBody extends StatefulWidget {
     required this.text,
     required this.hidden,
     required this.notes,
+    required this.weak,
     required this.onAyah,
   });
   final int page;
   final QuranText text;
   final bool hidden;
   final List<Note> notes;
+
+  /// Global indexes of ayat the user stumbled on last time.
+  final Set<int> weak;
   final void Function(int surah, int ayah) onAyah;
 
   @override
@@ -190,7 +196,7 @@ class _PageBodyState extends State<_PageBody> {
       var body = widget.text.atIndex(i);
       if (ayah == 1) {
         flush();
-        blocks.add(_SurahBanner(name: QuranIndex.surah(surah).name));
+        blocks.add(SurahBanner(name: QuranIndex.surah(surah).name));
         final split = widget.text.splitBasmala(ref);
         if (split != null) {
           blocks.add(Padding(
@@ -213,7 +219,11 @@ class _PageBodyState extends State<_PageBody> {
           alignment: PlaceholderAlignment.middle,
           child: GestureDetector(
             onTap: () => widget.onAyah(surah, ayah),
-            child: _AyahMarker(ayah, noted: widget.notes.any((n) => n.covers(surah, ayah))),
+            child: AyahMarker(
+              ayah,
+              noted: widget.notes.any((n) => n.covers(surah, ayah)),
+              weak: widget.weak.contains(i),
+            ),
           ),
         ))
         ..add(const TextSpan(text: ' '));
@@ -236,8 +246,8 @@ class _PageBodyState extends State<_PageBody> {
   }
 }
 
-class _SurahBanner extends StatelessWidget {
-  const _SurahBanner({required this.name});
+class SurahBanner extends StatelessWidget {
+  const SurahBanner({super.key, required this.name});
   final String name;
 
   @override
@@ -253,12 +263,19 @@ class _SurahBanner extends StatelessWidget {
       );
 }
 
-class _AyahMarker extends StatelessWidget {
-  const _AyahMarker(this.number, {this.noted = false});
+/// An ayah's number in a ring. Sage when the user reflected on it, rose
+/// when they stumbled on it in their last recitation.
+class AyahMarker extends StatelessWidget {
+  const AyahMarker(this.number, {super.key, this.noted = false, this.weak = false});
   final int number;
 
   /// The user has a reflection on this ayah.
   final bool noted;
+
+  /// The ayah was recited with a mistake or a hesitation last time.
+  final bool weak;
+
+  Color get _color => weak ? AppColors.rose : noted ? AppColors.sage : AppColors.dawn;
 
   static String _arabicDigits(int n) =>
       n.toString().split('').map((d) => '٠١٢٣٤٥٦٧٨٩'[int.parse(d)]).join();
@@ -272,9 +289,9 @@ class _AyahMarker extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: noted ? AppColors.sage.withValues(alpha: 0.16) : null,
-          border: Border.all(color: noted ? AppColors.sage : AppColors.dawn.withValues(alpha: 0.7), width: 1.2),
+          border: Border.all(color: weak || noted ? _color : _color.withValues(alpha: 0.7), width: weak ? 1.8 : 1.2),
         ),
-        child: Text(_arabicDigits(number), style: AppText.body(11.5, color: noted ? AppColors.sage : AppColors.dawn)),
+        child: Text(_arabicDigits(number), style: AppText.body(11.5, color: _color)),
       );
 }
 
@@ -349,6 +366,13 @@ class _ActionBar extends ConsumerWidget {
           : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
                 Expanded(child: Text(l.howWasReview, style: AppText.muted(12.5))),
+                TextButton.icon(
+                  style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                  icon: const Icon(Icons.record_voice_over_rounded, size: 18),
+                  label: Text(l.recitePage),
+                  onPressed: () => context.push('/recite/$page'),
+                ),
+                const SizedBox(width: 4),
                 Text('${(memory.retrievability(now) * 100).round()}%',
                     style: AppText.body(12.5, color: StrengthColors.forRecall(memory.retrievability(now).clamp(0.85, 1)))),
               ]),

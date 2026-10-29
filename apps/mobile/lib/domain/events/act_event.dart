@@ -103,6 +103,9 @@ sealed class EventPayload {
           page: j['page']! as int,
           grade: ReviewGrade.values.byName(j['grade']! as String),
           mistakes: (j['mistakes'] as int?) ?? 0,
+          hesitations: (j['hesitations'] as int?) ?? 0,
+          weakAyat: [for (final x in (j['weakAyat'] as List?) ?? const []) x as int],
+          detailed: j['weakAyat'] != null,
         );
       case DhikrSessionCompleted.kType:
         return DhikrSessionCompleted(
@@ -203,21 +206,35 @@ final class PageMemorized extends EventPayload {
 enum ReviewGrade { again, hard, good, easy }
 
 /// A memorized page was reviewed.
+///
+/// A recitation session checks the page ayah by ayah: it is [detailed], and
+/// [weakAyat] lists the ayat (global indexes, 0–6235) recited with a mistake
+/// or a hesitation. A quick grade from the reader carries no ayah detail.
 final class PageReviewed extends EventPayload {
   const PageReviewed({
     required this.page,
     required this.grade,
     this.mistakes = 0,
+    this.hesitations = 0,
+    this.weakAyat = const [],
+    this.detailed = false,
   });
   static const kType = 'page.reviewed';
   final int page;
   final ReviewGrade grade;
   final int mistakes;
+  final int hesitations;
+  final List<int> weakAyat;
+  final bool detailed;
   @override
   String get type => kType;
   @override
-  Map<String, Object?> toJson() =>
-      {'page': page, 'grade': grade.name, 'mistakes': mistakes};
+  Map<String, Object?> toJson() => {
+        'page': page,
+        'grade': grade.name,
+        'mistakes': mistakes,
+        if (detailed) ...{'hesitations': hesitations, 'weakAyat': weakAyat},
+      };
 }
 
 /// A dhikr set (for example the evening adhkar) was finished.

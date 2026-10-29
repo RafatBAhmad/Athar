@@ -1687,6 +1687,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تذكّرتها'**
   String get rememberedIt;
+
+  /// No description provided for @reciteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسميع'**
+  String get reciteTitle;
+
+  /// No description provided for @recitePage.
+  ///
+  /// In ar, this message translates to:
+  /// **'سمّعها'**
+  String get recitePage;
+
+  /// No description provided for @recitePageOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{index} من {total}'**
+  String recitePageOf(int index, int total);
+
+  /// No description provided for @reciteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرأ الآية من حفظك، ثم أظهرها وقيّم قراءتك بصدق'**
+  String get reciteHint;
+
+  /// No description provided for @hintWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة'**
+  String get hintWord;
+
+  /// No description provided for @showAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'أظهر الآية'**
+  String get showAyah;
+
+  /// No description provided for @ayahCorrect.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحيحة'**
+  String get ayahCorrect;
+
+  /// No description provided for @ayahHesitated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تردّدت'**
+  String get ayahHesitated;
+
+  /// No description provided for @ayahMistake.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخطأت'**
+  String get ayahMistake;
+
+  /// No description provided for @weakLastTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعثّرت في هذه الآية آخر مرة'**
+  String get weakLastTime;
+
+  /// No description provided for @pageRecited.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت الصفحة {page}'**
+  String pageRecited(int page);
+
+  /// No description provided for @mistakesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{بلا أخطاء} =1{خطأ واحد} =2{خطآن} few{{count} أخطاء} other{{count} خطأً}}'**
+  String mistakesCount(int count);
+
+  /// No description provided for @hesitationsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{بلا تردّد} =1{تردّد واحد} =2{تردّدان} few{{count} تردّدات} other{{count} تردّداً}}'**
+  String hesitationsCount(int count);
+
+  /// No description provided for @nextPageToRecite.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة التالية'**
+  String get nextPageToRecite;
+
+  /// No description provided for @finish.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء'**
+  String get finish;
 }
 
 class _AppLocalizationsDelegate

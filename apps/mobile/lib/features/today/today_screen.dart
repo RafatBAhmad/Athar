@@ -316,7 +316,8 @@ class _PlanCard extends StatelessWidget {
         ),
       );
     }
-    Widget cell(String label, List<int> pages) => Expanded(
+    // New pages open in the reader to memorize; review pages are recited.
+    Widget cell(String label, List<int> pages, {bool recite = true}) => Expanded(
       child: Material(
         color: AppColors.panel2,
         borderRadius: BorderRadius.circular(14),
@@ -324,7 +325,7 @@ class _PlanCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           onTap: pages.isEmpty
               ? null
-              : () => context.push('/page/${pages.first}'),
+              : () => context.push(recite ? '/recite/${pages.join(',')}' : '/page/${pages.first}'),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 10),
             child: Column(
@@ -348,7 +349,7 @@ class _PlanCard extends StatelessWidget {
       title: l.memorizationPlan,
       child: Row(
         children: [
-          cell(l.planNew, p.newPages),
+          cell(l.planNew, p.newPages, recite: false),
           const SizedBox(width: 8),
           cell(l.planNear, p.near),
           const SizedBox(width: 8),
