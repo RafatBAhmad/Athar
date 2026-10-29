@@ -16,10 +16,16 @@ Future<void> main() async {
   // a reminder that launched the app decides where it opens.
   late final ProviderContainer container;
   final scheduler = LocalNotificationsScheduler();
-  final launch = await scheduler.init((payload, action) {
-    if (action == AlarmAction.snoozed) return;
-    container.read(routerProvider).go(routeForAlarm(payload, action));
-  });
+  (AlarmPayload, AlarmAction)? launch;
+  try {
+    launch = await scheduler.init((payload, action) {
+      if (action == AlarmAction.snoozed) return;
+      container.read(routerProvider).go(routeForAlarm(payload, action));
+    });
+  } catch (e, s) {
+    // Reminders failing must never keep the app from opening.
+    FlutterError.reportError(FlutterErrorDetails(exception: e, stack: s, library: 'alarms'));
+  }
 
   container = ProviderContainer(overrides: [
     sharedPreferencesProvider.overrideWithValue(prefs),

@@ -78,6 +78,10 @@ class LocalNotificationsScheduler implements AlarmScheduler {
   static const snoozeAction = 'snooze';
   static const _category = 'wird';
 
+  /// Drawable for the status-bar icon. Kept in release builds by
+  /// `res/raw/keep.xml`, since only this name refers to it.
+  static const notificationIcon = 'ic_stat_athar';
+
   AndroidFlutterLocalNotificationsPlugin? get _android =>
       _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
 
@@ -86,7 +90,7 @@ class LocalNotificationsScheduler implements AlarmScheduler {
     tzdata.initializeTimeZones();
     await _plugin.initialize(
       settings: InitializationSettings(
-        android: const AndroidInitializationSettings('ic_stat_athar'),
+        android: const AndroidInitializationSettings(notificationIcon),
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestSoundPermission: false,
