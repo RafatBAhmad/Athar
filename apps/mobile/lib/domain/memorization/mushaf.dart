@@ -1,30 +1,28 @@
-/// Page layout of the standard Madani mushaf (604 pages, 30 ajza').
+import 'package:quran_data/quran_data.dart';
+
+/// Page layout of the Madani mushaf (604 pages, 30 ajza'), from the
+/// verified Tanzil metadata in `packages/quran-data`.
 abstract final class Mushaf {
-  static const pageCount = 604;
-  static const juzCount = 30;
+  static const pageCount = QuranIndex.pageCount;
+  static const juzCount = QuranIndex.juzCount;
 
   /// First page of each juz, 1-based. Index 0 is juz 1.
-  static const juzStartPages = <int>[
-    1, 22, 42, 62, 82, 102, 121, 142, 162, 182, //
-    201, 222, 242, 262, 282, 302, 322, 342, 362, 382,
-    402, 422, 442, 462, 482, 502, 522, 542, 562, 582,
+  static final List<int> juzStartPages = [
+    for (var j = 1; j <= juzCount; j++) QuranIndex.juzPages(j).$1,
   ];
 
   static bool isValidPage(int page) => page >= 1 && page <= pageCount;
 
   /// The juz (1–30) that [page] belongs to.
-  static int juzOf(int page) {
-    assert(isValidPage(page));
-    for (var j = juzCount - 1; j >= 0; j--) {
-      if (page >= juzStartPages[j]) return j + 1;
-    }
-    return 1;
-  }
+  static int juzOf(int page) => QuranIndex.juzOfPage(page);
 
   /// Pages of [juz] (1–30), inclusive.
   static List<int> pagesOf(int juz) {
-    final first = juzStartPages[juz - 1];
-    final last = juz == juzCount ? pageCount : juzStartPages[juz] - 1;
+    final (first, last) = QuranIndex.juzPages(juz);
     return [for (var p = first; p <= last; p++) p];
   }
+
+  /// Names of the surahs printed on [page].
+  static List<String> surahNamesOn(int page) =>
+      [for (final s in QuranIndex.surahsOnPage(page)) s.name];
 }

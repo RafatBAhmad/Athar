@@ -1,0 +1,3 @@
+# Quran source files must stay byte-for-byte identical to what Tanzil
+# published: no line-ending conversion, no diffs as text.
+packages/quran-data/source/** -text -diff

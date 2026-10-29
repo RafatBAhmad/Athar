@@ -589,6 +589,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.7.0"
+  quran_data:
+    dependency: "direct main"
+    description:
+      path: "../../packages/quran-data"
+      relative: true
+    source: path
+    version: "1.0.0"
   recase:
     dependency: transitive
     description:

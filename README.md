@@ -13,7 +13,7 @@ athar/
 ├── apps/
 │   └── mobile/          Flutter app (Android + iOS), package id com.athar.app
 ├── packages/
-│   └── quran-data/      Verified Quran text and mushaf metadata (planned)
+│   └── quran-data/      Verified Quran text (Tanzil Uthmani 1.1) and mushaf metadata
 ├── docs/
 │   ├── ARCHITECTURE.md  System design: event log, projections, sync
 │   └── adr/             Architecture decision records
@@ -57,3 +57,5 @@ Generated `*.g.dart` files are committed, so a fresh clone builds without this s
 ## Content integrity
 
 Quran text and adhkar must come from verified sources (King Fahd Glorious Quran Printing Complex / Tanzil) with checksums, and be reviewed by a qualified reviewer before any release. Nothing in this repository generates or paraphrases Quran text or tafsir.
+
+Quran text: [Tanzil Project](https://tanzil.net), Uthmani v1.1, CC BY 3.0, used verbatim. See `packages/quran-data`.

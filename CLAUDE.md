@@ -8,3 +8,4 @@
 - UI strings go in `lib/l10n/app_ar.arb` (template) and `app_en.arb`. Arabic is the default locale.
 - Never write or paraphrase Quran text, hadith or tafsir in code. Content comes from verified sources in `packages/quran-data`.
 - Widget tests that use Drift: dispose the tree, `pump(Duration.zero)`, then `tester.runAsync(db.close)`.
+- Quran text and mushaf boundaries come from `packages/quran-data` (Tanzil). Never edit files in `source/`; CI checks their SHA-256. Regenerate the index with `dart run tool/generate_index.dart`.
