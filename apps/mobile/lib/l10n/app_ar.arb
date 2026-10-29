@@ -91,10 +91,6 @@
   "madhabShafi": "الجمهور (الشافعي والمالكي والحنبلي)",
   "madhabHanafi": "الحنفي",
   "settingsName": "اسمك",
-  "comingSoonTitle": "قيد البناء",
-  "comingSoonMushaf": "خريطة المصحف الحية، والتسميع، ومحرك المراجعة.",
-  "comingSoonBooks": "تتبع القراءة وبطاقات الفوائد.",
-  "comingSoonInsights": "خريطة السنة، والإيقاع اليومي، وخطة العودة بعد الفتور، ومحاسبة الجمعة.",
   "mushafTitle": "خريطة المصحف",
   "mushafSubtitle": "604 صفحة · كل صف جزء",
   "statMemorized": "محفوظ",
@@ -526,5 +522,101 @@
       }
     }
   },
-  "writeReflection": "اكتب تدبّراً"
+  "writeReflection": "اكتب تدبّراً",
+  "addBook": "أضف كتاباً",
+  "readingNow": "أقرأ الآن",
+  "finishedBooks": "{count, plural, =1{أتممت كتاباً} =2{أتممت كتابين} few{أتممت {count} كتب} other{أتممت {count} كتاباً}}",
+  "@finishedBooks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setAside": "مؤجّلة",
+  "emptyShelfTitle": "رفّك فارغ",
+  "emptyShelfBody": "أضف الكتاب الذي تقرؤه، وسجّل صفحاتك كل يوم، واحفظ فوائده لتراجعها حتى تثبت. تسجيل القراءة يُتم وِرد القراءة تلقائياً.",
+  "pagesThisWeek": "صفحة هذا الأسبوع",
+  "daysReadThisWeek": "أيام قرأت فيها",
+  "pagesThisMonth": "صفحة في 30 يوماً",
+  "benefitsDue": "{count, plural, =1{فائدة واحدة للمراجعة} =2{فائدتان للمراجعة} few{{count} فوائد للمراجعة} other{{count} فائدة للمراجعة}}",
+  "@benefitsDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "benefitsDueHint": "تذكّرها قبل أن تراها، فهكذا تثبت",
+  "pagesOf": "{read} من {total} صفحة",
+  "@pagesOf": {
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "finishIn": "{count, plural, =1{تُتمه غداً} =2{تُتمه بعد يومين} few{تُتمه بعد {count} أيام} other{تُتمه بعد {count} يوماً}}",
+  "@finishIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookTitle": "عنوان الكتاب",
+  "bookAuthor": "المؤلف (اختياري)",
+  "bookPages": "عدد الصفحات",
+  "logPagesToday": "كم صفحة قرأت اليوم؟",
+  "readingLogged": "{count, plural, =1{سُجّلت صفحة} =2{سُجّلت صفحتان} few{سُجّلت {count} صفحات} other{سُجّلت {count} صفحة}}",
+  "@readingLogged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pagesLabel": "الصفحات",
+  "benefitsTitle": "الفوائد",
+  "addBenefit": "فائدة",
+  "benefitsEmpty": "سجّل ما استفدته، وسنذكّرك به على فترات متباعدة حتى يثبت.",
+  "addBenefitHint": "اكتبها بكلماتك. السؤال يساعدك على استرجاعها قبل أن تراها.",
+  "benefitText": "الفائدة",
+  "benefitQuestion": "سؤال تتذكرها به (اختياري)",
+  "benefitPage": "الصفحة (اختياري)",
+  "pageN": "صفحة {page}",
+  "@pageN": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "setBookAside": "أجّل هذا الكتاب",
+  "reviewBenefits": "مراجعة الفوائد",
+  "benefitsAllDone": "راجعت كل فوائد اليوم",
+  "benefitsReviewedCount": "{count, plural, =0{لا شيء مستحق الآن} =1{راجعت فائدة واحدة} =2{راجعت فائدتين} few{راجعت {count} فوائد} other{راجعت {count} فائدة}}",
+  "@benefitsReviewedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "benefitsLeft": "{count, plural, =1{بقيت فائدة واحدة} =2{بقيت فائدتان} few{بقيت {count} فوائد} other{بقيت {count} فائدة}}",
+  "@benefitsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "benefitRecallPrompt": "ماذا تذكر من فائدة هذا الموضع؟",
+  "tapToShowBenefit": "تذكّرها أولاً، ثم المس البطاقة",
+  "showBenefit": "أظهر الفائدة",
+  "forgotIt": "نسيتها",
+  "rememberedIt": "تذكّرتها"
 }

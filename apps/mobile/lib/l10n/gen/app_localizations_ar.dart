@@ -160,20 +160,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsName => 'اسمك';
 
   @override
-  String get comingSoonTitle => 'قيد البناء';
-
-  @override
-  String get comingSoonMushaf =>
-      'خريطة المصحف الحية، والتسميع، ومحرك المراجعة.';
-
-  @override
-  String get comingSoonBooks => 'تتبع القراءة وبطاقات الفوائد.';
-
-  @override
-  String get comingSoonInsights =>
-      'خريطة السنة، والإيقاع اليومي، وخطة العودة بعد الفتور، ومحاسبة الجمعة.';
-
-  @override
   String get mushafTitle => 'خريطة المصحف';
 
   @override
@@ -907,4 +893,183 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get writeReflection => 'اكتب تدبّراً';
+
+  @override
+  String get addBook => 'أضف كتاباً';
+
+  @override
+  String get readingNow => 'أقرأ الآن';
+
+  @override
+  String finishedBooks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أتممت $count كتاباً',
+      few: 'أتممت $count كتب',
+      two: 'أتممت كتابين',
+      one: 'أتممت كتاباً',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setAside => 'مؤجّلة';
+
+  @override
+  String get emptyShelfTitle => 'رفّك فارغ';
+
+  @override
+  String get emptyShelfBody =>
+      'أضف الكتاب الذي تقرؤه، وسجّل صفحاتك كل يوم، واحفظ فوائده لتراجعها حتى تثبت. تسجيل القراءة يُتم وِرد القراءة تلقائياً.';
+
+  @override
+  String get pagesThisWeek => 'صفحة هذا الأسبوع';
+
+  @override
+  String get daysReadThisWeek => 'أيام قرأت فيها';
+
+  @override
+  String get pagesThisMonth => 'صفحة في 30 يوماً';
+
+  @override
+  String benefitsDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فائدة للمراجعة',
+      few: '$count فوائد للمراجعة',
+      two: 'فائدتان للمراجعة',
+      one: 'فائدة واحدة للمراجعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get benefitsDueHint => 'تذكّرها قبل أن تراها، فهكذا تثبت';
+
+  @override
+  String pagesOf(int read, int total) {
+    return '$read من $total صفحة';
+  }
+
+  @override
+  String finishIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تُتمه بعد $count يوماً',
+      few: 'تُتمه بعد $count أيام',
+      two: 'تُتمه بعد يومين',
+      one: 'تُتمه غداً',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookTitle => 'عنوان الكتاب';
+
+  @override
+  String get bookAuthor => 'المؤلف (اختياري)';
+
+  @override
+  String get bookPages => 'عدد الصفحات';
+
+  @override
+  String get logPagesToday => 'كم صفحة قرأت اليوم؟';
+
+  @override
+  String readingLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سُجّلت $count صفحة',
+      few: 'سُجّلت $count صفحات',
+      two: 'سُجّلت صفحتان',
+      one: 'سُجّلت صفحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pagesLabel => 'الصفحات';
+
+  @override
+  String get benefitsTitle => 'الفوائد';
+
+  @override
+  String get addBenefit => 'فائدة';
+
+  @override
+  String get benefitsEmpty =>
+      'سجّل ما استفدته، وسنذكّرك به على فترات متباعدة حتى يثبت.';
+
+  @override
+  String get addBenefitHint =>
+      'اكتبها بكلماتك. السؤال يساعدك على استرجاعها قبل أن تراها.';
+
+  @override
+  String get benefitText => 'الفائدة';
+
+  @override
+  String get benefitQuestion => 'سؤال تتذكرها به (اختياري)';
+
+  @override
+  String get benefitPage => 'الصفحة (اختياري)';
+
+  @override
+  String pageN(int page) {
+    return 'صفحة $page';
+  }
+
+  @override
+  String get setBookAside => 'أجّل هذا الكتاب';
+
+  @override
+  String get reviewBenefits => 'مراجعة الفوائد';
+
+  @override
+  String get benefitsAllDone => 'راجعت كل فوائد اليوم';
+
+  @override
+  String benefitsReviewedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'راجعت $count فائدة',
+      few: 'راجعت $count فوائد',
+      two: 'راجعت فائدتين',
+      one: 'راجعت فائدة واحدة',
+      zero: 'لا شيء مستحق الآن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String benefitsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقيت $count فائدة',
+      few: 'بقيت $count فوائد',
+      two: 'بقيت فائدتان',
+      one: 'بقيت فائدة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get benefitRecallPrompt => 'ماذا تذكر من فائدة هذا الموضع؟';
+
+  @override
+  String get tapToShowBenefit => 'تذكّرها أولاً، ثم المس البطاقة';
+
+  @override
+  String get showBenefit => 'أظهر الفائدة';
+
+  @override
+  String get forgotIt => 'نسيتها';
+
+  @override
+  String get rememberedIt => 'تذكّرتها';
 }

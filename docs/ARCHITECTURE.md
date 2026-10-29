@@ -90,6 +90,12 @@ A reflection is tied to one ayah or a range in one surah (`note.written`). Editi
 
 Cards show the ayat from the verified text. The journal holds only the user's own words; it shows no tafsir. Tafsir will come only from a licensed source, cited.
 
+## Books
+
+`book.added`, `reading.logged` and `book.archived` build the shelf (`domain/books`): current books, then finished, then set aside. Reading a set-aside book brings it back. Stats count pages by worship day: this week, the last 30 days, and a daily pace over 14 days that includes days without reading, so the "done in N days" estimate stays honest. Logging any reading completes that day's reading awrad.
+
+A benefit (`benefit.added`) is a card the user writes, with an optional question. It is reviewed Leitner-style (`benefit.reviewed`): remembering moves it up a box (1, 3, 7, 16, 35, 80, 180 days); forgetting sends it back to one day.
+
 ## Reminders and call-style alarms
 
 Each wird has an `AlarmStyle`: none, notification, or call. `domain/alarms/alarm_plan.dart` turns the awrad and the next three worship days into concrete times (skipping past times and awrad already done), capped at 48 so iOS's 64-notification limit is never reached. Ids are stable per (day, wird), so rescheduling replaces rather than duplicates.

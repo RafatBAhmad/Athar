@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/alarms/incoming_call_screen.dart';
+import '../features/books/benefit_review_screen.dart';
+import '../features/books/books_screen.dart';
 import '../features/alarms/wird_focus_screen.dart';
 import '../features/insights/insights_screen.dart';
 import '../features/mushaf/mushaf_map_screen.dart';
@@ -13,7 +14,6 @@ import '../features/shell/home_shell.dart';
 import '../features/tadabbur/note_composer_screen.dart';
 import '../features/tadabbur/tadabbur_screen.dart';
 import '../features/today/today_screen.dart';
-import '../l10n/gen/app_localizations.dart';
 import 'providers.dart';
 
 /// Where the app opens. `main` overrides it when a reminder launched the app.
@@ -46,20 +46,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             GoRoute(path: '/tadabbur', builder: (_, _) => const TadabburScreen()),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/books',
-              builder: (context, _) => ComingSoonScreen(
-                title: AppLocalizations.of(context).tabBooks,
-                description: AppLocalizations.of(context).comingSoonBooks,
-                icon: Icons.local_library_rounded,
-              ),
-            ),
+            GoRoute(path: '/books', builder: (_, _) => const BooksScreen()),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: '/insights', builder: (_, _) => const InsightsScreen()),
           ]),
         ],
       ),
+      GoRoute(path: '/benefits', builder: (_, _) => const BenefitReviewScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(
         path: '/page/:page',

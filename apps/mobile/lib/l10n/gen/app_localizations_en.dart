@@ -156,20 +156,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsName => 'Your name';
 
   @override
-  String get comingSoonTitle => 'Being built';
-
-  @override
-  String get comingSoonMushaf =>
-      'Live mushaf map, recitation and the review engine.';
-
-  @override
-  String get comingSoonBooks => 'Reading tracking and benefit cards.';
-
-  @override
-  String get comingSoonInsights =>
-      'Year map, daily rhythm, lapse recovery and the Friday review.';
-
-  @override
   String get mushafTitle => 'Mushaf map';
 
   @override
@@ -887,4 +873,172 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get writeReflection => 'Write a reflection';
+
+  @override
+  String get addBook => 'Add a book';
+
+  @override
+  String get readingNow => 'Reading now';
+
+  @override
+  String finishedBooks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books finished',
+      one: '1 book finished',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setAside => 'Set aside';
+
+  @override
+  String get emptyShelfTitle => 'Your shelf is empty';
+
+  @override
+  String get emptyShelfBody =>
+      'Add the book you are reading, log your pages each day, and keep its benefits to review until they stay. Logging reading completes your reading wird.';
+
+  @override
+  String get pagesThisWeek => 'pages this week';
+
+  @override
+  String get daysReadThisWeek => 'days you read';
+
+  @override
+  String get pagesThisMonth => 'pages in 30 days';
+
+  @override
+  String benefitsDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count benefits to review',
+      one: '1 benefit to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get benefitsDueHint =>
+      'Recall it before you see it; that is how it stays';
+
+  @override
+  String pagesOf(int read, int total) {
+    return '$read of $total pages';
+  }
+
+  @override
+  String finishIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'done in $count days',
+      one: 'done tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookTitle => 'Title';
+
+  @override
+  String get bookAuthor => 'Author (optional)';
+
+  @override
+  String get bookPages => 'Number of pages';
+
+  @override
+  String get logPagesToday => 'How many pages did you read today?';
+
+  @override
+  String readingLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages logged',
+      one: '1 page logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pagesLabel => 'Pages';
+
+  @override
+  String get benefitsTitle => 'Benefits';
+
+  @override
+  String get addBenefit => 'Benefit';
+
+  @override
+  String get benefitsEmpty =>
+      'Write down what you learned; we will bring it back at growing intervals until it stays.';
+
+  @override
+  String get addBenefitHint =>
+      'In your own words. A question helps you recall it before you see it.';
+
+  @override
+  String get benefitText => 'Benefit';
+
+  @override
+  String get benefitQuestion => 'A question to recall it by (optional)';
+
+  @override
+  String get benefitPage => 'Page (optional)';
+
+  @override
+  String pageN(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String get setBookAside => 'Set this book aside';
+
+  @override
+  String get reviewBenefits => 'Review benefits';
+
+  @override
+  String get benefitsAllDone => 'All of today\'s benefits reviewed';
+
+  @override
+  String benefitsReviewedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You reviewed $count benefits',
+      one: 'You reviewed 1 benefit',
+      zero: 'Nothing due right now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String benefitsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count left',
+      one: '1 left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get benefitRecallPrompt => 'What do you remember from this passage?';
+
+  @override
+  String get tapToShowBenefit => 'Recall it first, then tap the card';
+
+  @override
+  String get showBenefit => 'Show the benefit';
+
+  @override
+  String get forgotIt => 'Forgot it';
+
+  @override
+  String get rememberedIt => 'Remembered it';
 }

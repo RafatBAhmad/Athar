@@ -50,12 +50,13 @@ Generated `*.g.dart` files are committed, so a fresh clone builds without this s
 | 1 · My trace | Year map, daily rhythm, lapse and re-entry plan, notes, Friday review | done |
 | 1 · Launch | Onboarding, reminders and call-style alarms, app icon and splash | done |
 | 2 · Tadabbur | Reflection journal tied to ayat, themes map, search, entry from the reader | done |
-| 2 | Books and benefit cards, recitation, iOS AlarmKit | planned |
+| 2 · Books | Shelf, daily pages and pace, benefit cards with spaced review | done |
+| 2 | Recitation, iOS AlarmKit | planned |
 | 3 | Companions, halaqa dashboard, sync API, watch | planned |
 
 ## Screens
 
-<img src="docs/screenshots/today.png" width="240" alt="Today"> <img src="docs/screenshots/mushaf-map.png" width="240" alt="Mushaf map"> <img src="docs/screenshots/mushaf-page.png" width="240" alt="Mushaf page"> <img src="docs/screenshots/insights.png" width="240" alt="My trace"> <img src="docs/screenshots/friday-review.png" width="240" alt="Friday review"> <img src="docs/screenshots/onboarding-awrad.png" width="240" alt="Onboarding"> <img src="docs/screenshots/call-alarm.png" width="240" alt="Call-style alarm"> <img src="docs/screenshots/onboarding-memorization.png" width="240" alt="Where memorization starts"> <img src="docs/screenshots/tadabbur.png" width="240" alt="Tadabbur journal"> <img src="docs/screenshots/tadabbur-note.png" width="240" alt="A reflection"> <img src="docs/screenshots/tadabbur-compose.png" width="240" alt="Writing a reflection">
+<img src="docs/screenshots/today.png" width="240" alt="Today"> <img src="docs/screenshots/mushaf-map.png" width="240" alt="Mushaf map"> <img src="docs/screenshots/mushaf-page.png" width="240" alt="Mushaf page"> <img src="docs/screenshots/insights.png" width="240" alt="My trace"> <img src="docs/screenshots/friday-review.png" width="240" alt="Friday review"> <img src="docs/screenshots/onboarding-awrad.png" width="240" alt="Onboarding"> <img src="docs/screenshots/call-alarm.png" width="240" alt="Call-style alarm"> <img src="docs/screenshots/onboarding-memorization.png" width="240" alt="Where memorization starts"> <img src="docs/screenshots/tadabbur.png" width="240" alt="Tadabbur journal"> <img src="docs/screenshots/tadabbur-note.png" width="240" alt="A reflection"> <img src="docs/screenshots/tadabbur-compose.png" width="240" alt="Writing a reflection"> <img src="docs/screenshots/books.png" width="240" alt="Books"> <img src="docs/screenshots/books-sheet.png" width="240" alt="A book"> <img src="docs/screenshots/benefit-card.png" width="240" alt="Benefit review">
 
 ## Content integrity
 

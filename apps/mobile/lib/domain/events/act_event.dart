@@ -133,6 +133,28 @@ sealed class EventPayload {
         );
       case NoteDeleted.kType:
         return NoteDeleted(noteId: j['noteId']! as String);
+      case BookAdded.kType:
+        return BookAdded(
+          bookId: j['bookId']! as String,
+          title: j['title']! as String,
+          author: (j['author'] as String?) ?? '',
+          totalPages: j['totalPages']! as int,
+        );
+      case BookArchived.kType:
+        return BookArchived(bookId: j['bookId']! as String);
+      case BenefitAdded.kType:
+        return BenefitAdded(
+          benefitId: j['benefitId']! as String,
+          bookId: j['bookId']! as String,
+          text: j['text']! as String,
+          question: j['question'] as String?,
+          page: j['page'] as int?,
+        );
+      case BenefitReviewed.kType:
+        return BenefitReviewed(
+          benefitId: j['benefitId']! as String,
+          remembered: j['remembered']! as bool,
+        );
       default:
         return UnknownPayload(type: type, raw: j);
     }
@@ -285,6 +307,72 @@ final class NoteDeleted extends EventPayload {
   String get type => kType;
   @override
   Map<String, Object?> toJson() => {'noteId': noteId};
+}
+
+/// A book the user starts reading.
+final class BookAdded extends EventPayload {
+  const BookAdded({required this.bookId, required this.title, this.author = '', required this.totalPages});
+  static const kType = 'book.added';
+  final String bookId;
+  final String title;
+  final String author;
+  final int totalPages;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() =>
+      {'bookId': bookId, 'title': title, 'author': author, 'totalPages': totalPages};
+}
+
+/// Sets a book aside without finishing it. Its reading history stays.
+final class BookArchived extends EventPayload {
+  const BookArchived({required this.bookId});
+  static const kType = 'book.archived';
+  final String bookId;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'bookId': bookId};
+}
+
+/// A benefit (فائدة) the user took from a book, to be reviewed with spacing.
+/// [question] is an optional prompt shown before the answer.
+final class BenefitAdded extends EventPayload {
+  const BenefitAdded({
+    required this.benefitId,
+    required this.bookId,
+    required this.text,
+    this.question,
+    this.page,
+  });
+  static const kType = 'benefit.added';
+  final String benefitId;
+  final String bookId;
+  final String text;
+  final String? question;
+  final int? page;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {
+        'benefitId': benefitId,
+        'bookId': bookId,
+        'text': text,
+        'question': ?question,
+        'page': ?page,
+      };
+}
+
+/// A benefit was reviewed: the user remembered it or not.
+final class BenefitReviewed extends EventPayload {
+  const BenefitReviewed({required this.benefitId, required this.remembered});
+  static const kType = 'benefit.reviewed';
+  final String benefitId;
+  final bool remembered;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'benefitId': benefitId, 'remembered': remembered};
 }
 
 /// An event written by a newer app version. Kept as-is so it survives

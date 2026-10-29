@@ -338,30 +338,6 @@ abstract class AppLocalizations {
   /// **'اسمك'**
   String get settingsName;
 
-  /// No description provided for @comingSoonTitle.
-  ///
-  /// In ar, this message translates to:
-  /// **'قيد البناء'**
-  String get comingSoonTitle;
-
-  /// No description provided for @comingSoonMushaf.
-  ///
-  /// In ar, this message translates to:
-  /// **'خريطة المصحف الحية، والتسميع، ومحرك المراجعة.'**
-  String get comingSoonMushaf;
-
-  /// No description provided for @comingSoonBooks.
-  ///
-  /// In ar, this message translates to:
-  /// **'تتبع القراءة وبطاقات الفوائد.'**
-  String get comingSoonBooks;
-
-  /// No description provided for @comingSoonInsights.
-  ///
-  /// In ar, this message translates to:
-  /// **'خريطة السنة، والإيقاع اليومي، وخطة العودة بعد الفتور، ومحاسبة الجمعة.'**
-  String get comingSoonInsights;
-
   /// No description provided for @mushafTitle.
   ///
   /// In ar, this message translates to:
@@ -1489,6 +1465,228 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتب تدبّراً'**
   String get writeReflection;
+
+  /// No description provided for @addBook.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف كتاباً'**
+  String get addBook;
+
+  /// No description provided for @readingNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرأ الآن'**
+  String get readingNow;
+
+  /// No description provided for @finishedBooks.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{أتممت كتاباً} =2{أتممت كتابين} few{أتممت {count} كتب} other{أتممت {count} كتاباً}}'**
+  String finishedBooks(int count);
+
+  /// No description provided for @setAside.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤجّلة'**
+  String get setAside;
+
+  /// No description provided for @emptyShelfTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفّك فارغ'**
+  String get emptyShelfTitle;
+
+  /// No description provided for @emptyShelfBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف الكتاب الذي تقرؤه، وسجّل صفحاتك كل يوم، واحفظ فوائده لتراجعها حتى تثبت. تسجيل القراءة يُتم وِرد القراءة تلقائياً.'**
+  String get emptyShelfBody;
+
+  /// No description provided for @pagesThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة هذا الأسبوع'**
+  String get pagesThisWeek;
+
+  /// No description provided for @daysReadThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام قرأت فيها'**
+  String get daysReadThisWeek;
+
+  /// No description provided for @pagesThisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة في 30 يوماً'**
+  String get pagesThisMonth;
+
+  /// No description provided for @benefitsDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{فائدة واحدة للمراجعة} =2{فائدتان للمراجعة} few{{count} فوائد للمراجعة} other{{count} فائدة للمراجعة}}'**
+  String benefitsDue(int count);
+
+  /// No description provided for @benefitsDueHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكّرها قبل أن تراها، فهكذا تثبت'**
+  String get benefitsDueHint;
+
+  /// No description provided for @pagesOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{read} من {total} صفحة'**
+  String pagesOf(int read, int total);
+
+  /// No description provided for @finishIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{تُتمه غداً} =2{تُتمه بعد يومين} few{تُتمه بعد {count} أيام} other{تُتمه بعد {count} يوماً}}'**
+  String finishIn(int count);
+
+  /// No description provided for @bookTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الكتاب'**
+  String get bookTitle;
+
+  /// No description provided for @bookAuthor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤلف (اختياري)'**
+  String get bookAuthor;
+
+  /// No description provided for @bookPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الصفحات'**
+  String get bookPages;
+
+  /// No description provided for @logPagesToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم صفحة قرأت اليوم؟'**
+  String get logPagesToday;
+
+  /// No description provided for @readingLogged.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{سُجّلت صفحة} =2{سُجّلت صفحتان} few{سُجّلت {count} صفحات} other{سُجّلت {count} صفحة}}'**
+  String readingLogged(int count);
+
+  /// No description provided for @pagesLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحات'**
+  String get pagesLabel;
+
+  /// No description provided for @benefitsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفوائد'**
+  String get benefitsTitle;
+
+  /// No description provided for @addBenefit.
+  ///
+  /// In ar, this message translates to:
+  /// **'فائدة'**
+  String get addBenefit;
+
+  /// No description provided for @benefitsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل ما استفدته، وسنذكّرك به على فترات متباعدة حتى يثبت.'**
+  String get benefitsEmpty;
+
+  /// No description provided for @addBenefitHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبها بكلماتك. السؤال يساعدك على استرجاعها قبل أن تراها.'**
+  String get addBenefitHint;
+
+  /// No description provided for @benefitText.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفائدة'**
+  String get benefitText;
+
+  /// No description provided for @benefitQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤال تتذكرها به (اختياري)'**
+  String get benefitQuestion;
+
+  /// No description provided for @benefitPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة (اختياري)'**
+  String get benefitPage;
+
+  /// No description provided for @pageN.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة {page}'**
+  String pageN(int page);
+
+  /// No description provided for @setBookAside.
+  ///
+  /// In ar, this message translates to:
+  /// **'أجّل هذا الكتاب'**
+  String get setBookAside;
+
+  /// No description provided for @reviewBenefits.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الفوائد'**
+  String get reviewBenefits;
+
+  /// No description provided for @benefitsAllDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجعت كل فوائد اليوم'**
+  String get benefitsAllDone;
+
+  /// No description provided for @benefitsReviewedCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا شيء مستحق الآن} =1{راجعت فائدة واحدة} =2{راجعت فائدتين} few{راجعت {count} فوائد} other{راجعت {count} فائدة}}'**
+  String benefitsReviewedCount(int count);
+
+  /// No description provided for @benefitsLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بقيت فائدة واحدة} =2{بقيت فائدتان} few{بقيت {count} فوائد} other{بقيت {count} فائدة}}'**
+  String benefitsLeft(int count);
+
+  /// No description provided for @benefitRecallPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا تذكر من فائدة هذا الموضع؟'**
+  String get benefitRecallPrompt;
+
+  /// No description provided for @tapToShowBenefit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكّرها أولاً، ثم المس البطاقة'**
+  String get tapToShowBenefit;
+
+  /// No description provided for @showBenefit.
+  ///
+  /// In ar, this message translates to:
+  /// **'أظهر الفائدة'**
+  String get showBenefit;
+
+  /// No description provided for @forgotIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيتها'**
+  String get forgotIt;
+
+  /// No description provided for @rememberedIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكّرتها'**
+  String get rememberedIt;
 }
 
 class _AppLocalizationsDelegate
