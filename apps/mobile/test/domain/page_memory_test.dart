@@ -73,6 +73,37 @@ void main() {
     expect(plan.newPages, [299]);
   });
 
+  test('pages known before the app start with the given stability', () {
+    final pages = model.replay([
+      ev(const PageMemorized(page: 600, stabilityDays: 30), t0),
+      ev(const PageMemorized(page: 1), t0),
+    ]);
+    expect(pages[600]!.stabilityDays, 30);
+    expect(pages[600]!.isDue(t0.add(const Duration(days: 29))), isFalse);
+    expect(pages[1]!.stabilityDays, 1);
+  });
+
+  test('pages known before the app go to far review, not near review', () {
+    final pages = model.replay([
+      for (var p = 582; p <= 604; p++) ev(PageMemorized(page: p, stabilityDays: 3), t0),
+      ev(const PageMemorized(page: 581), t0),
+    ]);
+    final plan = const ReviewPlanner(farCapacity: 10)
+        .plan(pages, t0.add(const Duration(days: 5)));
+    expect(plan.near, [581]);
+    expect(plan.far.length, 10);
+    expect(plan.far.every((p) => p >= 582), isTrue);
+  });
+
+  test('new pages follow the chosen direction and skip memorized ones', () {
+    final memory = {
+      603: PageMemory(page: 603, stabilityDays: 99, lastReviewed: t0, memorizedAt: t0),
+    };
+    final plan = const ReviewPlanner(newPerDay: 2)
+        .plan(memory, t0, nextNewPage: 604, direction: -1);
+    expect(plan.newPages, [604, 602]);
+  });
+
   test('grades follow recitation mistakes', () {
     expect(MemoryModel.gradeFromMistakes(0), ReviewGrade.easy);
     expect(MemoryModel.gradeFromMistakes(0, hesitations: 1), ReviewGrade.good);

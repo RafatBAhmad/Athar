@@ -48,6 +48,47 @@ class SettingsRepository {
   Future<void> setMethod(CalcMethod m) => _prefs.setString(_kMethod, m.name);
   Future<void> setMadhab(AsrMadhab m) => _prefs.setString(_kMadhab, m.name);
 
+  static const _kMemoNext = 'memo.next';
+  static const _kMemoDir = 'memo.direction';
+  static const _kMemoPerDay = 'memo.perDay';
+
+  /// Where new memorization continues. Null until the user starts.
+  MemorizationSettings get memorization => MemorizationSettings(
+        nextPage: _prefs.getInt(_kMemoNext),
+        direction: _prefs.getInt(_kMemoDir) ?? -1,
+        pagesPerDay: _prefs.getInt(_kMemoPerDay) ?? 1,
+      );
+
+  Future<void> setMemorization(MemorizationSettings m) async {
+    if (m.nextPage == null) {
+      await _prefs.remove(_kMemoNext);
+    } else {
+      await _prefs.setInt(_kMemoNext, m.nextPage!);
+    }
+    await _prefs.setInt(_kMemoDir, m.direction);
+    await _prefs.setInt(_kMemoPerDay, m.pagesPerDay);
+  }
+
   String? get userName => _prefs.getString(_kName);
   Future<void> setUserName(String n) => _prefs.setString(_kName, n);
+}
+
+/// How the user memorizes new pages.
+class MemorizationSettings {
+  const MemorizationSettings({this.nextPage, this.direction = -1, this.pagesPerDay = 1});
+
+  /// The next page to memorize, or null when no plan is set.
+  final int? nextPage;
+
+  /// -1 memorizes from An-Nas towards Al-Fatiha (the common way to start
+  /// with Juz 'Amma); +1 from Al-Fatiha onwards.
+  final int direction;
+  final int pagesPerDay;
+
+  MemorizationSettings copyWith({int? nextPage, int? direction, int? pagesPerDay}) =>
+      MemorizationSettings(
+        nextPage: nextPage ?? this.nextPage,
+        direction: direction ?? this.direction,
+        pagesPerDay: pagesPerDay ?? this.pagesPerDay,
+      );
 }

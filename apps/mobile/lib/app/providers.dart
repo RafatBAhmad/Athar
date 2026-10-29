@@ -1,6 +1,10 @@
 import 'dart:async';
+import 'dart:isolate';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
+import 'package:quran_data/quran_assets.dart';
+import 'package:quran_data/quran_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/db/app_database.dart';
@@ -104,3 +108,73 @@ final pageMemoryProvider = StreamProvider<Map<int, PageMemory>>((ref) => ref
     .watch(eventStoreProvider)
     .watchTypes({PageMemorized.kType, PageReviewed.kType})
     .map(const MemoryModel().replay));
+
+/// The verified Quran text, parsed off the UI thread once per launch.
+final quranTextProvider = FutureProvider<QuranText>((ref) async {
+  final raw = await rootBundle.loadString(QuranAssets.uthmani);
+  return Isolate.run(() => QuranText.parse(raw));
+});
+
+class MemorizationSettingsNotifier extends Notifier<MemorizationSettings> {
+  @override
+  MemorizationSettings build() => ref.watch(settingsRepositoryProvider).memorization;
+
+  Future<void> update(MemorizationSettings m) async {
+    await ref.read(settingsRepositoryProvider).setMemorization(m);
+    state = m;
+  }
+}
+
+final memorizationSettingsProvider =
+    NotifierProvider<MemorizationSettingsNotifier, MemorizationSettings>(
+        MemorizationSettingsNotifier.new);
+
+/// How strongly the user already knows pages they record in bulk.
+enum PriorStrength {
+  strong(30),
+  medium(10),
+  weak(3);
+
+  const PriorStrength(this.stabilityDays);
+  final double stabilityDays;
+}
+
+/// Records memorization and reviews as events.
+class MemorizationActions {
+  MemorizationActions(this._ref);
+  final Ref _ref;
+
+  LocalDate get _day => _ref.read(worshipDayProvider).date;
+  EventStore get _store => _ref.read(eventStoreProvider);
+
+  /// A page memorized today as part of the plan. Moves the plan forward.
+  Future<void> memorizeNew(int page) async {
+    await _store.append(PageMemorized(page: page), day: _day);
+    final m = _ref.read(memorizationSettingsProvider);
+    final memory = _ref.read(pageMemoryProvider).value ?? const {};
+    var next = page + m.direction;
+    while (next >= 1 && next <= 604 && memory.containsKey(next)) {
+      next += m.direction;
+    }
+    if (m.nextPage == page || m.nextPage == null) {
+      await _ref.read(memorizationSettingsProvider.notifier).update(
+            m.copyWith(nextPage: next.clamp(1, 604)),
+          );
+    }
+  }
+
+  /// Pages the user knew before the app (for example a whole juz).
+  Future<void> recordKnown(Iterable<int> pages, PriorStrength strength) async {
+    final memory = _ref.read(pageMemoryProvider).value ?? const {};
+    for (final p in pages) {
+      if (memory.containsKey(p)) continue;
+      await _store.append(
+          PageMemorized(page: p, stabilityDays: strength.stabilityDays), day: _day);
+    }
+  }
+
+  Future<void> review(int page, ReviewGrade grade) =>
+      _store.append(PageReviewed(page: page, grade: grade), day: _day);
+}
+
+final memorizationActionsProvider = Provider(MemorizationActions.new);

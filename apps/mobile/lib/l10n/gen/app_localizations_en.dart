@@ -172,4 +172,197 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get comingSoonInsights =>
       'Year map, daily rhythm, lapse recovery and the Friday review.';
+
+  @override
+  String get mushafTitle => 'Mushaf map';
+
+  @override
+  String get mushafSubtitle => '604 pages · one row per juz';
+
+  @override
+  String get statMemorized => 'Memorized';
+
+  @override
+  String get statJuz => 'juz';
+
+  @override
+  String get statDue => 'Due for review';
+
+  @override
+  String get statPage => 'pages';
+
+  @override
+  String get statNext => 'Next to memorize';
+
+  @override
+  String get legendStrong => 'Strong';
+
+  @override
+  String get legendFading => 'Fading';
+
+  @override
+  String get legendNotYet => 'Not yet';
+
+  @override
+  String get mapHint =>
+      'Tap a page for details, or a juz number to record it whole.';
+
+  @override
+  String pageLabel(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String juzLabel(int juz) {
+    return 'Juz $juz';
+  }
+
+  @override
+  String pageAndJuz(int page, int juz) {
+    return 'Page $page · Juz $juz';
+  }
+
+  @override
+  String get strength => 'Strength';
+
+  @override
+  String get lastReview => 'Last review';
+
+  @override
+  String get nextReview => 'Next review';
+
+  @override
+  String get reviewsCount => 'Reviews';
+
+  @override
+  String get dueNow => 'now';
+
+  @override
+  String get today => 'today';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'yesterday',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notMemorized => 'Not memorized yet.';
+
+  @override
+  String get openPage => 'Open page';
+
+  @override
+  String get markMemorized => 'I memorized it today';
+
+  @override
+  String get startPlanHere => 'Start my plan here';
+
+  @override
+  String recordJuzTitle(int juz) {
+    return 'Do you already know Juz $juz?';
+  }
+
+  @override
+  String get recordJuzBody =>
+      'Record it so it is scheduled for review instead of new memorization. How firm is it?';
+
+  @override
+  String get strengthStrong => 'Very firm';
+
+  @override
+  String get strengthMedium => 'Medium';
+
+  @override
+  String get strengthWeak => 'Needs review';
+
+  @override
+  String recordedJuz(int juz) {
+    return 'Juz $juz recorded';
+  }
+
+  @override
+  String get howWasReview => 'How did the review go?';
+
+  @override
+  String get gradeAgain => 'Forgot';
+
+  @override
+  String get gradeHard => 'Hard';
+
+  @override
+  String get gradeGood => 'Good';
+
+  @override
+  String get gradeEasy => 'Perfect';
+
+  @override
+  String reviewLogged(String when) {
+    return 'Review saved. Next $when';
+  }
+
+  @override
+  String get memorizedLogged => 'Added to your memorization';
+
+  @override
+  String get hideText => 'Hide verses';
+
+  @override
+  String get showText => 'Show verses';
+
+  @override
+  String get tapToReveal => 'Tap a verse to reveal it';
+
+  @override
+  String get logReview => 'Log review';
+
+  @override
+  String get loadingQuran => 'Loading the mushaf';
+
+  @override
+  String get planSettings => 'Memorization plan';
+
+  @override
+  String get planDirection => 'Direction';
+
+  @override
+  String get dirBackward => 'From An-Nas to Al-Fatiha';
+
+  @override
+  String get dirForward => 'From Al-Fatiha to An-Nas';
+
+  @override
+  String get planPerDay => 'New pages per day';
+
+  @override
+  String planNextPage(int page) {
+    return 'Next page: $page';
+  }
+
+  @override
+  String get aboutSources => 'Quran text source';
+
+  @override
+  String get tanzilCredit =>
+      'Quran text from the Tanzil Project (tanzil.net), Uthmani script v1.1, used verbatim without modification.';
+
+  @override
+  String get close => 'Close';
 }

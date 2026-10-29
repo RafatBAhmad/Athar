@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/mushaf/mushaf_map_screen.dart';
+import '../features/mushaf/mushaf_reader_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/today/today_screen.dart';
@@ -17,14 +19,7 @@ GoRouter buildRouter() => GoRouter(
               GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
             ]),
             StatefulShellBranch(routes: [
-              GoRoute(
-                path: '/mushaf',
-                builder: (context, _) => ComingSoonScreen(
-                  title: AppLocalizations.of(context).tabMushaf,
-                  description: AppLocalizations.of(context).comingSoonMushaf,
-                  icon: Icons.menu_book_rounded,
-                ),
-              ),
+              GoRoute(path: '/mushaf', builder: (_, _) => const MushafMapScreen()),
             ]),
             StatefulShellBranch(routes: [
               GoRoute(
@@ -59,5 +54,11 @@ GoRouter buildRouter() => GoRouter(
           ],
         ),
         GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+        GoRoute(
+          path: '/page/:page',
+          builder: (_, state) => MushafReaderScreen(
+            initialPage: (int.tryParse(state.pathParameters['page']!) ?? 1).clamp(1, 604),
+          ),
+        ),
       ],
     );

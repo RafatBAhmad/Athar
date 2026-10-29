@@ -65,6 +65,25 @@ void main() {
     expect(text.ayah((1, 1)).startsWith('بِسْمِ'), isTrue);
   });
 
+  test('the basmala splits off the first ayah of 112 surahs', () {
+    String bare(String x) => x.replaceAll('\u0651', '');
+    final reference = bare(text.ayah((1, 1)));
+    var split = 0;
+    for (var s = 1; s <= 114; s++) {
+      final parts = text.splitBasmala((s, 1));
+      if (s == 1 || s == 9) {
+        expect(parts, isNull, reason: 'surah $s');
+        continue;
+      }
+      expect(parts, isNotNull, reason: 'surah $s');
+      expect(bare(parts!.$1), reference, reason: 'surah $s');
+      expect('${parts.$1} ${parts.$2}', text.ayah((s, 1)), reason: 'verbatim, surah $s');
+      expect(parts.$2, isNotEmpty);
+      split++;
+    }
+    expect(split, 112);
+  });
+
   test('a damaged file is rejected', () {
     final raw = File('source/tanzil/quran-uthmani.txt').readAsStringSync();
     final missing = raw.replaceFirst(RegExp(r'^2\|255\|.*\n', multiLine: true), '');

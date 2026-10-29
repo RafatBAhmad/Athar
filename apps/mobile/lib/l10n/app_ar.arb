@@ -9,7 +9,16 @@
   "greetingMorning": "صباح الخير",
   "greetingEvening": "مساء الخير",
   "greetingWithName": "{greeting}، {name}",
-  "@greetingWithName": {"placeholders": {"greeting": {"type": "String"}, "name": {"type": "String"}}},
+  "@greetingWithName": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "prayerFajr": "الفجر",
   "prayerSunrise": "الشروق",
   "prayerDhuhr": "الظهر",
@@ -17,12 +26,36 @@
   "prayerMaghrib": "المغرب",
   "prayerIsha": "العشاء",
   "nextPrayerIn": "{prayer} بعد {time}",
-  "@nextPrayerIn": {"placeholders": {"prayer": {"type": "String"}, "time": {"type": "String"}}},
+  "@nextPrayerIn": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "consistency": "الثبات",
   "streakDays": "{count, plural, =0{ابدأ اليوم، ولو بورد صغير} =1{ثابت منذ يوم واحد} =2{ثابت منذ يومين} few{ثابت منذ {count} أيام} other{ثابت منذ {count} يوماً}}",
-  "@streakDays": {"placeholders": {"count": {"type": "int"}}},
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "doneOfPlanned": "أنجزت {done} من {planned} أوراد اليوم.",
-  "@doneOfPlanned": {"placeholders": {"done": {"type": "int"}, "planned": {"type": "int"}}},
+  "@doneOfPlanned": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
   "todayAwrad": "ورد اليوم",
   "memorizationPlan": "خطة الحفظ اليوم",
   "planNew": "حفظ جديد",
@@ -31,10 +64,22 @@
   "planEmpty": "لم تبدأ خطة الحفظ بعد",
   "planStart": "ابدأ من المصحف",
   "pagesCount": "{count, plural, =0{لا شيء} =1{صفحة} =2{صفحتان} few{{count} صفحات} other{{count} صفحة}}",
-  "@pagesCount": {"placeholders": {"count": {"type": "int"}}},
+  "@pagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "slotBeforeFajr": "قبل الفجر",
   "slotAfter": "بعد {prayer}",
-  "@slotAfter": {"placeholders": {"prayer": {"type": "String"}}},
+  "@slotAfter": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "slotDuha": "الضحى",
   "wirdDoneToast": "بارك الله فيك",
   "wirdUndone": "أُلغي التعليم",
@@ -50,5 +95,124 @@
   "comingSoonMushaf": "خريطة المصحف الحية، والتسميع، ومحرك المراجعة.",
   "comingSoonTadabbur": "دفتر التدبر المربوط بالآيات، وخريطة المواضيع، والتفاسير الموثقة.",
   "comingSoonBooks": "تتبع القراءة وبطاقات الفوائد.",
-  "comingSoonInsights": "خريطة السنة، والإيقاع اليومي، وخطة العودة بعد الفتور، ومحاسبة الجمعة."
+  "comingSoonInsights": "خريطة السنة، والإيقاع اليومي، وخطة العودة بعد الفتور، ومحاسبة الجمعة.",
+  "mushafTitle": "خريطة المصحف",
+  "mushafSubtitle": "604 صفحة · كل صف جزء",
+  "statMemorized": "محفوظ",
+  "statJuz": "جزء",
+  "statDue": "تستحق المراجعة",
+  "statPage": "صفحة",
+  "statNext": "الحفظ القادم",
+  "legendStrong": "قوي",
+  "legendFading": "يبهت",
+  "legendNotYet": "لم يُحفظ",
+  "mapHint": "المس أي صفحة لتفاصيلها، والمس رقم الجزء لتسجيله كاملاً.",
+  "pageLabel": "صفحة {page}",
+  "@pageLabel": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "juzLabel": "الجزء {juz}",
+  "@juzLabel": {
+    "placeholders": {
+      "juz": {
+        "type": "int"
+      }
+    }
+  },
+  "pageAndJuz": "صفحة {page} · الجزء {juz}",
+  "@pageAndJuz": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "juz": {
+        "type": "int"
+      }
+    }
+  },
+  "strength": "قوة الحفظ",
+  "lastReview": "آخر مراجعة",
+  "nextReview": "المراجعة القادمة",
+  "reviewsCount": "عدد المراجعات",
+  "dueNow": "الآن",
+  "today": "اليوم",
+  "inDays": "{count, plural, =1{غداً} =2{بعد يومين} few{بعد {count} أيام} other{بعد {count} يوماً}}",
+  "@inDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{count, plural, =0{اليوم} =1{أمس} =2{قبل يومين} few{قبل {count} أيام} other{قبل {count} يوماً}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notMemorized": "لم تُحفظ بعد.",
+  "openPage": "افتح الصفحة",
+  "markMemorized": "حفظتها اليوم",
+  "startPlanHere": "ابدأ خطة الحفظ من هنا",
+  "recordJuzTitle": "هل تحفظ الجزء {juz} من قبل؟",
+  "@recordJuzTitle": {
+    "placeholders": {
+      "juz": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJuzBody": "سجّله كاملاً حتى تُجدوَل مراجعته بدل حفظه من جديد. اختر مدى ثباته:",
+  "strengthStrong": "ثابت جداً",
+  "strengthMedium": "متوسط",
+  "strengthWeak": "يحتاج مراجعة",
+  "recordedJuz": "سُجّل الجزء {juz}",
+  "@recordedJuz": {
+    "placeholders": {
+      "juz": {
+        "type": "int"
+      }
+    }
+  },
+  "howWasReview": "كيف كانت المراجعة؟",
+  "gradeAgain": "نسيتها",
+  "gradeHard": "بصعوبة",
+  "gradeGood": "جيدة",
+  "gradeEasy": "متقنة",
+  "reviewLogged": "سُجّلت المراجعة. القادمة {when}",
+  "@reviewLogged": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "memorizedLogged": "مبارك، أُضيفت الصفحة لحفظك",
+  "hideText": "إخفاء الآيات",
+  "showText": "إظهار الآيات",
+  "tapToReveal": "المس الآية لإظهارها",
+  "logReview": "سجّل مراجعة",
+  "loadingQuran": "جارٍ تحميل المصحف",
+  "planSettings": "خطة الحفظ",
+  "planDirection": "اتجاه الحفظ",
+  "dirBackward": "من الناس إلى الفاتحة",
+  "dirForward": "من الفاتحة إلى الناس",
+  "planPerDay": "صفحات الحفظ الجديد يومياً",
+  "planNextPage": "الصفحة القادمة: {page}",
+  "@planNextPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutSources": "مصدر النص القرآني",
+  "tanzilCredit": "نص المصحف من مشروع تنزيل (tanzil.net)، الرسم العثماني، الإصدار 1.1، مستخدم كما هو دون أي تعديل.",
+  "close": "إغلاق"
 }

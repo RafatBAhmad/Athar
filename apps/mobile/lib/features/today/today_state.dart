@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../data/repositories/settings_repository.dart';
 import '../../domain/awrad/wird.dart';
 import '../../domain/consistency/consistency.dart';
 import '../../domain/events/act_event.dart';
@@ -44,6 +45,7 @@ final todayStateProvider = Provider<AsyncValue<TodayState>>((ref) {
     awrad: awrad.requireValue,
     events: events.requireValue,
     memory: memory.value ?? const {},
+    memorization: ref.watch(memorizationSettingsProvider),
     firstDay: firstDay.value,
   ));
 });
@@ -55,6 +57,7 @@ TodayState buildTodayState({
   required List<Wird> awrad,
   required List<ActEvent> events,
   required Map<int, PageMemory> memory,
+  MemorizationSettings memorization = const MemorizationSettings(),
   LocalDate? firstDay,
 }) {
   final done = completedByDay(events);
@@ -78,7 +81,8 @@ TodayState buildTodayState({
     day: day,
     schedule: scheduleDay(awrad, day, done[day.date] ?? const {}),
     report: report,
-    plan: const ReviewPlanner().plan(memory, now),
+    plan: ReviewPlanner(newPerDay: memorization.pagesPerDay)
+        .plan(memory, now, nextNewPage: memorization.nextPage, direction: memorization.direction),
   );
 }
 

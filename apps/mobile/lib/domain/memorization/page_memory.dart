@@ -12,6 +12,7 @@ class PageMemory {
     required this.memorizedAt,
     this.reviews = 0,
     this.lapses = 0,
+    this.knownBefore = false,
   });
 
   final int page;
@@ -22,6 +23,10 @@ class PageMemory {
   final DateTime memorizedAt;
   final int reviews;
   final int lapses;
+
+  /// Recorded as already known when the user started (e.g. a whole juz),
+  /// so it belongs to far review from day one.
+  final bool knownBefore;
 
   static const _factor = 19 / 81;
   static const _decay = -0.5;
@@ -41,7 +46,7 @@ class PageMemory {
 
   /// Pages memorized within [days] are in near review (مراجعة قريبة).
   bool isRecent(DateTime now, {int days = 30}) =>
-      now.difference(memorizedAt).inDays < days;
+      !knownBefore && now.difference(memorizedAt).inDays < days;
 }
 
 /// Turns page events into memory states. Pure: same events, same result.
@@ -68,6 +73,7 @@ class MemoryModel {
       memorizedAt: m.memorizedAt,
       reviews: m.reviews + 1,
       lapses: m.lapses + (grade == ReviewGrade.again ? 1 : 0),
+      knownBefore: m.knownBefore,
     );
   }
 
@@ -85,12 +91,13 @@ class MemoryModel {
     final pages = <int, PageMemory>{};
     for (final e in sorted) {
       switch (e.payload) {
-        case PageMemorized(:final page) when Mushaf.isValidPage(page):
+        case PageMemorized(:final page, :final stabilityDays) when Mushaf.isValidPage(page):
           pages[page] = PageMemory(
             page: page,
-            stabilityDays: initialStabilityDays,
+            stabilityDays: stabilityDays ?? initialStabilityDays,
             lastReviewed: e.occurredAt,
             memorizedAt: e.occurredAt,
+            knownBefore: stabilityDays != null,
           );
         case PageReviewed(:final page, :final grade):
           final m = pages[page];
@@ -122,8 +129,10 @@ class ReviewPlanner {
   final int farCapacity;
   final int nearWindowDays;
 
-  /// [nextNewPage] is the page the user is memorizing next, if any.
-  ReviewPlan plan(Map<int, PageMemory> memory, DateTime now, {int? nextNewPage}) {
+  /// [nextNewPage] is the page the user is memorizing next, if any;
+  /// [direction] is +1 (towards An-Nas) or -1 (towards Al-Fatiha).
+  ReviewPlan plan(Map<int, PageMemory> memory, DateTime now,
+      {int? nextNewPage, int direction = 1}) {
     final due = memory.values.where((m) => m.isDue(now)).toList()
       ..sort((a, b) => a.retrievability(now).compareTo(b.retrievability(now)));
     final near = [
@@ -138,7 +147,7 @@ class ReviewPlanner {
     if (nextNewPage != null) {
       for (var p = nextNewPage;
           newPages.length < newPerDay && Mushaf.isValidPage(p);
-          p++) {
+          p += direction) {
         if (!memory.containsKey(p)) newPages.add(p);
       }
     }

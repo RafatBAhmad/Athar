@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:quran_data/quran_assets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
@@ -79,7 +81,35 @@ class SettingsScreen extends ConsumerWidget {
               if (m != null) await notifier.setMadhab(m);
             },
           ),
+          const Divider(height: 24),
+          ListTile(
+            leading: const Icon(Icons.verified_outlined),
+            title: Text(l.aboutSources),
+            subtitle: Text(l.tanzilCredit, style: AppText.muted(12.5)),
+            isThreeLine: true,
+            onTap: () => _showLicense(context),
+          ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _showLicense(BuildContext context) async {
+    final l = AppLocalizations.of(context);
+    final license = await rootBundle.loadString(QuranAssets.license);
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.panel,
+        title: Text(l.aboutSources),
+        content: SingleChildScrollView(
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: SelectableText(license.trim(), style: AppText.body(12)),
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(l.close))],
       ),
     );
   }

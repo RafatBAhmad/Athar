@@ -92,7 +92,10 @@ sealed class EventPayload {
       case WirdUncompleted.kType:
         return WirdUncompleted(wirdId: j['wirdId']! as String);
       case PageMemorized.kType:
-        return PageMemorized(page: j['page']! as int);
+        return PageMemorized(
+          page: j['page']! as int,
+          stabilityDays: (j['stabilityDays'] as num?)?.toDouble(),
+        );
       case PageReviewed.kType:
         return PageReviewed(
           page: j['page']! as int,
@@ -137,15 +140,20 @@ final class WirdUncompleted extends EventPayload {
   Map<String, Object?> toJson() => {'wirdId': wirdId};
 }
 
-/// A mushaf page (1–604) was memorized for the first time.
+/// A mushaf page (1–604) was memorized.
+///
+/// [stabilityDays] is set when the user records pages they already knew
+/// before using the app, so well-known pages are not all due tomorrow.
 final class PageMemorized extends EventPayload {
-  const PageMemorized({required this.page});
+  const PageMemorized({required this.page, this.stabilityDays});
   static const kType = 'page.memorized';
   final int page;
+  final double? stabilityDays;
   @override
   String get type => kType;
   @override
-  Map<String, Object?> toJson() => {'page': page};
+  Map<String, Object?> toJson() =>
+      {'page': page, 'stabilityDays': ?stabilityDays};
 }
 
 /// How well a page was recalled during a review.

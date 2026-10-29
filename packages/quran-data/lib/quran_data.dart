@@ -113,6 +113,24 @@ class QuranText {
 
   String atIndex(int globalIndex) => _ayat[globalIndex];
 
+  /// Tanzil prefixes the basmala to the first ayah of every surah except
+  /// al-Fatiha (where it is ayah 1) and at-Tawba (which has none). For
+  /// display on its own line, this returns that prefix and the rest of the
+  /// ayah, both taken verbatim from the source string. Returns null when the
+  /// ayah carries no separate basmala.
+  (String basmala, String body)? splitBasmala(AyahRef ref) {
+    final (s, a) = ref;
+    if (a != 1 || s == 1 || s == 9) return null;
+    final t = ayah(ref);
+    var spaces = 0;
+    for (var i = 0; i < t.length; i++) {
+      if (t.codeUnitAt(i) == 0x20 && ++spaces == 4) {
+        return (t.substring(0, i), t.substring(i + 1));
+      }
+    }
+    return null;
+  }
+
   /// Parses Tanzil's "Text (with aya numbers)" format: `surah|ayah|text`,
   /// with `#` comment lines. Throws if anything is missing or out of order,
   /// so a damaged file never reaches the screen.
