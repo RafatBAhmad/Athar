@@ -214,5 +214,173 @@
   },
   "aboutSources": "مصدر النص القرآني",
   "tanzilCredit": "نص المصحف من مشروع تنزيل (tanzil.net)، الرسم العثماني، الإصدار 1.1، مستخدم كما هو دون أي تعديل.",
-  "close": "إغلاق"
+  "close": "إغلاق",
+  "insightsTitle": "أثري",
+  "last30Days": "آخر 30 يوماً",
+  "scoreStrong": "ثبات قوي",
+  "scoreMedium": "ثبات متوسط",
+  "scoreStarting": "بداية الطريق",
+  "scoreMeaning": "يقيس انتظامك لا كثرة عملك.",
+  "trendUp": "أعلى من الشهر الماضي {points, plural, =1{بنقطة واحدة} =2{بنقطتين} few{بـ {points} نقاط} other{بـ {points} نقطة}}.",
+  "@trendUp": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "trendDown": "أقل من الشهر الماضي {points, plural, =1{بنقطة واحدة} =2{بنقطتين} few{بـ {points} نقاط} other{بـ {points} نقطة}}.",
+  "@trendDown": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "trendSame": "مثل الشهر الماضي.",
+  "yearTitle": "سنتك في مربعات",
+  "yearSubtitle": "كل مربع يوم",
+  "less": "أقل",
+  "more": "أكثر",
+  "notEnoughData": "تكتمل تحليلاتك بعد أسبوع من الاستخدام. بقي {days, plural, =1{يوم} =2{يومان} few{{days} أيام} other{{days} يوماً}}.",
+  "@notEnoughData": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "lapseOngoingTitle": "عُد بخطوة صغيرة",
+  "lapseOngoingBody": "انقطعت {days, plural, =1{يوماً} =2{يومين} few{{days} أيام} other{{days} يوماً}}. لا بأس، المهم أن تعود. هذه خطة صغيرة:",
+  "@lapseOngoingBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "lapseRecoveredTitle": "عُدت بعد فتور",
+  "lapseRecoveredBody": "انقطعت {days, plural, =1{يوماً} =2{يومين} few{{days} أيام} other{{days} يوماً}} ({from} – {to})، ثم عدت. الحمد لله.",
+  "@lapseRecoveredBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reentryStep1": "الأيام 1–3: {wird} فقط",
+  "@reentryStep1": {
+    "placeholders": {
+      "wird": {
+        "type": "String"
+      }
+    }
+  },
+  "reentryStep2": "الأيام 4–7: أضف {wird}",
+  "@reentryStep2": {
+    "placeholders": {
+      "wird": {
+        "type": "String"
+      }
+    }
+  },
+  "reentryStep3": "الأسبوع الثاني: العودة لوردك كاملاً",
+  "reentryStart": "ابدأ الآن",
+  "rhythmTitle": "إيقاعك اليومي",
+  "rhythmSubtitle": "نسبة ما أنجزته في كل وقت",
+  "windowAfterFajr": "بعد الفجر",
+  "windowDuha": "الضحى",
+  "windowAfterDhuhr": "بعد الظهر",
+  "windowAfterAsr": "بعد العصر",
+  "windowAfterMaghrib": "بعد المغرب",
+  "windowAfterIsha": "بعد العشاء",
+  "windowSuhoor": "السَّحَر",
+  "notesTitle": "ملاحظات عنك",
+  "noteBestWindow": "أقوى أوقاتك {window} ({percent}%).",
+  "@noteBestWindow": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "noteWeakWindow": "أضعف أوقاتك {window}. جرّب نقل ورد منه إلى وقت أقوى.",
+  "@noteWeakWindow": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "noteWeakDay": "نشاطك يضعف يوم {day}. هل تجعل ورد هذا اليوم أخف؟",
+  "@noteWeakDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "noteRamadan": "بقي معك بعد رمضان {percent}% من مستواك فيه. أكثر ما ثبتّ عليه: {wird}.",
+  "@noteRamadan": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "wird": {
+        "type": "String"
+      }
+    }
+  },
+  "noteBestStreak": "أطول ثبات لك: {days, plural, =1{يوم واحد} =2{يومان} few{{days} أيام} other{{days} يوماً}}.",
+  "@noteBestStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "noNotesYet": "تظهر الملاحظات بعد أسابيع من الاستخدام.",
+  "fridayTitle": "محاسبة الجمعة",
+  "fridaySubtitle": "مراجعة هادئة لأسبوعك",
+  "fridayAwrad": "أوراد أنجزتها",
+  "fridayMemorized": "صفحات حفظ جديد",
+  "fridayReviewed": "مراجعات",
+  "fridayMissed": "أكثر ما فاتك",
+  "fridayLastIntention": "نيّتك السابقة",
+  "fridayIntention": "نيّتك للأسبوع القادم",
+  "fridayIntentionHint": "اكتب نيّتك",
+  "fridaySave": "احفظ النية",
+  "fridaySaved": "حُفظت نيتك. أعانك الله عليها",
+  "intention1": "قيام ثلاث ليالٍ",
+  "intention2": "صفحتان حفظ جديد",
+  "intention3": "أذكار الصباح والمساء كل يوم",
+  "intention4": "صدقة يوم الاثنين",
+  "ofCount": "{done} من {total}",
+  "@ofCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timesCount": "{count, plural, =1{مرة} =2{مرتان} few{{count} مرات} other{{count} مرة}}",
+  "@timesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

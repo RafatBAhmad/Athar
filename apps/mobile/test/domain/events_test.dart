@@ -23,6 +23,7 @@ void main() {
       const PageReviewed(page: 604, grade: ReviewGrade.good, mistakes: 1),
       const DhikrSessionCompleted(setId: 'masa', count: 106),
       const ReadingLogged(bookId: 'riyad', pages: 10),
+      const IntentionSet(text: 'قيام 3 ليالٍ'),
     ];
     for (final p in payloads) {
       final back = ActEvent.fromJson(

@@ -178,3 +178,14 @@ class MemorizationActions {
 }
 
 final memorizationActionsProvider = Provider(MemorizationActions.new);
+
+/// About a year of events, for the analytics on the "My trace" screen.
+final yearEventsProvider = StreamProvider<List<ActEvent>>((ref) {
+  final day = ref.watch(worshipDayProvider.select((d) => d.date));
+  return ref.watch(eventStoreProvider).watchSince(day.addDays(-400));
+});
+
+/// Records the user's intention for the coming week.
+final intentionActionProvider = Provider((ref) => (String text) => ref
+    .read(eventStoreProvider)
+    .append(IntentionSet(text: text), day: ref.read(worshipDayProvider).date));

@@ -116,30 +116,34 @@ class ConsistencyModel {
   }
 
   /// Lapses between [from] and [to] inclusive, oldest first.
+  ///
+  /// A gap counts as a lapse when it lasts [minLapseDays] or more and the
+  /// two weeks before it had at least [minKeptBeforeLapse] kept days, so a
+  /// regular weekly rest day does not hide a real lapse.
   List<Lapse> findLapses({
     required Map<LocalDate, DayActivity> history,
     required LocalDate from,
     required LocalDate to,
   }) {
+    bool kept(LocalDate d) => history[d]?.kept ?? false;
     final out = <Lapse>[];
-    var keptRun = 0;
     LocalDate? gapStart;
     var keptBeforeGap = 0;
     for (var d = from; !d.isAfter(to); d = d.addDays(1)) {
-      final isKept = history[d]?.kept ?? false;
-      if (isKept) {
+      if (kept(d)) {
         if (gapStart != null) {
           final gapDays = d.daysSince(gapStart);
           if (gapDays >= minLapseDays && keptBeforeGap >= minKeptBeforeLapse) {
             out.add(Lapse(start: gapStart, end: d.addDays(-1)));
           }
           gapStart = null;
-          keptRun = 0;
         }
-        keptRun++;
       } else if (gapStart == null) {
         gapStart = d;
-        keptBeforeGap = keptRun;
+        keptBeforeGap = 0;
+        for (var b = d.addDays(-14); b.isBefore(d); b = b.addDays(1)) {
+          if (!b.isBefore(from) && kept(b)) keptBeforeGap++;
+        }
       }
     }
     // A gap still open at the end is an ongoing lapse.

@@ -685,6 +685,336 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إغلاق'**
   String get close;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أثري'**
+  String get insightsTitle;
+
+  /// No description provided for @last30Days.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر 30 يوماً'**
+  String get last30Days;
+
+  /// No description provided for @scoreStrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثبات قوي'**
+  String get scoreStrong;
+
+  /// No description provided for @scoreMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثبات متوسط'**
+  String get scoreMedium;
+
+  /// No description provided for @scoreStarting.
+  ///
+  /// In ar, this message translates to:
+  /// **'بداية الطريق'**
+  String get scoreStarting;
+
+  /// No description provided for @scoreMeaning.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقيس انتظامك لا كثرة عملك.'**
+  String get scoreMeaning;
+
+  /// No description provided for @trendUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعلى من الشهر الماضي {points, plural, =1{بنقطة واحدة} =2{بنقطتين} few{بـ {points} نقاط} other{بـ {points} نقطة}}.'**
+  String trendUp(int points);
+
+  /// No description provided for @trendDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل من الشهر الماضي {points, plural, =1{بنقطة واحدة} =2{بنقطتين} few{بـ {points} نقاط} other{بـ {points} نقطة}}.'**
+  String trendDown(int points);
+
+  /// No description provided for @trendSame.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثل الشهر الماضي.'**
+  String get trendSame;
+
+  /// No description provided for @yearTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنتك في مربعات'**
+  String get yearTitle;
+
+  /// No description provided for @yearSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل مربع يوم'**
+  String get yearSubtitle;
+
+  /// No description provided for @less.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل'**
+  String get less;
+
+  /// No description provided for @more.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكثر'**
+  String get more;
+
+  /// No description provided for @notEnoughData.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكتمل تحليلاتك بعد أسبوع من الاستخدام. بقي {days, plural, =1{يوم} =2{يومان} few{{days} أيام} other{{days} يوماً}}.'**
+  String notEnoughData(int days);
+
+  /// No description provided for @lapseOngoingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُد بخطوة صغيرة'**
+  String get lapseOngoingTitle;
+
+  /// No description provided for @lapseOngoingBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'انقطعت {days, plural, =1{يوماً} =2{يومين} few{{days} أيام} other{{days} يوماً}}. لا بأس، المهم أن تعود. هذه خطة صغيرة:'**
+  String lapseOngoingBody(int days);
+
+  /// No description provided for @lapseRecoveredTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُدت بعد فتور'**
+  String get lapseRecoveredTitle;
+
+  /// No description provided for @lapseRecoveredBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'انقطعت {days, plural, =1{يوماً} =2{يومين} few{{days} أيام} other{{days} يوماً}} ({from} – {to})، ثم عدت. الحمد لله.'**
+  String lapseRecoveredBody(int days, String from, String to);
+
+  /// No description provided for @reentryStep1.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام 1–3: {wird} فقط'**
+  String reentryStep1(String wird);
+
+  /// No description provided for @reentryStep2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام 4–7: أضف {wird}'**
+  String reentryStep2(String wird);
+
+  /// No description provided for @reentryStep3.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع الثاني: العودة لوردك كاملاً'**
+  String get reentryStep3;
+
+  /// No description provided for @reentryStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الآن'**
+  String get reentryStart;
+
+  /// No description provided for @rhythmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاعك اليومي'**
+  String get rhythmTitle;
+
+  /// No description provided for @rhythmSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة ما أنجزته في كل وقت'**
+  String get rhythmSubtitle;
+
+  /// No description provided for @windowAfterFajr.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الفجر'**
+  String get windowAfterFajr;
+
+  /// No description provided for @windowDuha.
+  ///
+  /// In ar, this message translates to:
+  /// **'الضحى'**
+  String get windowDuha;
+
+  /// No description provided for @windowAfterDhuhr.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الظهر'**
+  String get windowAfterDhuhr;
+
+  /// No description provided for @windowAfterAsr.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد العصر'**
+  String get windowAfterAsr;
+
+  /// No description provided for @windowAfterMaghrib.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد المغرب'**
+  String get windowAfterMaghrib;
+
+  /// No description provided for @windowAfterIsha.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد العشاء'**
+  String get windowAfterIsha;
+
+  /// No description provided for @windowSuhoor.
+  ///
+  /// In ar, this message translates to:
+  /// **'السَّحَر'**
+  String get windowSuhoor;
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات عنك'**
+  String get notesTitle;
+
+  /// No description provided for @noteBestWindow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقوى أوقاتك {window} ({percent}%).'**
+  String noteBestWindow(String window, int percent);
+
+  /// No description provided for @noteWeakWindow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضعف أوقاتك {window}. جرّب نقل ورد منه إلى وقت أقوى.'**
+  String noteWeakWindow(String window);
+
+  /// No description provided for @noteWeakDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاطك يضعف يوم {day}. هل تجعل ورد هذا اليوم أخف؟'**
+  String noteWeakDay(String day);
+
+  /// No description provided for @noteRamadan.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقي معك بعد رمضان {percent}% من مستواك فيه. أكثر ما ثبتّ عليه: {wird}.'**
+  String noteRamadan(int percent, String wird);
+
+  /// No description provided for @noteBestStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أطول ثبات لك: {days, plural, =1{يوم واحد} =2{يومان} few{{days} أيام} other{{days} يوماً}}.'**
+  String noteBestStreak(int days);
+
+  /// No description provided for @noNotesYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر الملاحظات بعد أسابيع من الاستخدام.'**
+  String get noNotesYet;
+
+  /// No description provided for @fridayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاسبة الجمعة'**
+  String get fridayTitle;
+
+  /// No description provided for @fridaySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة هادئة لأسبوعك'**
+  String get fridaySubtitle;
+
+  /// No description provided for @fridayAwrad.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوراد أنجزتها'**
+  String get fridayAwrad;
+
+  /// No description provided for @fridayMemorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحات حفظ جديد'**
+  String get fridayMemorized;
+
+  /// No description provided for @fridayReviewed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعات'**
+  String get fridayReviewed;
+
+  /// No description provided for @fridayMissed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكثر ما فاتك'**
+  String get fridayMissed;
+
+  /// No description provided for @fridayLastIntention.
+  ///
+  /// In ar, this message translates to:
+  /// **'نيّتك السابقة'**
+  String get fridayLastIntention;
+
+  /// No description provided for @fridayIntention.
+  ///
+  /// In ar, this message translates to:
+  /// **'نيّتك للأسبوع القادم'**
+  String get fridayIntention;
+
+  /// No description provided for @fridayIntentionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب نيّتك'**
+  String get fridayIntentionHint;
+
+  /// No description provided for @fridaySave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ النية'**
+  String get fridaySave;
+
+  /// No description provided for @fridaySaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت نيتك. أعانك الله عليها'**
+  String get fridaySaved;
+
+  /// No description provided for @intention1.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيام ثلاث ليالٍ'**
+  String get intention1;
+
+  /// No description provided for @intention2.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحتان حفظ جديد'**
+  String get intention2;
+
+  /// No description provided for @intention3.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الصباح والمساء كل يوم'**
+  String get intention3;
+
+  /// No description provided for @intention4.
+  ///
+  /// In ar, this message translates to:
+  /// **'صدقة يوم الاثنين'**
+  String get intention4;
+
+  /// No description provided for @ofCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {total}'**
+  String ofCount(int done, int total);
+
+  /// No description provided for @timesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{مرة} =2{مرتان} few{{count} مرات} other{{count} مرة}}'**
+  String timesCount(int count);
 }
 
 class _AppLocalizationsDelegate

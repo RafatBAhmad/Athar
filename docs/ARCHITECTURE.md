@@ -53,9 +53,21 @@ The headline metric is a 0–100 **consistency score** over the last 30 days:
 
 - A day is **kept** when at least one wird was completed.
 - `score = 100 × (0.7 × keptRatio + 0.3 × completionRatio)`, both weighted toward recent days (half‑life 10 days).
-- A **lapse (فتور)** is a run of 3+ unkept days that follows a kept period. The app answers a lapse with a small re‑entry plan, never with blame.
+- A **lapse (فتور)** is a run of 3+ unkept days after two weeks with at least 7 kept days (so a regular weekly rest day does not hide one). The app answers a lapse with a small re‑entry plan, never with blame.
 
 This rewards a small daily wird over a large irregular one, which is the product's founding principle.
+
+## "My trace" analytics
+
+All computed on device from the log (`domain/insights`):
+
+| Insight | Rule |
+|---|---|
+| Year map | 52 Saturday-to-Friday weeks; each day 0–4 by share of awrad kept (memorization work alone keeps a day). |
+| Daily rhythm | For each part of the day (after Fajr … before dawn), awrad kept ÷ awrad planned there, last 30 days. |
+| Weak weekday | A weekday ≥ 20 points below the others over the last 8 weeks (needs 4 weeks of history). |
+| Ramadan carry-over | Kept rate in the days after the last Ramadan ÷ kept rate during it, and the wird kept best. |
+| Friday review | The last seven worship days: awrad kept, pages memorized and reviewed, the wird missed most, last intention. |
 
 ## Memorization model
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/insights/insights_screen.dart';
 import '../features/mushaf/mushaf_map_screen.dart';
 import '../features/mushaf/mushaf_reader_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -42,14 +43,7 @@ GoRouter buildRouter() => GoRouter(
               ),
             ]),
             StatefulShellBranch(routes: [
-              GoRoute(
-                path: '/insights',
-                builder: (context, _) => ComingSoonScreen(
-                  title: AppLocalizations.of(context).tabInsights,
-                  description: AppLocalizations.of(context).comingSoonInsights,
-                  icon: Icons.insights_rounded,
-                ),
-              ),
+              GoRoute(path: '/insights', builder: (_, _) => const InsightsScreen()),
             ]),
           ],
         ),

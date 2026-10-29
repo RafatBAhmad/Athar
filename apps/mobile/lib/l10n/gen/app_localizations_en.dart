@@ -365,4 +365,239 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get insightsTitle => 'My trace';
+
+  @override
+  String get last30Days => 'Last 30 days';
+
+  @override
+  String get scoreStrong => 'Strong consistency';
+
+  @override
+  String get scoreMedium => 'Moderate consistency';
+
+  @override
+  String get scoreStarting => 'Getting started';
+
+  @override
+  String get scoreMeaning => 'Measures regularity, not volume.';
+
+  @override
+  String trendUp(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return '$_temp0 above last month.';
+  }
+
+  @override
+  String trendDown(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return '$_temp0 below last month.';
+  }
+
+  @override
+  String get trendSame => 'Same as last month.';
+
+  @override
+  String get yearTitle => 'Your year in squares';
+
+  @override
+  String get yearSubtitle => 'One square per day';
+
+  @override
+  String get less => 'Less';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String notEnoughData(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Insights fill in after a week of use. $_temp0 to go.';
+  }
+
+  @override
+  String get lapseOngoingTitle => 'Come back with a small step';
+
+  @override
+  String lapseOngoingBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'You\'ve been away $_temp0. What matters is returning. A small plan:';
+  }
+
+  @override
+  String get lapseRecoveredTitle => 'You came back';
+
+  @override
+  String lapseRecoveredBody(int days, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'You were away $_temp0 ($from – $to), then returned. Alhamdulillah.';
+  }
+
+  @override
+  String reentryStep1(String wird) {
+    return 'Days 1–3: $wird only';
+  }
+
+  @override
+  String reentryStep2(String wird) {
+    return 'Days 4–7: add $wird';
+  }
+
+  @override
+  String get reentryStep3 => 'Week 2: back to your full wird';
+
+  @override
+  String get reentryStart => 'Start now';
+
+  @override
+  String get rhythmTitle => 'Your daily rhythm';
+
+  @override
+  String get rhythmSubtitle => 'Share kept in each part of the day';
+
+  @override
+  String get windowAfterFajr => 'After Fajr';
+
+  @override
+  String get windowDuha => 'Duha';
+
+  @override
+  String get windowAfterDhuhr => 'After Dhuhr';
+
+  @override
+  String get windowAfterAsr => 'After Asr';
+
+  @override
+  String get windowAfterMaghrib => 'After Maghrib';
+
+  @override
+  String get windowAfterIsha => 'After Isha';
+
+  @override
+  String get windowSuhoor => 'Before dawn';
+
+  @override
+  String get notesTitle => 'Notes about you';
+
+  @override
+  String noteBestWindow(String window, int percent) {
+    return 'Your strongest time is $window ($percent%).';
+  }
+
+  @override
+  String noteWeakWindow(String window) {
+    return 'Your weakest time is $window. Try moving a wird to a stronger time.';
+  }
+
+  @override
+  String noteWeakDay(String day) {
+    return 'You slip on ${day}s. Make that day\'s wird lighter?';
+  }
+
+  @override
+  String noteRamadan(int percent, String wird) {
+    return '$percent% of your Ramadan level stayed with you. Kept best: $wird.';
+  }
+
+  @override
+  String noteBestStreak(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Longest streak: $_temp0.';
+  }
+
+  @override
+  String get noNotesYet => 'Notes appear after a few weeks of use.';
+
+  @override
+  String get fridayTitle => 'Friday review';
+
+  @override
+  String get fridaySubtitle => 'A calm look at your week';
+
+  @override
+  String get fridayAwrad => 'Awrad kept';
+
+  @override
+  String get fridayMemorized => 'New pages';
+
+  @override
+  String get fridayReviewed => 'Reviews';
+
+  @override
+  String get fridayMissed => 'Missed most';
+
+  @override
+  String get fridayLastIntention => 'Your last intention';
+
+  @override
+  String get fridayIntention => 'Intention for next week';
+
+  @override
+  String get fridayIntentionHint => 'Write your intention';
+
+  @override
+  String get fridaySave => 'Save intention';
+
+  @override
+  String get fridaySaved => 'Intention saved. May Allah help you keep it';
+
+  @override
+  String get intention1 => 'Night prayer three nights';
+
+  @override
+  String get intention2 => 'Two new pages';
+
+  @override
+  String get intention3 => 'Morning and evening adhkar daily';
+
+  @override
+  String get intention4 => 'Charity on Monday';
+
+  @override
+  String ofCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String timesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'once',
+    );
+    return '$_temp0';
+  }
 }

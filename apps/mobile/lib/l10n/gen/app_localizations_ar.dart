@@ -373,4 +373,253 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get close => 'إغلاق';
+
+  @override
+  String get insightsTitle => 'أثري';
+
+  @override
+  String get last30Days => 'آخر 30 يوماً';
+
+  @override
+  String get scoreStrong => 'ثبات قوي';
+
+  @override
+  String get scoreMedium => 'ثبات متوسط';
+
+  @override
+  String get scoreStarting => 'بداية الطريق';
+
+  @override
+  String get scoreMeaning => 'يقيس انتظامك لا كثرة عملك.';
+
+  @override
+  String trendUp(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'بـ $points نقطة',
+      few: 'بـ $points نقاط',
+      two: 'بنقطتين',
+      one: 'بنقطة واحدة',
+    );
+    return 'أعلى من الشهر الماضي $_temp0.';
+  }
+
+  @override
+  String trendDown(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'بـ $points نقطة',
+      few: 'بـ $points نقاط',
+      two: 'بنقطتين',
+      one: 'بنقطة واحدة',
+    );
+    return 'أقل من الشهر الماضي $_temp0.';
+  }
+
+  @override
+  String get trendSame => 'مثل الشهر الماضي.';
+
+  @override
+  String get yearTitle => 'سنتك في مربعات';
+
+  @override
+  String get yearSubtitle => 'كل مربع يوم';
+
+  @override
+  String get less => 'أقل';
+
+  @override
+  String get more => 'أكثر';
+
+  @override
+  String notEnoughData(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوماً',
+      few: '$days أيام',
+      two: 'يومان',
+      one: 'يوم',
+    );
+    return 'تكتمل تحليلاتك بعد أسبوع من الاستخدام. بقي $_temp0.';
+  }
+
+  @override
+  String get lapseOngoingTitle => 'عُد بخطوة صغيرة';
+
+  @override
+  String lapseOngoingBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوماً',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوماً',
+    );
+    return 'انقطعت $_temp0. لا بأس، المهم أن تعود. هذه خطة صغيرة:';
+  }
+
+  @override
+  String get lapseRecoveredTitle => 'عُدت بعد فتور';
+
+  @override
+  String lapseRecoveredBody(int days, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوماً',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوماً',
+    );
+    return 'انقطعت $_temp0 ($from – $to)، ثم عدت. الحمد لله.';
+  }
+
+  @override
+  String reentryStep1(String wird) {
+    return 'الأيام 1–3: $wird فقط';
+  }
+
+  @override
+  String reentryStep2(String wird) {
+    return 'الأيام 4–7: أضف $wird';
+  }
+
+  @override
+  String get reentryStep3 => 'الأسبوع الثاني: العودة لوردك كاملاً';
+
+  @override
+  String get reentryStart => 'ابدأ الآن';
+
+  @override
+  String get rhythmTitle => 'إيقاعك اليومي';
+
+  @override
+  String get rhythmSubtitle => 'نسبة ما أنجزته في كل وقت';
+
+  @override
+  String get windowAfterFajr => 'بعد الفجر';
+
+  @override
+  String get windowDuha => 'الضحى';
+
+  @override
+  String get windowAfterDhuhr => 'بعد الظهر';
+
+  @override
+  String get windowAfterAsr => 'بعد العصر';
+
+  @override
+  String get windowAfterMaghrib => 'بعد المغرب';
+
+  @override
+  String get windowAfterIsha => 'بعد العشاء';
+
+  @override
+  String get windowSuhoor => 'السَّحَر';
+
+  @override
+  String get notesTitle => 'ملاحظات عنك';
+
+  @override
+  String noteBestWindow(String window, int percent) {
+    return 'أقوى أوقاتك $window ($percent%).';
+  }
+
+  @override
+  String noteWeakWindow(String window) {
+    return 'أضعف أوقاتك $window. جرّب نقل ورد منه إلى وقت أقوى.';
+  }
+
+  @override
+  String noteWeakDay(String day) {
+    return 'نشاطك يضعف يوم $day. هل تجعل ورد هذا اليوم أخف؟';
+  }
+
+  @override
+  String noteRamadan(int percent, String wird) {
+    return 'بقي معك بعد رمضان $percent% من مستواك فيه. أكثر ما ثبتّ عليه: $wird.';
+  }
+
+  @override
+  String noteBestStreak(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوماً',
+      few: '$days أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return 'أطول ثبات لك: $_temp0.';
+  }
+
+  @override
+  String get noNotesYet => 'تظهر الملاحظات بعد أسابيع من الاستخدام.';
+
+  @override
+  String get fridayTitle => 'محاسبة الجمعة';
+
+  @override
+  String get fridaySubtitle => 'مراجعة هادئة لأسبوعك';
+
+  @override
+  String get fridayAwrad => 'أوراد أنجزتها';
+
+  @override
+  String get fridayMemorized => 'صفحات حفظ جديد';
+
+  @override
+  String get fridayReviewed => 'مراجعات';
+
+  @override
+  String get fridayMissed => 'أكثر ما فاتك';
+
+  @override
+  String get fridayLastIntention => 'نيّتك السابقة';
+
+  @override
+  String get fridayIntention => 'نيّتك للأسبوع القادم';
+
+  @override
+  String get fridayIntentionHint => 'اكتب نيّتك';
+
+  @override
+  String get fridaySave => 'احفظ النية';
+
+  @override
+  String get fridaySaved => 'حُفظت نيتك. أعانك الله عليها';
+
+  @override
+  String get intention1 => 'قيام ثلاث ليالٍ';
+
+  @override
+  String get intention2 => 'صفحتان حفظ جديد';
+
+  @override
+  String get intention3 => 'أذكار الصباح والمساء كل يوم';
+
+  @override
+  String get intention4 => 'صدقة يوم الاثنين';
+
+  @override
+  String ofCount(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String timesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرة',
+      few: '$count مرات',
+      two: 'مرتان',
+      one: 'مرة',
+    );
+    return '$_temp0';
+  }
 }

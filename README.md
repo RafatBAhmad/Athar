@@ -47,12 +47,13 @@ Generated `*.g.dart` files are committed, so a fresh clone builds without this s
 |---|---|---|
 | 1 · Foundation | Event log, prayer times, awrad, consistency score, Today screen | done |
 | 1 · Mushaf | Mushaf map, reader with verified text, memorize/review logging, plan | done |
-| 2 | Recitation, tadabbur journal, books, Friday review | planned |
+| 1 · My trace | Year map, daily rhythm, lapse and re-entry plan, notes, Friday review | done |
+| 2 | Recitation, tadabbur journal, books | planned |
 | 3 | Companions, halaqa dashboard, sync API, watch | planned |
 
 ## Screens
 
-<img src="docs/screenshots/today.png" width="240" alt="Today"> <img src="docs/screenshots/mushaf-map.png" width="240" alt="Mushaf map"> <img src="docs/screenshots/mushaf-page.png" width="240" alt="Mushaf page">
+<img src="docs/screenshots/today.png" width="240" alt="Today"> <img src="docs/screenshots/mushaf-map.png" width="240" alt="Mushaf map"> <img src="docs/screenshots/mushaf-page.png" width="240" alt="Mushaf page"> <img src="docs/screenshots/insights.png" width="240" alt="My trace"> <img src="docs/screenshots/friday-review.png" width="240" alt="Friday review">
 
 ## Content integrity
 

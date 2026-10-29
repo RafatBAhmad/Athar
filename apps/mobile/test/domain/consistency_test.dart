@@ -55,4 +55,19 @@ void main() {
     expect(lapses.single.start, start.addDays(10));
     expect(lapses.single.days, 4);
   });
+
+  test('a weekly rest day does not hide a real lapse', () {
+    // Three weeks keeping six days of seven, then five days away, then back.
+    final start = today.addDays(-30);
+    final h = <LocalDate, DayActivity>{};
+    for (var i = 0; i <= 30; i++) {
+      final d = start.addDays(i);
+      final away = i >= 21 && i < 26;
+      final rest = i % 7 == 3;
+      h[d] = DayActivity(date: d, done: away || rest ? 0 : 2, planned: 7);
+    }
+    final lapses = model.findLapses(history: h, from: start, to: today);
+    expect(lapses.length, 1);
+    expect(lapses.single.days, 5);
+  });
 }

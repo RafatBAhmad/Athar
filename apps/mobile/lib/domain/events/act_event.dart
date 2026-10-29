@@ -112,6 +112,8 @@ sealed class EventPayload {
           bookId: j['bookId']! as String,
           pages: j['pages']! as int,
         );
+      case IntentionSet.kType:
+        return IntentionSet(text: j['text']! as String);
       default:
         return UnknownPayload(type: type, raw: j);
     }
@@ -199,6 +201,17 @@ final class ReadingLogged extends EventPayload {
   String get type => kType;
   @override
   Map<String, Object?> toJson() => {'bookId': bookId, 'pages': pages};
+}
+
+/// The user's intention for the coming week, set during the Friday review.
+final class IntentionSet extends EventPayload {
+  const IntentionSet({required this.text});
+  static const kType = 'intention.set';
+  final String text;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'text': text};
 }
 
 /// An event written by a newer app version. Kept as-is so it survives
