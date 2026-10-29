@@ -1,0 +1,52 @@
+name: build-apk
+
+# Manual only: Actions → build-apk → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'release (signed with the upload key if set) or debug'
+        type: choice
+        options: [release, debug]
+        default: release
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.7
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Signing key
+        if: inputs.mode == 'release'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No upload key in secrets; this APK is signed with the debug key."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/upload.jks
+          printf 'storeFile=upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
+      - run: flutter build apk --${{ inputs.mode }} --build-number=${{ github.run_number }}
+      - uses: actions/upload-artifact@v5
+        with:
+          name: athar-${{ inputs.mode }}-apk-${{ github.run_number }}
+          path: apps/mobile/build/app/outputs/flutter-apk/app-${{ inputs.mode }}.apk
+          retention-days: 30
