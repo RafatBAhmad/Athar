@@ -62,9 +62,10 @@ icon = sky(S)
 icon.alpha_composite(mark(S))
 save(icon.convert("RGB"), "assets/branding/icon.png", 1024)
 
-# Android adaptive icon: the system crops to a circle or squircle, so the
-# mark sits inside the central 66% safe zone on a transparent foreground.
-save(mark(S, scale=0.62), "assets/branding/icon_foreground.png", 1024)
+# Android adaptive icon: flutter_launcher_icons insets the foreground by 16%
+# and the system crops to a circle or squircle; at 1.15 the mark still stays inside
+# the central safe zone.
+save(mark(S, scale=1.15), "assets/branding/icon_foreground.png", 1024)
 save(sky(S).convert("RGB"), "assets/branding/icon_background.png", 1024)
 
 # Splash mark: transparent, centred, shown on the night colour.
