@@ -93,7 +93,6 @@
   "settingsName": "اسمك",
   "comingSoonTitle": "قيد البناء",
   "comingSoonMushaf": "خريطة المصحف الحية، والتسميع، ومحرك المراجعة.",
-  "comingSoonTadabbur": "دفتر التدبر المربوط بالآيات، وخريطة المواضيع، والتفاسير الموثقة.",
   "comingSoonBooks": "تتبع القراءة وبطاقات الفوائد.",
   "comingSoonInsights": "خريطة السنة، والإيقاع اليومي، وخطة العودة بعد الفتور، ومحاسبة الجمعة.",
   "mushafTitle": "خريطة المصحف",
@@ -445,5 +444,87 @@
   "onbFromFatihaHint": "على ترتيب المصحف من البقرة فما بعدها",
   "onbMemoNoneHintFwd": "نبدأ معك من سورة الفاتحة، صفحة كل يوم",
   "onbMemoJuz1": "أحفظ الجزء الأول",
-  "onbMemoJuz1Hint": "نسجله محفوظاً ونجدول مراجعته، ونكمل من الجزء الثاني"
+  "onbMemoJuz1Hint": "نسجله محفوظاً ونجدول مراجعته، ونكمل من الجزء الثاني",
+  "newNote": "تدبّر جديد",
+  "editNote": "تعديل التدبر",
+  "tadabburSubtitle": "{count, plural, =1{تدبّر واحد} =2{تدبّران} few{{count} تدبّرات} other{{count} تدبّراً}} مع الآيات",
+  "@tadabburSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchNotes": "ابحث في تدبّراتك",
+  "themesTitle": "خريطة المواضيع",
+  "themesHint": "الأكبر أكثر تكراراً، والخط يجمع موضوعين التقيا في آية. المس موضوعاً لتصفية التدبرات.",
+  "allNotes": "الكل",
+  "noResults": "لا نتائج",
+  "emptyJournalTitle": "ابدأ دفتر تدبّرك",
+  "emptyJournalBody": "اختر آية استوقفتك، واكتب ما فهمته منها وكيف ستعمل بها، وصنّفها بموضوع. يمكنك أيضاً لمس رقم أي آية وأنت تقرأ في المصحف.",
+  "composerSurah": "السورة",
+  "composerFrom": "من آية",
+  "composerTo": "إلى آية",
+  "composerHint": "ما الذي استوقفك في هذه الآيات؟ وكيف ستعمل بها؟",
+  "composerTags": "المواضيع",
+  "composerTagsHint": "أضف موضوعاً، مثل: الصبر",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "deleteNote": "حذف",
+  "deleteNoteConfirm": "حذف هذا التدبر من دفترك؟",
+  "noteSaved": "حُفظ تدبّرك",
+  "noteDeleted": "حُذف التدبر",
+  "openInMushaf": "افتحها في المصحف",
+  "relatedNotes": "تدبّرات تشاركها الموضوع",
+  "ayahRef": "{surah} {ayah}",
+  "@ayahRef": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahRange": "{surah} {from}–{to}",
+  "@ayahRange": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSurah": "ابحث عن سورة",
+  "ayatCount": "{count, plural, =1{آية} =2{آيتان} few{{count} آيات} other{{count} آية}}",
+  "@ayatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectOnAyah": "تدبّر الآية {ayah}",
+  "@reflectOnAyah": {
+    "placeholders": {
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "notesOnAyah": "{count, plural, =1{لك تدبّر واحد عليها} =2{لك تدبّران عليها} few{لك {count} تدبّرات عليها} other{لك {count} تدبّراً عليها}}",
+  "@notesOnAyah": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "writeReflection": "اكتب تدبّراً"
 }

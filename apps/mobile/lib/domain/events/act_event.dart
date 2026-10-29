@@ -73,6 +73,8 @@ class ActEvent {
   int get hashCode => id.hashCode;
 }
 
+List<String> _strings(Object? v) => [for (final x in (v as List?) ?? const []) x as String];
+
 /// Typed body of an event. Add new kinds here and to [decode].
 sealed class EventPayload {
   const EventPayload();
@@ -114,6 +116,23 @@ sealed class EventPayload {
         );
       case IntentionSet.kType:
         return IntentionSet(text: j['text']! as String);
+      case NoteWritten.kType:
+        return NoteWritten(
+          noteId: j['noteId']! as String,
+          surah: j['surah']! as int,
+          ayahFrom: j['ayahFrom']! as int,
+          ayahTo: j['ayahTo']! as int,
+          text: j['text']! as String,
+          tags: _strings(j['tags']),
+        );
+      case NoteEdited.kType:
+        return NoteEdited(
+          noteId: j['noteId']! as String,
+          text: j['text']! as String,
+          tags: _strings(j['tags']),
+        );
+      case NoteDeleted.kType:
+        return NoteDeleted(noteId: j['noteId']! as String);
       default:
         return UnknownPayload(type: type, raw: j);
     }
@@ -212,6 +231,60 @@ final class IntentionSet extends EventPayload {
   String get type => kType;
   @override
   Map<String, Object?> toJson() => {'text': text};
+}
+
+/// A reflection (تدبر) on an ayah or a range of ayat in one surah.
+final class NoteWritten extends EventPayload {
+  const NoteWritten({
+    required this.noteId,
+    required this.surah,
+    required this.ayahFrom,
+    required this.ayahTo,
+    required this.text,
+    this.tags = const [],
+  });
+  static const kType = 'note.written';
+  final String noteId;
+  final int surah;
+  final int ayahFrom;
+  final int ayahTo;
+  final String text;
+  final List<String> tags;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {
+        'noteId': noteId,
+        'surah': surah,
+        'ayahFrom': ayahFrom,
+        'ayahTo': ayahTo,
+        'text': text,
+        'tags': tags,
+      };
+}
+
+/// Replaces the text and tags of a [NoteWritten]. The original stays in the log.
+final class NoteEdited extends EventPayload {
+  const NoteEdited({required this.noteId, required this.text, this.tags = const []});
+  static const kType = 'note.edited';
+  final String noteId;
+  final String text;
+  final List<String> tags;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'noteId': noteId, 'text': text, 'tags': tags};
+}
+
+/// Hides a note from the journal. Compensating: nothing is erased.
+final class NoteDeleted extends EventPayload {
+  const NoteDeleted({required this.noteId});
+  static const kType = 'note.deleted';
+  final String noteId;
+  @override
+  String get type => kType;
+  @override
+  Map<String, Object?> toJson() => {'noteId': noteId};
 }
 
 /// An event written by a newer app version. Kept as-is so it survives

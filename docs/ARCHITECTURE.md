@@ -80,6 +80,16 @@ Each mushaf page has a memory state inspired by FSRS:
 - New memorization starts from one end of the mushaf only: An-Nas going back (Juz 'Amma first) or Al-Fatiha going forward. The next page is not stored; it is the first unmemorized page from that end, derived from the log. Pages elsewhere can only be recorded as known before.
 - The mushaf map paints each page by its current `R`. The daily plan combines new memorization, near review (pages learned in the last 30 days) and far review (lowest `R` first, capped by daily capacity).
 
+## Tadabbur journal
+
+A reflection is tied to one ayah or a range in one surah (`note.written`). Editing writes `note.edited` and deleting writes `note.deleted`; the original stays in the log. `domain/tadabbur` folds them into the journal and provides:
+
+- **Search** that folds Arabic spelling: harakat and tatweel are ignored, and أ/إ/آ, ى/ي and ة/ه match each other.
+- **Themes**: user tags, normalized and deduplicated. The themes map draws the most used tags with lines between tags that met on the same note.
+- **Related reflections**: other notes that share a theme, so one ayah leads to another.
+
+Cards show the ayat from the verified text. The journal holds only the user's own words; it shows no tafsir. Tafsir will come only from a licensed source, cited.
+
 ## Reminders and call-style alarms
 
 Each wird has an `AlarmStyle`: none, notification, or call. `domain/alarms/alarm_plan.dart` turns the awrad and the next three worship days into concrete times (skipping past times and awrad already done), capped at 48 so iOS's 64-notification limit is never reached. Ids are stable per (day, wird), so rescheduling replaces rather than duplicates.

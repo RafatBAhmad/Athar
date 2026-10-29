@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:quran_data/quran_data.dart';
 
 import '../../app/providers.dart';
@@ -9,7 +10,10 @@ import '../../core/theme/app_theme.dart';
 import '../../domain/events/act_event.dart';
 import '../../domain/memorization/mushaf.dart';
 import '../../domain/memorization/page_memory.dart';
+import '../../domain/tadabbur/journal.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../tadabbur/tadabbur_providers.dart';
+import '../tadabbur/tadabbur_screen.dart';
 import 'strength_colors.dart';
 
 /// Reads the mushaf page by page and records memorization and reviews.
@@ -36,6 +40,7 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final text = ref.watch(quranTextProvider);
+    final notes = ref.watch(notesProvider).value ?? const <Note>[];
     return Scaffold(
       appBar: AppBar(
         title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -62,6 +67,8 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
               page: i + 1,
               text: value,
               hidden: _hidden,
+              notes: notes,
+              onAyah: (surah, ayah) => _showAyahSheet(context, surah, ayah, value),
             ),
           ),
         AsyncError(:final error) => Center(child: Text('$error', style: AppText.muted(13))),
@@ -71,13 +78,72 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
   }
 }
 
+/// Reflect on an ayah, or reopen what was written on it.
+void _showAyahSheet(BuildContext context, int surah, int ayah, QuranText quran) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.panel,
+    showDragHandle: true,
+    builder: (context) => Consumer(builder: (context, ref, _) {
+      final l = AppLocalizations.of(context);
+      final notes = [
+        for (final n in ref.watch(notesProvider).value ?? const <Note>[])
+          if (n.covers(surah, ayah)) n
+      ];
+      return ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
+        child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(20, 0, 20, 24), children: [
+          Text(l.reflectOnAyah(ayah), style: AppText.display(18)),
+          Text(QuranIndex.surah(surah).name, style: AppText.muted(12.5)),
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            icon: const Icon(Icons.edit_rounded),
+            label: Text(l.writeReflection),
+            onPressed: () {
+              Navigator.pop(context);
+              context.push('/note/new?surah=$surah&ayah=$ayah');
+            },
+          ),
+          if (notes.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(l.notesOnAyah(notes.length), style: AppText.muted(13)),
+            const SizedBox(height: 8),
+            for (final n in notes) ...[
+              NoteCard(
+                note: n,
+                quran: quran,
+                now: ref.watch(clockProvider)(),
+                onTap: () {
+                  Navigator.pop(context);
+                  showNoteSheet(context, n.id);
+                },
+              ),
+              const SizedBox(height: 8),
+            ],
+          ],
+        ]),
+      );
+    }),
+  );
+}
+
 /// One page: surah banners, the basmala on its own line, and the ayat as
 /// continuous text with numbered markers.
 class _PageBody extends StatefulWidget {
-  const _PageBody({super.key, required this.page, required this.text, required this.hidden});
+  const _PageBody({
+    super.key,
+    required this.page,
+    required this.text,
+    required this.hidden,
+    required this.notes,
+    required this.onAyah,
+  });
   final int page;
   final QuranText text;
   final bool hidden;
+  final List<Note> notes;
+  final void Function(int surah, int ayah) onAyah;
 
   @override
   State<_PageBody> createState() => _PageBodyState();
@@ -143,7 +209,13 @@ class _PageBodyState extends State<_PageBody> {
               ? quran.copyWith(color: Colors.transparent, background: Paint()..color = AppColors.panel2)
               : quran,
         ))
-        ..add(WidgetSpan(alignment: PlaceholderAlignment.middle, child: _AyahMarker(ayah)))
+        ..add(WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: GestureDetector(
+            onTap: () => widget.onAyah(surah, ayah),
+            child: _AyahMarker(ayah, noted: widget.notes.any((n) => n.covers(surah, ayah))),
+          ),
+        ))
         ..add(const TextSpan(text: ' '));
     }
     flush();
@@ -182,8 +254,11 @@ class _SurahBanner extends StatelessWidget {
 }
 
 class _AyahMarker extends StatelessWidget {
-  const _AyahMarker(this.number);
+  const _AyahMarker(this.number, {this.noted = false});
   final int number;
+
+  /// The user has a reflection on this ayah.
+  final bool noted;
 
   static String _arabicDigits(int n) =>
       n.toString().split('').map((d) => '٠١٢٣٤٥٦٧٨٩'[int.parse(d)]).join();
@@ -196,9 +271,10 @@ class _AyahMarker extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: AppColors.dawn.withValues(alpha: 0.7), width: 1.2),
+          color: noted ? AppColors.sage.withValues(alpha: 0.16) : null,
+          border: Border.all(color: noted ? AppColors.sage : AppColors.dawn.withValues(alpha: 0.7), width: 1.2),
         ),
-        child: Text(_arabicDigits(number), style: AppText.body(11.5, color: AppColors.dawn)),
+        child: Text(_arabicDigits(number), style: AppText.body(11.5, color: noted ? AppColors.sage : AppColors.dawn)),
       );
 }
 

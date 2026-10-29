@@ -163,10 +163,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Live mushaf map, recitation and the review engine.';
 
   @override
-  String get comingSoonTadabbur =>
-      'Verse-linked reflection journal, theme map and cited tafsir.';
-
-  @override
   String get comingSoonBooks => 'Reading tracking and benefit cards.';
 
   @override
@@ -765,4 +761,130 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onbMemoJuz1Hint =>
       'We record it, schedule its review, and continue from Juz 2';
+
+  @override
+  String get newNote => 'New reflection';
+
+  @override
+  String get editNote => 'Edit reflection';
+
+  @override
+  String tadabburSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reflections',
+      one: '1 reflection',
+    );
+    return '$_temp0 on the Quran';
+  }
+
+  @override
+  String get searchNotes => 'Search your reflections';
+
+  @override
+  String get themesTitle => 'Themes map';
+
+  @override
+  String get themesHint =>
+      'Bigger circles come up more; a line joins themes that met on one ayah. Tap a theme to filter.';
+
+  @override
+  String get allNotes => 'All';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String get emptyJournalTitle => 'Start your reflection journal';
+
+  @override
+  String get emptyJournalBody =>
+      'Pick an ayah that stopped you, write what you understood and how you will act on it, and give it a theme. You can also tap any ayah number while reading the mushaf.';
+
+  @override
+  String get composerSurah => 'Surah';
+
+  @override
+  String get composerFrom => 'From ayah';
+
+  @override
+  String get composerTo => 'To ayah';
+
+  @override
+  String get composerHint =>
+      'What stopped you in these ayat? How will you act on it?';
+
+  @override
+  String get composerTags => 'Themes';
+
+  @override
+  String get composerTagsHint => 'Add a theme, e.g. patience';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get deleteNote => 'Delete';
+
+  @override
+  String get deleteNoteConfirm => 'Delete this reflection from your journal?';
+
+  @override
+  String get noteSaved => 'Reflection saved';
+
+  @override
+  String get noteDeleted => 'Reflection deleted';
+
+  @override
+  String get openInMushaf => 'Open in mushaf';
+
+  @override
+  String get relatedNotes => 'Reflections on the same theme';
+
+  @override
+  String ayahRef(String surah, int ayah) {
+    return '$surah $ayah';
+  }
+
+  @override
+  String ayahRange(String surah, int from, int to) {
+    return '$surah $from–$to';
+  }
+
+  @override
+  String get searchSurah => 'Search surahs';
+
+  @override
+  String ayatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayat',
+      one: '1 ayah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reflectOnAyah(int ayah) {
+    return 'Reflect on ayah $ayah';
+  }
+
+  @override
+  String notesOnAyah(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count reflections on it',
+      one: 'You have 1 reflection on it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get writeReflection => 'Write a reflection';
 }

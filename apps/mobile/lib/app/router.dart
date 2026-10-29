@@ -10,6 +10,8 @@ import '../features/mushaf/mushaf_reader_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
+import '../features/tadabbur/note_composer_screen.dart';
+import '../features/tadabbur/tadabbur_screen.dart';
 import '../features/today/today_screen.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'providers.dart';
@@ -41,14 +43,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             GoRoute(path: '/mushaf', builder: (_, _) => const MushafMapScreen()),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/tadabbur',
-              builder: (context, _) => ComingSoonScreen(
-                title: AppLocalizations.of(context).tabTadabbur,
-                description: AppLocalizations.of(context).comingSoonTadabbur,
-                icon: Icons.edit_note_rounded,
-              ),
-            ),
+            GoRoute(path: '/tadabbur', builder: (_, _) => const TadabburScreen()),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
@@ -71,6 +66,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => MushafReaderScreen(
           initialPage: (int.tryParse(state.pathParameters['page']!) ?? 1).clamp(1, 604),
         ),
+      ),
+      GoRoute(
+        path: '/note/new',
+        builder: (_, state) => NoteComposerScreen(
+          surah: int.tryParse(state.uri.queryParameters['surah'] ?? '') ?? 1,
+          ayah: int.tryParse(state.uri.queryParameters['ayah'] ?? '') ?? 1,
+        ),
+      ),
+      GoRoute(
+        path: '/note/:id/edit',
+        builder: (_, state) => NoteComposerScreen(noteId: state.pathParameters['id']),
       ),
       GoRoute(path: '/call/:wird', builder: (_, state) => IncomingCallScreen(wirdId: state.pathParameters['wird']!)),
       GoRoute(path: '/wird/:wird', builder: (_, state) => WirdFocusScreen(wirdId: state.pathParameters['wird']!)),

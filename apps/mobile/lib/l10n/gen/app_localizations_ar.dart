@@ -167,10 +167,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'خريطة المصحف الحية، والتسميع، ومحرك المراجعة.';
 
   @override
-  String get comingSoonTadabbur =>
-      'دفتر التدبر المربوط بالآيات، وخريطة المواضيع، والتفاسير الموثقة.';
-
-  @override
   String get comingSoonBooks => 'تتبع القراءة وبطاقات الفوائد.';
 
   @override
@@ -780,4 +776,135 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get onbMemoJuz1Hint =>
       'نسجله محفوظاً ونجدول مراجعته، ونكمل من الجزء الثاني';
+
+  @override
+  String get newNote => 'تدبّر جديد';
+
+  @override
+  String get editNote => 'تعديل التدبر';
+
+  @override
+  String tadabburSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تدبّراً',
+      few: '$count تدبّرات',
+      two: 'تدبّران',
+      one: 'تدبّر واحد',
+    );
+    return '$_temp0 مع الآيات';
+  }
+
+  @override
+  String get searchNotes => 'ابحث في تدبّراتك';
+
+  @override
+  String get themesTitle => 'خريطة المواضيع';
+
+  @override
+  String get themesHint =>
+      'الأكبر أكثر تكراراً، والخط يجمع موضوعين التقيا في آية. المس موضوعاً لتصفية التدبرات.';
+
+  @override
+  String get allNotes => 'الكل';
+
+  @override
+  String get noResults => 'لا نتائج';
+
+  @override
+  String get emptyJournalTitle => 'ابدأ دفتر تدبّرك';
+
+  @override
+  String get emptyJournalBody =>
+      'اختر آية استوقفتك، واكتب ما فهمته منها وكيف ستعمل بها، وصنّفها بموضوع. يمكنك أيضاً لمس رقم أي آية وأنت تقرأ في المصحف.';
+
+  @override
+  String get composerSurah => 'السورة';
+
+  @override
+  String get composerFrom => 'من آية';
+
+  @override
+  String get composerTo => 'إلى آية';
+
+  @override
+  String get composerHint => 'ما الذي استوقفك في هذه الآيات؟ وكيف ستعمل بها؟';
+
+  @override
+  String get composerTags => 'المواضيع';
+
+  @override
+  String get composerTagsHint => 'أضف موضوعاً، مثل: الصبر';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get deleteNote => 'حذف';
+
+  @override
+  String get deleteNoteConfirm => 'حذف هذا التدبر من دفترك؟';
+
+  @override
+  String get noteSaved => 'حُفظ تدبّرك';
+
+  @override
+  String get noteDeleted => 'حُذف التدبر';
+
+  @override
+  String get openInMushaf => 'افتحها في المصحف';
+
+  @override
+  String get relatedNotes => 'تدبّرات تشاركها الموضوع';
+
+  @override
+  String ayahRef(String surah, int ayah) {
+    return '$surah $ayah';
+  }
+
+  @override
+  String ayahRange(String surah, int from, int to) {
+    return '$surah $from–$to';
+  }
+
+  @override
+  String get searchSurah => 'ابحث عن سورة';
+
+  @override
+  String ayatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آية',
+      few: '$count آيات',
+      two: 'آيتان',
+      one: 'آية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reflectOnAyah(int ayah) {
+    return 'تدبّر الآية $ayah';
+  }
+
+  @override
+  String notesOnAyah(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'لك $count تدبّراً عليها',
+      few: 'لك $count تدبّرات عليها',
+      two: 'لك تدبّران عليها',
+      one: 'لك تدبّر واحد عليها',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get writeReflection => 'اكتب تدبّراً';
 }

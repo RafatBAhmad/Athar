@@ -350,12 +350,6 @@ abstract class AppLocalizations {
   /// **'خريطة المصحف الحية، والتسميع، ومحرك المراجعة.'**
   String get comingSoonMushaf;
 
-  /// No description provided for @comingSoonTadabbur.
-  ///
-  /// In ar, this message translates to:
-  /// **'دفتر التدبر المربوط بالآيات، وخريطة المواضيع، والتفاسير الموثقة.'**
-  String get comingSoonTadabbur;
-
   /// No description provided for @comingSoonBooks.
   ///
   /// In ar, this message translates to:
@@ -1309,6 +1303,192 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'نسجله محفوظاً ونجدول مراجعته، ونكمل من الجزء الثاني'**
   String get onbMemoJuz1Hint;
+
+  /// No description provided for @newNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدبّر جديد'**
+  String get newNote;
+
+  /// No description provided for @editNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل التدبر'**
+  String get editNote;
+
+  /// No description provided for @tadabburSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{تدبّر واحد} =2{تدبّران} few{{count} تدبّرات} other{{count} تدبّراً}} مع الآيات'**
+  String tadabburSubtitle(int count);
+
+  /// No description provided for @searchNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في تدبّراتك'**
+  String get searchNotes;
+
+  /// No description provided for @themesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خريطة المواضيع'**
+  String get themesTitle;
+
+  /// No description provided for @themesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكبر أكثر تكراراً، والخط يجمع موضوعين التقيا في آية. المس موضوعاً لتصفية التدبرات.'**
+  String get themesHint;
+
+  /// No description provided for @allNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allNotes;
+
+  /// No description provided for @noResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج'**
+  String get noResults;
+
+  /// No description provided for @emptyJournalTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ دفتر تدبّرك'**
+  String get emptyJournalTitle;
+
+  /// No description provided for @emptyJournalBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر آية استوقفتك، واكتب ما فهمته منها وكيف ستعمل بها، وصنّفها بموضوع. يمكنك أيضاً لمس رقم أي آية وأنت تقرأ في المصحف.'**
+  String get emptyJournalBody;
+
+  /// No description provided for @composerSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة'**
+  String get composerSurah;
+
+  /// No description provided for @composerFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من آية'**
+  String get composerFrom;
+
+  /// No description provided for @composerTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى آية'**
+  String get composerTo;
+
+  /// No description provided for @composerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي استوقفك في هذه الآيات؟ وكيف ستعمل بها؟'**
+  String get composerHint;
+
+  /// No description provided for @composerTags.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواضيع'**
+  String get composerTags;
+
+  /// No description provided for @composerTagsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف موضوعاً، مثل: الصبر'**
+  String get composerTagsHint;
+
+  /// No description provided for @save.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancel;
+
+  /// No description provided for @deleteNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get deleteNote;
+
+  /// No description provided for @deleteNoteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف هذا التدبر من دفترك؟'**
+  String get deleteNoteConfirm;
+
+  /// No description provided for @noteSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ تدبّرك'**
+  String get noteSaved;
+
+  /// No description provided for @noteDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف التدبر'**
+  String get noteDeleted;
+
+  /// No description provided for @openInMushaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتحها في المصحف'**
+  String get openInMushaf;
+
+  /// No description provided for @relatedNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدبّرات تشاركها الموضوع'**
+  String get relatedNotes;
+
+  /// No description provided for @ayahRef.
+  ///
+  /// In ar, this message translates to:
+  /// **'{surah} {ayah}'**
+  String ayahRef(String surah, int ayah);
+
+  /// No description provided for @ayahRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'{surah} {from}–{to}'**
+  String ayahRange(String surah, int from, int to);
+
+  /// No description provided for @searchSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن سورة'**
+  String get searchSurah;
+
+  /// No description provided for @ayatCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{آية} =2{آيتان} few{{count} آيات} other{{count} آية}}'**
+  String ayatCount(int count);
+
+  /// No description provided for @reflectOnAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدبّر الآية {ayah}'**
+  String reflectOnAyah(int ayah);
+
+  /// No description provided for @notesOnAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{لك تدبّر واحد عليها} =2{لك تدبّران عليها} few{لك {count} تدبّرات عليها} other{لك {count} تدبّراً عليها}}'**
+  String notesOnAyah(int count);
+
+  /// No description provided for @writeReflection.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب تدبّراً'**
+  String get writeReflection;
 }
 
 class _AppLocalizationsDelegate
