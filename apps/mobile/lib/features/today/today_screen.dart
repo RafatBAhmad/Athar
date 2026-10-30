@@ -9,9 +9,11 @@ import 'package:hijri/hijri_calendar.dart';
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/panel.dart';
+import '../../domain/adhkar/adhkar.dart';
 import '../../domain/awrad/wird.dart';
 import '../../domain/prayer/prayer_times.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../account/account_providers.dart';
 import '../alarms/alarm_sheet.dart';
 import 'today_state.dart';
 
@@ -215,7 +217,11 @@ class _ConsistencyCard extends StatelessWidget {
     // Until there is a week to judge, the ring shows today's progress.
     final (value, big, small) = state.hasScore
         ? (r.score / 100, '${r.score}', l.consistency)
-        : (planned == 0 ? 0.0 : state.doneCount / planned, '${state.doneCount}', l.ofPlannedToday(planned));
+        : (
+            planned == 0 ? 0.0 : state.doneCount / planned,
+            '${state.doneCount}',
+            l.ofPlannedToday(planned),
+          );
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => _explain(context),
@@ -235,7 +241,10 @@ class _ConsistencyCard extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(big, style: AppText.display(28, w: FontWeight.w700)),
+                        Text(
+                          big,
+                          style: AppText.display(28, w: FontWeight.w700),
+                        ),
                         Text(small, style: AppText.muted(10)),
                       ],
                     ),
@@ -253,13 +262,19 @@ class _ConsistencyCard extends StatelessWidget {
                   Text(
                     state.hasScore
                         ? l.doneOfPlanned(state.doneCount, planned)
-                        : l.scoreAfter(TodayState.daysForScore - state.daysTracked),
+                        : l.scoreAfter(
+                            TodayState.daysForScore - state.daysTracked,
+                          ),
                     style: AppText.muted(13),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.muted),
+            const Icon(
+              Icons.info_outline_rounded,
+              size: 18,
+              color: AppColors.muted,
+            ),
           ],
         ),
       ),
@@ -275,11 +290,15 @@ class _ConsistencyCard extends StatelessWidget {
       builder: (_) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(l.consistencyWhatTitle, style: AppText.display(19)),
-            const SizedBox(height: 10),
-            Text(l.consistencyWhatBody, style: AppText.body(14.5)),
-          ]),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.consistencyWhatTitle, style: AppText.display(19)),
+              const SizedBox(height: 10),
+              Text(l.consistencyWhatBody, style: AppText.body(14.5)),
+            ],
+          ),
         ),
       ),
     );
@@ -345,34 +364,39 @@ class _PlanCard extends StatelessWidget {
       );
     }
     // New pages open in the reader to memorize; review pages are recited.
-    Widget cell(String label, List<int> pages, {bool recite = true}) => Expanded(
-      child: Material(
-        color: AppColors.panel2,
-        borderRadius: BorderRadius.circular(14),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: pages.isEmpty
-              ? null
-              : () => context.push(recite ? '/recite/${pages.join(',')}' : '/page/${pages.first}'),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Column(
-              children: [
-                Text(label, style: AppText.muted(11)),
-                Text(
-                  pages.isEmpty
-                      ? '—'
-                      : pages.length == 1
-                      ? 'ص ${pages.first}'
-                      : l.pagesCount(pages.length),
-                  style: AppText.display(15),
+    Widget cell(String label, List<int> pages, {bool recite = true}) =>
+        Expanded(
+          child: Material(
+            color: AppColors.panel2,
+            borderRadius: BorderRadius.circular(14),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: pages.isEmpty
+                  ? null
+                  : () => context.push(
+                      recite
+                          ? '/recite/${pages.join(',')}'
+                          : '/page/${pages.first}',
+                    ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Column(
+                  children: [
+                    Text(label, style: AppText.muted(11)),
+                    Text(
+                      pages.isEmpty
+                          ? '—'
+                          : pages.length == 1
+                          ? 'ص ${pages.first}'
+                          : l.pagesCount(pages.length),
+                      style: AppText.display(15),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
-    );
+        );
     return Panel(
       title: l.memorizationPlan,
       child: Row(
@@ -447,53 +471,66 @@ class _WirdTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final done = item.done;
+    // Adhkar with content open in the reader; the circle still ticks them.
+    final collection = adhkarCollectionFor(item.wird.id);
+    final readable =
+        collection != null &&
+        (ref.watch(adhkarProvider).value?.itemsOf(collection).isNotEmpty ??
+            false);
+    Future<void> toggle() async {
+      HapticFeedback.lightImpact();
+      final messenger = ScaffoldMessenger.of(context);
+      await ref.read(todayActionsProvider).setDone(item.wird, !done);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            duration: const Duration(seconds: 3),
+            content: Text(done ? l.wirdUndone : l.wirdDoneToast),
+            action: SnackBarAction(
+              label: l.undo,
+              onPressed: () =>
+                  ref.read(todayActionsProvider).setDone(item.wird, done),
+            ),
+          ),
+        );
+    }
+
     return Semantics(
       checked: done,
       button: true,
       label: item.wird.title,
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () async {
-          HapticFeedback.lightImpact();
-          final messenger = ScaffoldMessenger.of(context);
-          await ref.read(todayActionsProvider).setDone(item.wird, !done);
-          messenger
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                duration: const Duration(seconds: 3),
-                content: Text(done ? l.wirdUndone : l.wirdDoneToast),
-                action: SnackBarAction(
-                  label: l.undo,
-                  onPressed: () =>
-                      ref.read(todayActionsProvider).setDone(item.wird, done),
-                ),
-              ),
-            );
-        },
+        onTap: readable
+            ? () => context.push('/adhkar/$collection?wird=${item.wird.id}')
+            : toggle,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
           child: Row(
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                width: 24,
-                height: 24,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: done ? AppColors.sage : Colors.transparent,
-                  border: Border.all(
-                    color: done ? AppColors.sage : AppColors.line,
-                    width: 2,
+              GestureDetector(
+                onTap: readable ? toggle : null,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: done ? AppColors.sage : Colors.transparent,
+                    border: Border.all(
+                      color: done ? AppColors.sage : AppColors.line,
+                      width: 2,
+                    ),
                   ),
+                  child: done
+                      ? const Icon(
+                          Icons.check_rounded,
+                          size: 15,
+                          color: AppColors.surface,
+                        )
+                      : null,
                 ),
-                child: done
-                    ? const Icon(
-                        Icons.check_rounded,
-                        size: 15,
-                        color: AppColors.surface,
-                      )
-                    : null,
               ),
               const SizedBox(width: 12),
               Expanded(

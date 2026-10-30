@@ -755,5 +755,72 @@
   "gpsDenied": "لم يُسمح بالوصول إلى الموقع",
   "gpsDeniedForever": "الوصول إلى الموقع ممنوع. فعّله لأثر من إعدادات الهاتف",
   "gpsUnavailable": "تعذّر تحديد الموقع الآن. حاول مجدداً في مكان مكشوف",
-  "placesCredit": "بيانات المدن والقرى: countries-states-cities-database، برخصة ODbL"
+  "placesCredit": "بيانات المدن والقرى: countries-states-cities-database، برخصة ODbL",
+  "account": "الحساب",
+  "signInGoogle": "سجّل الدخول بحساب Google",
+  "signInHint": "اختياري. التطبيق يعمل كاملاً بدونه",
+  "signInFailed": "تعذّر تسجيل الدخول. تأكد من الاتصال وحاول مجدداً",
+  "signOut": "خروج",
+  "adminAdhkar": "إدارة الأذكار",
+  "adminOnly": "يظهر لحساب المطوّر فقط",
+  "adminAdhkarHint": "ما تحفظه هنا يصل إلى كل المستخدمين عند فتحهم التطبيق. أدخل النص كما في مصدره، واذكر المصدر لكل ذكر.",
+  "adminNewCollection": "مجموعة جديدة",
+  "adminRename": "تعديل الاسم",
+  "adminCollectionTitle": "اسم المجموعة",
+  "adminAddDhikr": "ذكر جديد",
+  "adminEditDhikr": "تعديل الذكر",
+  "adminNoAdhkar": "لا أذكار في هذه المجموعة بعد",
+  "adminDhikrText": "نص الذكر",
+  "adminDhikrRepeat": "عدد المرات",
+  "adminDhikrSource": "المصدر (إلزامي)",
+  "adminDhikrSourceHint": "مثل: حصن المسلم، رقم 75 — أو تخريج الحديث",
+  "adminDhikrNote": "فضله أو ملاحظة (اختياري، من المصدر نفسه)",
+  "adminDeleteConfirm": "حذف هذا الذكر؟ يختفي من تطبيقات المستخدمين",
+  "adminSaved": "حُفظ ووصل إلى المستخدمين",
+  "adminForbidden": "هذه الصفحة لحساب المطوّر فقط",
+  "adminFailed": "لم يُحفظ: {reason}",
+  "@adminFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOffline": "لم يُحفظ. تأكد من الاتصال بالإنترنت",
+  "adhkarCount": "{count, plural, =0{لا أذكار} =1{ذكر واحد} =2{ذكران} few{{count} أذكار} other{{count} ذكراً}}",
+  "@adhkarCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adhkarEmpty": "لم تُضف أذكار هذه المجموعة بعد. ستظهر هنا حين يضيفها فريق أثر من مصادر موثّقة.",
+  "previous": "السابق",
+  "dhikrLeft": "{count, plural, =1{بقيت مرة} other{بقي {count}}}",
+  "@dhikrLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ofTimes": "من {count}",
+  "@ofTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adhkarDone": "تقبّل الله",
+  "adhkarSaid": "{count, plural, =1{ذكرت مرة واحدة} =2{ذكرت مرتين} few{ذكرت {count} مرات} other{ذكرت {count} مرة}}",
+  "@adhkarSaid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backToToday": "عودة إلى اليوم"
 }

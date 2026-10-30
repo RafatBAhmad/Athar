@@ -5,7 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/awrad/wird.dart';
+import '../../domain/adhkar/adhkar.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../account/account_providers.dart';
+import '../adhkar/adhkar_reader_screen.dart';
 import '../today/today_screen.dart';
 import '../today/today_state.dart';
 
@@ -21,6 +24,11 @@ class WirdFocusScreen extends ConsumerWidget {
     final plan = ref.watch(todayStateProvider).value?.plan;
     if (wird == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    // Answering an adhkar alarm opens the adhkar themselves.
+    final collection = adhkarCollectionFor(wird.id);
+    if (collection != null && (ref.watch(adhkarProvider).value?.itemsOf(collection).isNotEmpty ?? false)) {
+      return AdhkarReaderScreen(collection: collection, wirdId: wird.id);
     }
     final reviewPage = [...?plan?.near, ...?plan?.far].firstOrNull;
     return Scaffold(

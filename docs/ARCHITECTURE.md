@@ -109,11 +109,22 @@ Until sync exists, the user's trace lives only on their phone, so Settings can s
 
 Restoring merges rather than replaces: events are inserted by id and duplicates ignored, so restoring the same file twice adds nothing, and two phones' logs can be combined. The backup's awrad and settings replace the current ones. A file that is not a backup, is damaged, or comes from a newer format is refused whole. A returning user can restore from the welcome screen and skip setup.
 
+## Accounts and shared content (`apps/api`)
+
+A small Dart server on Railway with PostgreSQL. Accounts are optional; the app works fully without one.
+
+- **Sign-in**: the app gets a Google ID token, the server verifies it against Google's keys (RS256 only, our client ids, unexpired, verified email) and returns its own session token (HS256, 60 days), kept in the phone's secure storage.
+- **Admins** are the emails in `ADMIN_EMAILS`, checked on every request. In the app, the content tools appear only for an admin account; there is no web dashboard.
+- **Adhkar** are collections of items, each with its text, count and a required source. Every edit bumps a content version and is written to an append-only audit table. Apps fetch `/v1/adhkar` with the version as an ETag (304 when unchanged) and keep a local copy, so adhkar work offline once fetched.
+- The morning and evening awrad open their collection in a reader with a counter; finishing it records `dhikr.session` and completes the wird. Answering their call-style alarm opens the reader directly.
+
+Setup steps: [SERVER.md](SERVER.md).
+
 ## Content integrity
 
 Quran text comes only from verified sources with checksums (see `packages/quran-data`). The app never generates, paraphrases or "summarizes" Quran text or tafsir. AI features, when added, retrieve from licensed tafsir sources and cite them.
 
 ## Later phases
 
-- **Sync API** (`apps/api`, NestJS + PostgreSQL): stores encrypted event batches per user; devices pull events they have not seen. Companions and halaqa features read only the projections a user explicitly shares.
+- **Sync** (in `apps/api`): stores encrypted event batches per user; devices pull events they have not seen. Companions and halaqa features read only the projections a user explicitly shares.
 - **iOS AlarmKit**: on iOS the call-style alarm is currently a regular notification with Answer/Later actions. AlarmKit (iOS 26) will give it a full-screen alert that breaks through silent mode; it needs native Swift code and an Xcode build.

@@ -39,7 +39,10 @@ jobs:
           printf 'storeFile=upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
       # The run number keeps the version code rising with every upload.
-      - run: flutter build appbundle --release --build-number=${{ github.run_number }}
+      - run: >-
+          flutter build appbundle --release --build-number=${{ github.run_number }}
+          --dart-define=ATHAR_API_URL=${{ vars.ATHAR_API_URL }}
+          --dart-define=GOOGLE_SERVER_CLIENT_ID=${{ vars.GOOGLE_SERVER_CLIENT_ID }}
       - uses: actions/upload-artifact@v5
         with:
           name: athar-aab-${{ github.run_number }}

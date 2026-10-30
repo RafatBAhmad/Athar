@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/adhkar/adhkar_reader_screen.dart';
+import '../features/admin/admin_adhkar_screens.dart';
 import '../features/alarms/incoming_call_screen.dart';
 import '../features/books/benefit_review_screen.dart';
 import '../features/books/books_screen.dart';
@@ -62,6 +64,18 @@ final routerProvider = Provider<GoRouter>((ref) {
               if (int.tryParse(p) case final n? when n >= 1 && n <= 604) n
           ].ifEmpty(604),
         ),
+      ),
+      GoRoute(
+        path: '/adhkar/:collection',
+        builder: (_, state) => AdhkarReaderScreen(
+          collection: state.pathParameters['collection']!,
+          wirdId: state.uri.queryParameters['wird'],
+        ),
+      ),
+      GoRoute(path: '/admin/adhkar', builder: (_, _) => const AdminAdhkarScreen()),
+      GoRoute(
+        path: '/admin/adhkar/:collection',
+        builder: (_, state) => AdminCollectionScreen(collection: state.pathParameters['collection']!),
       ),
       GoRoute(path: '/benefits', builder: (_, _) => const BenefitReviewScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),

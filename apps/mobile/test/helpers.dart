@@ -6,9 +6,15 @@ import 'package:athar/app/router.dart';
 import 'package:athar/data/alarms/alarm_service.dart';
 import 'package:athar/data/backup/backup_files.dart';
 import 'package:athar/data/location/location_service.dart';
+import 'package:athar/data/remote/google_identity.dart';
+import 'package:athar/data/remote/remote_api.dart';
+import 'package:athar/data/remote/remote_config.dart';
+import 'package:athar/data/remote/token_store.dart';
+import 'package:athar/domain/adhkar/adhkar.dart';
 import 'package:athar/data/db/app_database.dart';
 import 'package:athar/domain/alarms/alarm_plan.dart';
 import 'package:athar/domain/awrad/wird.dart';
+import 'package:athar/features/account/account_providers.dart';
 import 'package:athar/features/alarms/alarm_providers.dart';
 import 'package:athar/features/backup/backup_actions.dart';
 import 'package:athar/features/location/place_picker.dart';
@@ -76,16 +82,100 @@ class FakeLocationService implements LocationService {
   Future<({double lat, double lon})> current() async => position ?? (throw failure);
 }
 
+/// An in-memory Athar server: accounts by email, and adhkar content.
+class FakeRemoteApi implements RemoteApi {
+  FakeRemoteApi({this.admins = const {'rafat.b.ahmad@gmail.com'}});
+  final Set<String> admins;
+  final collections = <AdhkarCollection>[
+    const AdhkarCollection(id: 'sabah', title: 'أذكار الصباح', sort: 1),
+    const AdhkarCollection(id: 'masa', title: 'أذكار المساء', sort: 2),
+  ];
+  final items = <String, Dhikr>{};
+  int version = 1;
+  final tokens = <String, Account>{};
+
+  AdhkarContent get content => AdhkarContent(version: version, collections: collections, items: items.values.toList());
+
+  Account _account(String token) => tokens[token] ?? (throw const RemoteException(401, 'sign in required'));
+  void _admin(String token) {
+    if (!_account(token).isAdmin) throw const RemoteException(403, 'admins only');
+    version++;
+  }
+
+  /// The "ID token" is the email the user picks in the fake Google dialog.
+  @override
+  Future<(String, Account)> signInWithGoogle(String idToken) async {
+    final account = Account(id: tokens.length + 1, email: idToken, name: '', isAdmin: admins.contains(idToken));
+    final token = 'session-$idToken';
+    tokens[token] = account;
+    return (token, account);
+  }
+
+  @override
+  Future<Account> me(String token) async => _account(token);
+
+  @override
+  Future<(AdhkarContent, String)?> adhkar({String? etag}) async =>
+      etag == '"$version"' ? null : (content, '"$version"');
+
+  @override
+  Future<void> putCollection(String token, AdhkarCollection c) async {
+    _admin(token);
+    collections
+      ..removeWhere((x) => x.id == c.id)
+      ..add(c);
+  }
+
+  @override
+  Future<void> putDhikr(String token, Dhikr d) async {
+    _admin(token);
+    items[d.id] = d;
+  }
+
+  @override
+  Future<void> deleteDhikr(String token, String id) async {
+    _admin(token);
+    items.remove(id);
+  }
+
+  @override
+  Future<void> reorder(String token, String collection, List<String> ids) async {
+    _admin(token);
+    for (final (i, id) in ids.indexed) {
+      final d = items[id]!;
+      items[id] = Dhikr(id: d.id, collection: d.collection, text: d.text, source: d.source, repeat: d.repeat, note: d.note, sort: i);
+    }
+  }
+}
+
+/// Google that signs in whoever [email] says, or cancels when it is null.
+class FakeGoogleIdentity implements GoogleIdentity {
+  String? email;
+  @override
+  Future<String?> idToken() async => email;
+  @override
+  Future<void> signOut() async {}
+}
+
+class MemoryTokenStore implements TokenStore {
+  String? token;
+  @override
+  Future<String?> read() async => token;
+  @override
+  Future<void> write(String? t) async => token = t;
+}
+
 QuranText? _quran;
 QuranText loadQuran() => _quran ??= QuranText.parse(
     File('../../packages/quran-data/source/tanzil/quran-uthmani.txt').readAsStringSync());
 
 class TestApp {
-  TestApp(this.db, this.alarms, this.files, this.location);
+  TestApp(this.db, this.alarms, this.files, this.location, this.google);
   final AppDatabase db;
   final FakeAlarmScheduler alarms;
   final FakeBackupFiles files;
   final FakeLocationService location;
+  final FakeGoogleIdentity google;
 
   Future<List<String>> eventTypes(WidgetTester tester) async =>
       (await tester.runAsync(() => db.select(db.events).get()))!.map((r) => r.type).toList();
@@ -108,6 +198,7 @@ Future<TestApp> pumpAthar(
   bool onboarded = true,
   Future<void> Function(AppDatabase db)? seed,
   String? initialLocation,
+  FakeRemoteApi? server,
 }) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
@@ -119,6 +210,7 @@ Future<TestApp> pumpAthar(
   final alarms = FakeAlarmScheduler();
   final files = FakeBackupFiles();
   final location = FakeLocationService();
+  final google = FakeGoogleIdentity();
   await tester.pumpWidget(ProviderScope(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sp),
@@ -129,6 +221,13 @@ Future<TestApp> pumpAthar(
       alarmSchedulerProvider.overrideWithValue(alarms),
       backupFilesProvider.overrideWithValue(files),
       locationServiceProvider.overrideWithValue(location),
+      // With a server, the build behaves as one made with ATHAR_API_URL set.
+      remoteConfigProvider.overrideWithValue(server == null
+          ? const RemoteConfig(apiUrl: '', googleServerClientId: '')
+          : const RemoteConfig(apiUrl: 'https://api.test', googleServerClientId: 'client')),
+      remoteApiProvider.overrideWithValue(server),
+      googleIdentityProvider.overrideWithValue(server == null ? null : google),
+      tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
       if (initialLocation != null) initialLocationProvider.overrideWithValue(initialLocation),
     ],
     child: const AtharApp(),
@@ -141,7 +240,7 @@ Future<TestApp> pumpAthar(
   } else {
     await tester.pumpAndSettle();
   }
-  return TestApp(db, alarms, files, location);
+  return TestApp(db, alarms, files, location, google);
 }
 
 Wird wirdById(String id) => defaultAwrad.firstWhere((w) => w.id == id);

@@ -1255,4 +1255,135 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get placesCredit =>
       'Places data: countries-states-cities-database, ODbL';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get signInGoogle => 'Sign in with Google';
+
+  @override
+  String get signInHint => 'Optional. The app works fully without it';
+
+  @override
+  String get signInFailed =>
+      'Could not sign in. Check your connection and try again';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get adminAdhkar => 'Manage adhkar';
+
+  @override
+  String get adminOnly => 'Visible to the developer account only';
+
+  @override
+  String get adminAdhkarHint =>
+      'What you save here reaches every user when they open the app. Enter each text as in its source, and cite the source.';
+
+  @override
+  String get adminNewCollection => 'New collection';
+
+  @override
+  String get adminRename => 'Rename';
+
+  @override
+  String get adminCollectionTitle => 'Collection name';
+
+  @override
+  String get adminAddDhikr => 'New dhikr';
+
+  @override
+  String get adminEditDhikr => 'Edit dhikr';
+
+  @override
+  String get adminNoAdhkar => 'No adhkar in this collection yet';
+
+  @override
+  String get adminDhikrText => 'Text';
+
+  @override
+  String get adminDhikrRepeat => 'Times';
+
+  @override
+  String get adminDhikrSource => 'Source (required)';
+
+  @override
+  String get adminDhikrSourceHint =>
+      'e.g. Hisn al-Muslim, no. 75, or the hadith reference';
+
+  @override
+  String get adminDhikrNote =>
+      'Virtue or note (optional, from the same source)';
+
+  @override
+  String get adminDeleteConfirm =>
+      'Delete this dhikr? It disappears from users\' apps';
+
+  @override
+  String get adminSaved => 'Saved and sent to users';
+
+  @override
+  String get adminForbidden => 'This page is for the developer account only';
+
+  @override
+  String adminFailed(String reason) {
+    return 'Not saved: $reason';
+  }
+
+  @override
+  String get adminOffline => 'Not saved. Check your internet connection';
+
+  @override
+  String adhkarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adhkar',
+      one: '1 dhikr',
+      zero: 'no adhkar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adhkarEmpty =>
+      'This collection has no adhkar yet. They will appear here once the Athar team adds them from verified sources.';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String dhikrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count left',
+      one: '1 left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ofTimes(int count) {
+    return 'of $count';
+  }
+
+  @override
+  String get adhkarDone => 'May Allah accept it';
+
+  @override
+  String adhkarSaid(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Said $count times',
+      one: 'Said once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backToToday => 'Back to Today';
 }

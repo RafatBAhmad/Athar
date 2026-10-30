@@ -11,7 +11,8 @@ A Muslim life companion: prayer‑anchored daily devotions (awrad), Quran memori
 ```
 athar/
 ├── apps/
-│   └── mobile/          Flutter app (Android + iOS), package id com.athar.app
+│   ├── mobile/          Flutter app (Android + iOS), package id com.athar.app
+│   └── api/             Dart server on Railway: Google sign-in, shared adhkar content
 ├── packages/
 │   └── quran-data/      Verified Quran text (Tanzil Uthmani 1.1) and mushaf metadata
 ├── docs/
@@ -20,7 +21,7 @@ athar/
 └── .github/workflows/   CI: analyze + test on every push; APK/AAB builds on demand (docs/RELEASE.md)
 ```
 
-The sync API (`apps/api`) comes in a later phase. Phase 1 runs entirely on the device.
+The app runs entirely on the device. The server (`apps/api`, see [docs/SERVER.md](docs/SERVER.md)) adds optional accounts and shared content.
 
 ## Getting started (mobile)
 
@@ -54,7 +55,8 @@ Generated `*.g.dart` files are committed, so a fresh clone builds without this s
 | 2 · Recitation | Ayah-by-ayah self-test with hints, weak ayat flagged next time | done |
 | 2 · Backup | Save the whole trace to a file, restore it on a new phone (merged, never duplicated) | done |
 | 2 | iOS AlarmKit | planned |
-| 3 | Companions, halaqa dashboard, sync API, watch | planned |
+| 3 · Server | Google sign-in, adhkar edited in-app by the developer account, reader with counter | done |
+| 3 | Sign in with Apple, sync, companions, halaqa dashboard, watch | planned |
 
 ## Screens
 

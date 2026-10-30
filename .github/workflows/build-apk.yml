@@ -44,7 +44,12 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 -d > android/upload.jks
           printf 'storeFile=upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
-      - run: flutter build apk --${{ inputs.mode }} --build-number=${{ github.run_number }}
+      # Server settings come from repository variables; without them the app
+      # builds fully offline with account features hidden.
+      - run: >-
+          flutter build apk --${{ inputs.mode }} --build-number=${{ github.run_number }}
+          --dart-define=ATHAR_API_URL=${{ vars.ATHAR_API_URL }}
+          --dart-define=GOOGLE_SERVER_CLIENT_ID=${{ vars.GOOGLE_SERVER_CLIENT_ID }}
       - uses: actions/upload-artifact@v5
         with:
           name: athar-${{ inputs.mode }}-apk-${{ github.run_number }}

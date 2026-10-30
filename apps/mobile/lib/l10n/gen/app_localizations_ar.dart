@@ -1294,4 +1294,136 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get placesCredit =>
       'بيانات المدن والقرى: countries-states-cities-database، برخصة ODbL';
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get signInGoogle => 'سجّل الدخول بحساب Google';
+
+  @override
+  String get signInHint => 'اختياري. التطبيق يعمل كاملاً بدونه';
+
+  @override
+  String get signInFailed => 'تعذّر تسجيل الدخول. تأكد من الاتصال وحاول مجدداً';
+
+  @override
+  String get signOut => 'خروج';
+
+  @override
+  String get adminAdhkar => 'إدارة الأذكار';
+
+  @override
+  String get adminOnly => 'يظهر لحساب المطوّر فقط';
+
+  @override
+  String get adminAdhkarHint =>
+      'ما تحفظه هنا يصل إلى كل المستخدمين عند فتحهم التطبيق. أدخل النص كما في مصدره، واذكر المصدر لكل ذكر.';
+
+  @override
+  String get adminNewCollection => 'مجموعة جديدة';
+
+  @override
+  String get adminRename => 'تعديل الاسم';
+
+  @override
+  String get adminCollectionTitle => 'اسم المجموعة';
+
+  @override
+  String get adminAddDhikr => 'ذكر جديد';
+
+  @override
+  String get adminEditDhikr => 'تعديل الذكر';
+
+  @override
+  String get adminNoAdhkar => 'لا أذكار في هذه المجموعة بعد';
+
+  @override
+  String get adminDhikrText => 'نص الذكر';
+
+  @override
+  String get adminDhikrRepeat => 'عدد المرات';
+
+  @override
+  String get adminDhikrSource => 'المصدر (إلزامي)';
+
+  @override
+  String get adminDhikrSourceHint =>
+      'مثل: حصن المسلم، رقم 75 — أو تخريج الحديث';
+
+  @override
+  String get adminDhikrNote => 'فضله أو ملاحظة (اختياري، من المصدر نفسه)';
+
+  @override
+  String get adminDeleteConfirm => 'حذف هذا الذكر؟ يختفي من تطبيقات المستخدمين';
+
+  @override
+  String get adminSaved => 'حُفظ ووصل إلى المستخدمين';
+
+  @override
+  String get adminForbidden => 'هذه الصفحة لحساب المطوّر فقط';
+
+  @override
+  String adminFailed(String reason) {
+    return 'لم يُحفظ: $reason';
+  }
+
+  @override
+  String get adminOffline => 'لم يُحفظ. تأكد من الاتصال بالإنترنت';
+
+  @override
+  String adhkarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ذكراً',
+      few: '$count أذكار',
+      two: 'ذكران',
+      one: 'ذكر واحد',
+      zero: 'لا أذكار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adhkarEmpty =>
+      'لم تُضف أذكار هذه المجموعة بعد. ستظهر هنا حين يضيفها فريق أثر من مصادر موثّقة.';
+
+  @override
+  String get previous => 'السابق';
+
+  @override
+  String dhikrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count',
+      one: 'بقيت مرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ofTimes(int count) {
+    return 'من $count';
+  }
+
+  @override
+  String get adhkarDone => 'تقبّل الله';
+
+  @override
+  String adhkarSaid(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ذكرت $count مرة',
+      few: 'ذكرت $count مرات',
+      two: 'ذكرت مرتين',
+      one: 'ذكرت مرة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backToToday => 'عودة إلى اليوم';
 }

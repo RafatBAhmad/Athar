@@ -7,6 +7,7 @@ import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/prayer/prayer_times.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../account/account_section.dart';
 import '../backup/backup_actions.dart';
 import '../location/place_picker.dart';
 import '../mushaf/strength_colors.dart';
@@ -85,6 +86,7 @@ class SettingsScreen extends ConsumerWidget {
             },
           ),
           const Divider(height: 24),
+          const AccountSection(),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
             child: Text(l.yourData, style: AppText.muted(12.5)),

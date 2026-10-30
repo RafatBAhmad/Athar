@@ -1969,6 +1969,198 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بيانات المدن والقرى: countries-states-cities-database، برخصة ODbL'**
   String get placesCredit;
+
+  /// No description provided for @account.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get account;
+
+  /// No description provided for @signInGoogle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول بحساب Google'**
+  String get signInGoogle;
+
+  /// No description provided for @signInHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري. التطبيق يعمل كاملاً بدونه'**
+  String get signInHint;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تسجيل الدخول. تأكد من الاتصال وحاول مجدداً'**
+  String get signInFailed;
+
+  /// No description provided for @signOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'خروج'**
+  String get signOut;
+
+  /// No description provided for @adminAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الأذكار'**
+  String get adminAdhkar;
+
+  /// No description provided for @adminOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر لحساب المطوّر فقط'**
+  String get adminOnly;
+
+  /// No description provided for @adminAdhkarHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تحفظه هنا يصل إلى كل المستخدمين عند فتحهم التطبيق. أدخل النص كما في مصدره، واذكر المصدر لكل ذكر.'**
+  String get adminAdhkarHint;
+
+  /// No description provided for @adminNewCollection.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموعة جديدة'**
+  String get adminNewCollection;
+
+  /// No description provided for @adminRename.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الاسم'**
+  String get adminRename;
+
+  /// No description provided for @adminCollectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المجموعة'**
+  String get adminCollectionTitle;
+
+  /// No description provided for @adminAddDhikr.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكر جديد'**
+  String get adminAddDhikr;
+
+  /// No description provided for @adminEditDhikr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الذكر'**
+  String get adminEditDhikr;
+
+  /// No description provided for @adminNoAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أذكار في هذه المجموعة بعد'**
+  String get adminNoAdhkar;
+
+  /// No description provided for @adminDhikrText.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص الذكر'**
+  String get adminDhikrText;
+
+  /// No description provided for @adminDhikrRepeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد المرات'**
+  String get adminDhikrRepeat;
+
+  /// No description provided for @adminDhikrSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر (إلزامي)'**
+  String get adminDhikrSource;
+
+  /// No description provided for @adminDhikrSourceHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثل: حصن المسلم، رقم 75 — أو تخريج الحديث'**
+  String get adminDhikrSourceHint;
+
+  /// No description provided for @adminDhikrNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'فضله أو ملاحظة (اختياري، من المصدر نفسه)'**
+  String get adminDhikrNote;
+
+  /// No description provided for @adminDeleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف هذا الذكر؟ يختفي من تطبيقات المستخدمين'**
+  String get adminDeleteConfirm;
+
+  /// No description provided for @adminSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ ووصل إلى المستخدمين'**
+  String get adminSaved;
+
+  /// No description provided for @adminForbidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصفحة لحساب المطوّر فقط'**
+  String get adminForbidden;
+
+  /// No description provided for @adminFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحفظ: {reason}'**
+  String adminFailed(String reason);
+
+  /// No description provided for @adminOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحفظ. تأكد من الاتصال بالإنترنت'**
+  String get adminOffline;
+
+  /// No description provided for @adhkarCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا أذكار} =1{ذكر واحد} =2{ذكران} few{{count} أذكار} other{{count} ذكراً}}'**
+  String adhkarCount(int count);
+
+  /// No description provided for @adhkarEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُضف أذكار هذه المجموعة بعد. ستظهر هنا حين يضيفها فريق أثر من مصادر موثّقة.'**
+  String get adhkarEmpty;
+
+  /// No description provided for @previous.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابق'**
+  String get previous;
+
+  /// No description provided for @dhikrLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بقيت مرة} other{بقي {count}}}'**
+  String dhikrLeft(int count);
+
+  /// No description provided for @ofTimes.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {count}'**
+  String ofTimes(int count);
+
+  /// No description provided for @adhkarDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقبّل الله'**
+  String get adhkarDone;
+
+  /// No description provided for @adhkarSaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{ذكرت مرة واحدة} =2{ذكرت مرتين} few{ذكرت {count} مرات} other{ذكرت {count} مرة}}'**
+  String adhkarSaid(int count);
+
+  /// No description provided for @backToToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'عودة إلى اليوم'**
+  String get backToToday;
 }
 
 class _AppLocalizationsDelegate
