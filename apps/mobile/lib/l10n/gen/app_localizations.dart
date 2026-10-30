@@ -1885,6 +1885,90 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'من {count} اليوم'**
   String ofPlannedToday(int count);
+
+  /// No description provided for @chooseLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مكانك'**
+  String get chooseLocation;
+
+  /// No description provided for @changeLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'المس للتغيير'**
+  String get changeLocation;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد موقعي تلقائياً'**
+  String get useMyLocation;
+
+  /// No description provided for @useMyLocationHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدق خيار، ويعمل في أي قرية أو مدينة'**
+  String get useMyLocationHint;
+
+  /// No description provided for @searchPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مدينة أو قرية'**
+  String get searchPlace;
+
+  /// No description provided for @governorate.
+  ///
+  /// In ar, this message translates to:
+  /// **'محافظة {name}'**
+  String governorate(String name);
+
+  /// No description provided for @placesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{مكان واحد} =2{مكانان} few{{count} أماكن} other{{count} مكاناً}}'**
+  String placesCount(int count);
+
+  /// No description provided for @gpsNear.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقعي الحالي · قرب {place}'**
+  String gpsNear(String place);
+
+  /// No description provided for @placeNotListed.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست في القائمة؟ استخدم «حدّد موقعي تلقائياً»، أو اختر أقرب مدينة إليك.'**
+  String get placeNotListed;
+
+  /// No description provided for @gpsOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة الموقع مطفأة في الهاتف. شغّلها ثم حاول مجدداً'**
+  String get gpsOff;
+
+  /// No description provided for @gpsDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسمح بالوصول إلى الموقع'**
+  String get gpsDenied;
+
+  /// No description provided for @gpsDeniedForever.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصول إلى الموقع ممنوع. فعّله لأثر من إعدادات الهاتف'**
+  String get gpsDeniedForever;
+
+  /// No description provided for @gpsUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحديد الموقع الآن. حاول مجدداً في مكان مكشوف'**
+  String get gpsUnavailable;
+
+  /// No description provided for @placesCredit.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات المدن والقرى: countries-states-cities-database، برخصة ODbL'**
+  String get placesCredit;
 }
 
 class _AppLocalizationsDelegate

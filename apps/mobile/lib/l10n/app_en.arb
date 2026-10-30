@@ -297,5 +297,19 @@
   "scoreAfter": "Your consistency score appears in {days, plural, =1{1 day} other{{days} days}}.",
   "consistencyWhatTitle": "What is consistency?",
   "consistencyWhatBody": "A number from 0 to 100 that measures how steadily you kept your awrad over the last 30 days, not how much you did.\n\n70% of it is whether you kept at least one wird each day; 30% is how many of your awrad you completed. Recent days weigh more than older ones.\n\nSo a small wird every day raises it more than many awrad now and then.\n\nIt appears after a week of use; a day or two is not enough to judge.",
-  "ofPlannedToday": "of {count} today"
+  "ofPlannedToday": "of {count} today",
+  "chooseLocation": "Choose your place",
+  "changeLocation": "Tap to change",
+  "useMyLocation": "Use my location",
+  "useMyLocationHint": "Most accurate; works in any town or village",
+  "searchPlace": "Search a city or village",
+  "governorate": "{name} Governorate",
+  "placesCount": "{count, plural, =1{1 place} other{{count} places}}",
+  "gpsNear": "My location · near {place}",
+  "placeNotListed": "Not listed? Use \"Use my location\", or pick the nearest city.",
+  "gpsOff": "Location is off on this phone. Turn it on and try again",
+  "gpsDenied": "Location access was not allowed",
+  "gpsDeniedForever": "Location access is blocked. Allow it for Athar in the phone's settings",
+  "gpsUnavailable": "Could not find your location now. Try again somewhere open",
+  "placesCredit": "Places data: countries-states-cities-database, ODbL"
 }

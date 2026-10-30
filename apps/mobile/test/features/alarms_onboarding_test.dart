@@ -16,7 +16,17 @@ void main() {
     await tester.tap(find.text('لنبدأ'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'مريم');
+    // Country, governorate, town.
+    expect(find.text('القدس · فلسطين'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.place_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('فلسطين'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('محافظة نابلس'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('نابلس'));
+    await tester.pumpAndSettle();
+    expect(find.text('نابلس · فلسطين'), findsOneWidget);
     await tester.tap(find.text('التالي'));
     await tester.pumpAndSettle();
 

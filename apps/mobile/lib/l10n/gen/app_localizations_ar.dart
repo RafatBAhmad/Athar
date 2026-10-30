@@ -1234,4 +1234,64 @@ class AppLocalizationsAr extends AppLocalizations {
   String ofPlannedToday(int count) {
     return 'من $count اليوم';
   }
+
+  @override
+  String get chooseLocation => 'اختر مكانك';
+
+  @override
+  String get changeLocation => 'المس للتغيير';
+
+  @override
+  String get useMyLocation => 'حدّد موقعي تلقائياً';
+
+  @override
+  String get useMyLocationHint => 'أدق خيار، ويعمل في أي قرية أو مدينة';
+
+  @override
+  String get searchPlace => 'ابحث عن مدينة أو قرية';
+
+  @override
+  String governorate(String name) {
+    return 'محافظة $name';
+  }
+
+  @override
+  String placesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مكاناً',
+      few: '$count أماكن',
+      two: 'مكانان',
+      one: 'مكان واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gpsNear(String place) {
+    return 'موقعي الحالي · قرب $place';
+  }
+
+  @override
+  String get placeNotListed =>
+      'ليست في القائمة؟ استخدم «حدّد موقعي تلقائياً»، أو اختر أقرب مدينة إليك.';
+
+  @override
+  String get gpsOff => 'خدمة الموقع مطفأة في الهاتف. شغّلها ثم حاول مجدداً';
+
+  @override
+  String get gpsDenied => 'لم يُسمح بالوصول إلى الموقع';
+
+  @override
+  String get gpsDeniedForever =>
+      'الوصول إلى الموقع ممنوع. فعّله لأثر من إعدادات الهاتف';
+
+  @override
+  String get gpsUnavailable =>
+      'تعذّر تحديد الموقع الآن. حاول مجدداً في مكان مكشوف';
+
+  @override
+  String get placesCredit =>
+      'بيانات المدن والقرى: countries-states-cities-database، برخصة ODbL';
 }

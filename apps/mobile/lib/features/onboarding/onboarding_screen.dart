@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/repositories/places.dart';
+import '../location/place_picker.dart';
 import '../../domain/awrad/wird.dart';
 import '../../domain/memorization/mushaf.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -28,7 +29,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _pages = PageController();
   final _name = TextEditingController();
   int _step = 0;
-  Place _place = defaultPlace;
+  LocationChoice _location = LocationChoice(defaultPlace);
   final _chosen = {for (final w in defaultAwrad) w.id};
   final _alarms = {
     for (final w in defaultAwrad) w.id: w.id.startsWith('adhkar') ? AlarmStyle.notification : AlarmStyle.none,
@@ -57,7 +58,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     setState(() => _saving = true);
     final settings = ref.read(settingsRepositoryProvider);
     if (_name.text.trim().isNotEmpty) await settings.setUserName(_name.text.trim());
-    await ref.read(prayerSettingsProvider.notifier).setPlace(_place);
+    await applyLocation(ref, _location);
 
     final repo = ref.read(awradRepositoryProvider);
     await repo.seedIfEmpty();
@@ -116,7 +117,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               physics: const NeverScrollableScrollPhysics(),
               children: [
                 _WelcomeStep(onRestore: _restore),
-                _AboutStep(name: _name, place: _place, onPlace: (p) => setState(() => _place = p)),
+                _AboutStep(name: _name, location: _location, onLocation: (c) => setState(() => _location = c)),
                 _AwradStep(
                   chosen: _chosen,
                   alarms: _alarms,
@@ -195,10 +196,10 @@ class _WelcomeStep extends StatelessWidget {
 }
 
 class _AboutStep extends StatelessWidget {
-  const _AboutStep({required this.name, required this.place, required this.onPlace});
+  const _AboutStep({required this.name, required this.location, required this.onLocation});
   final TextEditingController name;
-  final Place place;
-  final ValueChanged<Place> onPlace;
+  final LocationChoice location;
+  final ValueChanged<LocationChoice> onLocation;
 
   @override
   Widget build(BuildContext context) {
@@ -219,10 +220,23 @@ class _AboutStep extends StatelessWidget {
       const SizedBox(height: 22),
       Text(l.onbCity, style: AppText.muted(13.5)),
       const SizedBox(height: 10),
-      Wrap(spacing: 8, runSpacing: 8, children: [
-        for (final p in places)
-          ChoiceChip(label: Text(p.name), selected: p.id == place.id, onSelected: (_) => onPlace(p)),
-      ]),
+      Material(
+        color: AppColors.panel,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: AppColors.dawn),
+        ),
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          leading: Icon(location.gps ? Icons.my_location_rounded : Icons.place_outlined, color: AppColors.dawn),
+          title: Text(locationLabel(l, location.place, gps: location.gps), style: AppText.body(15.5, w: FontWeight.w500)),
+          subtitle: Text(l.changeLocation, style: AppText.muted(12.5)),
+          onTap: () async {
+            final c = await pickLocation(context);
+            if (c != null) onLocation(c);
+          },
+        ),
+      ),
     ]);
   }
 }

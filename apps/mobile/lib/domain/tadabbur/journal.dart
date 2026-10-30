@@ -1,6 +1,9 @@
 import 'package:quran_data/quran_data.dart';
 
 import '../events/act_event.dart';
+import '../shared/arabic.dart';
+
+export '../shared/arabic.dart' show foldArabic;
 
 /// One reflection in the tadabbur journal, as it stands after all edits.
 class Note {
@@ -83,7 +86,7 @@ List<Note> replayNotes(Iterable<ActEvent> events) {
 /// A tag as the user means it: no `#`, no tatweel, single spaces.
 String normalizeTag(String raw) => raw
     .replaceAll('#', '')
-    .replaceAll('ـ', '')
+    .replaceAll('\u0640', '')
     .trim()
     .replaceAll(RegExp(r'\s+'), ' ');
 
@@ -95,17 +98,6 @@ List<String> normalizeTags(Iterable<String> raw) {
       if (t.isNotEmpty && seen.add(foldArabic(t))) t
   ];
 }
-
-final _harakat = RegExp('[ؐ-ًؚ-ٰٟۖ-ۭـ]');
-
-/// Folds Arabic spelling variants so a search finds what the user meant:
-/// drops harakat and tatweel, and unifies alef, ya and ta marbuta forms.
-String foldArabic(String s) => s
-    .replaceAll(_harakat, '')
-    .replaceAll(RegExp('[أإآٱ]'), 'ا')
-    .replaceAll('ى', 'ي')
-    .replaceAll('ة', 'ه')
-    .toLowerCase();
 
 /// Notes whose text or tags contain every word of [query].
 List<Note> searchNotes(List<Note> notes, String query) {

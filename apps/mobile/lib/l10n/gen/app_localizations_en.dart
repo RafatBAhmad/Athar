@@ -1196,4 +1196,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String ofPlannedToday(int count) {
     return 'of $count today';
   }
+
+  @override
+  String get chooseLocation => 'Choose your place';
+
+  @override
+  String get changeLocation => 'Tap to change';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get useMyLocationHint => 'Most accurate; works in any town or village';
+
+  @override
+  String get searchPlace => 'Search a city or village';
+
+  @override
+  String governorate(String name) {
+    return '$name Governorate';
+  }
+
+  @override
+  String placesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gpsNear(String place) {
+    return 'My location · near $place';
+  }
+
+  @override
+  String get placeNotListed =>
+      'Not listed? Use \"Use my location\", or pick the nearest city.';
+
+  @override
+  String get gpsOff =>
+      'Location is off on this phone. Turn it on and try again';
+
+  @override
+  String get gpsDenied => 'Location access was not allowed';
+
+  @override
+  String get gpsDeniedForever =>
+      'Location access is blocked. Allow it for Athar in the phone\'s settings';
+
+  @override
+  String get gpsUnavailable =>
+      'Could not find your location now. Try again somewhere open';
+
+  @override
+  String get placesCredit =>
+      'Places data: countries-states-cities-database, ODbL';
 }

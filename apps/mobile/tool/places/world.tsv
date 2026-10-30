@@ -1,0 +1,67 @@
+# Major cities outside Palestine. Names and coordinates curated by hand; for
+# anywhere else the app uses the phone's location. Keep ids stable: they are
+# stored on users' phones.
+country	country_ar	method	id	name_ar	lat	lon
+JO	الأردن	jordan	amman	عمّان	31.9539	35.9106
+JO	الأردن	jordan	jo-zarqa	الزرقاء	32.0728	36.0880
+JO	الأردن	jordan	jo-irbid	إربد	32.5568	35.8479
+JO	الأردن	jordan	jo-salt	السلط	32.0392	35.7272
+JO	الأردن	jordan	jo-mafraq	المفرق	32.3429	36.2080
+JO	الأردن	jordan	jo-karak	الكرك	31.1853	35.7048
+JO	الأردن	jordan	jo-aqaba	العقبة	29.5321	35.0063
+SA	السعودية	ummAlQura	makkah	مكة المكرمة	21.4225	39.8262
+SA	السعودية	ummAlQura	madinah	المدينة المنورة	24.4672	39.6111
+SA	السعودية	ummAlQura	riyadh	الرياض	24.7136	46.6753
+SA	السعودية	ummAlQura	sa-jeddah	جدة	21.4858	39.1925
+SA	السعودية	ummAlQura	sa-dammam	الدمام	26.4207	50.0888
+SA	السعودية	ummAlQura	sa-taif	الطائف	21.2703	40.4158
+SA	السعودية	ummAlQura	sa-tabuk	تبوك	28.3835	36.5662
+SA	السعودية	ummAlQura	sa-abha	أبها	18.2164	42.5053
+AE	الإمارات	dubai	dubai	دبي	25.2048	55.2708
+AE	الإمارات	dubai	ae-abu-dhabi	أبوظبي	24.4539	54.3773
+AE	الإمارات	dubai	ae-sharjah	الشارقة	25.3463	55.4209
+AE	الإمارات	dubai	ae-al-ain	العين	24.2075	55.7447
+QA	قطر	qatar	doha	الدوحة	25.2854	51.5310
+KW	الكويت	kuwait	kuwait	مدينة الكويت	29.3759	47.9774
+BH	البحرين	gulfRegion	bh-manama	المنامة	26.2285	50.5860
+OM	عُمان	gulfRegion	om-muscat	مسقط	23.5880	58.3829
+OM	عُمان	gulfRegion	om-salalah	صلالة	17.0151	54.0924
+EG	مصر	egyptian	cairo	القاهرة	30.0444	31.2357
+EG	مصر	egyptian	eg-alexandria	الإسكندرية	31.2001	29.9187
+EG	مصر	egyptian	eg-giza	الجيزة	30.0131	31.2089
+EG	مصر	egyptian	eg-mansoura	المنصورة	31.0409	31.3785
+EG	مصر	egyptian	eg-tanta	طنطا	30.7865	31.0004
+EG	مصر	egyptian	eg-aswan	أسوان	24.0889	32.8998
+LB	لبنان	muslimWorldLeague	lb-beirut	بيروت	33.8938	35.5018
+LB	لبنان	muslimWorldLeague	lb-tripoli	طرابلس	34.4367	35.8497
+LB	لبنان	muslimWorldLeague	lb-sidon	صيدا	33.5571	35.3729
+SY	سوريا	muslimWorldLeague	sy-damascus	دمشق	33.5138	36.2765
+SY	سوريا	muslimWorldLeague	sy-aleppo	حلب	36.2021	37.1343
+SY	سوريا	muslimWorldLeague	sy-homs	حمص	34.7324	36.7137
+IQ	العراق	muslimWorldLeague	iq-baghdad	بغداد	33.3152	44.3661
+IQ	العراق	muslimWorldLeague	iq-basra	البصرة	30.5085	47.7804
+IQ	العراق	muslimWorldLeague	iq-mosul	الموصل	36.3350	43.1189
+IQ	العراق	muslimWorldLeague	iq-erbil	أربيل	36.1911	44.0092
+YE	اليمن	muslimWorldLeague	ye-sanaa	صنعاء	15.3694	44.1910
+YE	اليمن	muslimWorldLeague	ye-aden	عدن	12.7855	45.0187
+TR	تركيا	turkiye	istanbul	إسطنبول	41.0082	28.9784
+TR	تركيا	turkiye	tr-ankara	أنقرة	39.9334	32.8597
+TR	تركيا	turkiye	tr-izmir	إزمير	38.4237	27.1428
+TR	تركيا	turkiye	tr-bursa	بورصة	40.1885	29.0610
+MA	المغرب	muslimWorldLeague	ma-rabat	الرباط	34.0209	-6.8416
+MA	المغرب	muslimWorldLeague	ma-casablanca	الدار البيضاء	33.5731	-7.5898
+MA	المغرب	muslimWorldLeague	ma-fes	فاس	34.0181	-5.0078
+MA	المغرب	muslimWorldLeague	ma-marrakesh	مراكش	31.6295	-7.9811
+DZ	الجزائر	muslimWorldLeague	dz-algiers	الجزائر العاصمة	36.7538	3.0588
+DZ	الجزائر	muslimWorldLeague	dz-oran	وهران	35.6971	-0.6308
+DZ	الجزائر	muslimWorldLeague	dz-constantine	قسنطينة	36.3650	6.6147
+TN	تونس	muslimWorldLeague	tn-tunis	تونس العاصمة	36.8065	10.1815
+TN	تونس	muslimWorldLeague	tn-sfax	صفاقس	34.7406	10.7603
+LY	ليبيا	egyptian	ly-tripoli	طرابلس	32.8872	13.1913
+LY	ليبيا	egyptian	ly-benghazi	بنغازي	32.1167	20.0667
+SD	السودان	egyptian	sd-khartoum	الخرطوم	15.5007	32.5599
+DE	ألمانيا	muslimWorldLeague	de-berlin	برلين	52.5200	13.4050
+GB	بريطانيا	muslimWorldLeague	gb-london	لندن	51.5074	-0.1278
+US	الولايات المتحدة	northAmerica	us-new-york	نيويورك	40.7128	-74.0060
+US	الولايات المتحدة	northAmerica	us-chicago	شيكاغو	41.8781	-87.6298
+CA	كندا	northAmerica	ca-toronto	تورونتو	43.6532	-79.3832

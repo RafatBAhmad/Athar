@@ -6,7 +6,7 @@ import 'page_memory.dart';
 /// How one ayah went when recited from memory.
 enum AyahResult { correct, hesitated, mistake }
 
-final _letter = RegExp('[ء-غف-يٱ-ۓە]');
+final _letter = RegExp(r'[\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u06D5]');
 
 /// Splits an ayah into the words a reciter says, verbatim: joining the
 /// result with single spaces gives back [text] exactly. Waqf signs and other

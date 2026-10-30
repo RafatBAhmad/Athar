@@ -43,6 +43,22 @@ class SettingsRepository {
     await _prefs.setDouble(_kLat, p.latitude);
     await _prefs.setDouble(_kLon, p.longitude);
     await _prefs.setString(_kMethod, p.method.name);
+    await _prefs.setBool(_kGps, false);
+  }
+
+  static const _kGps = 'prayer.gps';
+
+  /// Whether prayer times use the phone's own position rather than a listed place.
+  bool get usesGps => _prefs.getBool(_kGps) ?? false;
+
+  /// Uses the phone's position for prayer times. [nearest] names it and gives
+  /// the country's usual calculation method.
+  Future<void> setGpsLocation(double lat, double lon, Place nearest) async {
+    await _prefs.setString(_kPlace, nearest.id);
+    await _prefs.setDouble(_kLat, lat);
+    await _prefs.setDouble(_kLon, lon);
+    await _prefs.setString(_kMethod, nearest.method.name);
+    await _prefs.setBool(_kGps, true);
   }
 
   Future<void> setMethod(CalcMethod m) => _prefs.setString(_kMethod, m.name);
@@ -87,9 +103,10 @@ class SettingsRepository {
   static const _backupDoubles = {_kLat, _kLon};
   static const _backupInts = {_kMemoDir, _kMemoPerDay};
   static const _backupStrings = {_kPlace, _kMethod, _kMadhab, _kName};
+  static const _backupBools = {_kGps};
 
   Map<String, Object> exportForBackup() => {
-        for (final k in {..._backupDoubles, ..._backupInts, ..._backupStrings})
+        for (final k in {..._backupDoubles, ..._backupInts, ..._backupStrings, ..._backupBools})
           if (_prefs.get(k) case final Object v) k: v,
       };
 
@@ -103,6 +120,8 @@ class SettingsRepository {
           await _prefs.setInt(key, v);
         case String v when _backupStrings.contains(key):
           await _prefs.setString(key, v);
+        case bool v when _backupBools.contains(key):
+          await _prefs.setBool(key, v);
         default:
           break;
       }

@@ -65,3 +65,5 @@ Generated `*.g.dart` files are committed, so a fresh clone builds without this s
 Quran text and adhkar must come from verified sources (King Fahd Glorious Quran Printing Complex / Tanzil) with checksums, and be reviewed by a qualified reviewer before any release. Nothing in this repository generates or paraphrases Quran text or tafsir.
 
 Quran text: [Tanzil Project](https://tanzil.net), Uthmani v1.1, CC BY 3.0, used verbatim. See `packages/quran-data`.
+
+Places: Palestinian localities and coordinates from [countries-states-cities-database](https://github.com/dr5hn/countries-states-cities-database) (ODbL 1.0), with Arabic names added; see `apps/mobile/tool/places`.

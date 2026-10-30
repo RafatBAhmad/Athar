@@ -720,5 +720,40 @@
         "type": "int"
       }
     }
-  }
+  },
+  "chooseLocation": "اختر مكانك",
+  "changeLocation": "المس للتغيير",
+  "useMyLocation": "حدّد موقعي تلقائياً",
+  "useMyLocationHint": "أدق خيار، ويعمل في أي قرية أو مدينة",
+  "searchPlace": "ابحث عن مدينة أو قرية",
+  "governorate": "محافظة {name}",
+  "@governorate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesCount": "{count, plural, =1{مكان واحد} =2{مكانان} few{{count} أماكن} other{{count} مكاناً}}",
+  "@placesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gpsNear": "موقعي الحالي · قرب {place}",
+  "@gpsNear": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placeNotListed": "ليست في القائمة؟ استخدم «حدّد موقعي تلقائياً»، أو اختر أقرب مدينة إليك.",
+  "gpsOff": "خدمة الموقع مطفأة في الهاتف. شغّلها ثم حاول مجدداً",
+  "gpsDenied": "لم يُسمح بالوصول إلى الموقع",
+  "gpsDeniedForever": "الوصول إلى الموقع ممنوع. فعّله لأثر من إعدادات الهاتف",
+  "gpsUnavailable": "تعذّر تحديد الموقع الآن. حاول مجدداً في مكان مكشوف",
+  "placesCredit": "بيانات المدن والقرى: countries-states-cities-database، برخصة ODbL"
 }

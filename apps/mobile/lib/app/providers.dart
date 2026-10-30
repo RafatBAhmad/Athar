@@ -54,6 +54,11 @@ class PrayerSettingsNotifier extends Notifier<PrayerSettings> {
     state = ref.read(settingsRepositoryProvider).prayerSettings;
   }
 
+  Future<void> setGpsLocation(double lat, double lon, Place nearest) async {
+    await ref.read(settingsRepositoryProvider).setGpsLocation(lat, lon, nearest);
+    state = ref.read(settingsRepositoryProvider).prayerSettings;
+  }
+
   Future<void> setMethod(CalcMethod m) async {
     await ref.read(settingsRepositoryProvider).setMethod(m);
     state = state.copyWith(method: m);

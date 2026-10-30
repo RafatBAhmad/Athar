@@ -1,36 +1,70 @@
+import 'dart:math' as math;
+
 import '../../domain/prayer/prayer_times.dart';
 
-/// A city the user can pick before location access is added.
+part 'places_data.g.dart';
+
+/// A country the user can pick, with its usual prayer-time convention.
+class Country {
+  const Country(this.code, this.name, this.method);
+  final String code;
+  final String name;
+
+  /// The convention most used there; the user can override it.
+  final CalcMethod method;
+}
+
+/// A city, town or village. In Palestine each belongs to a governorate.
 class Place {
-  const Place(this.id, this.name, this.latitude, this.longitude, this.method);
+  const Place(this.id, this.name, this.latitude, this.longitude, this.country, {this.region = ''});
   final String id;
   final String name;
   final double latitude;
   final double longitude;
+  final String country;
 
-  /// The convention most used locally; the user can override it.
-  final CalcMethod method;
+  /// The governorate, for Palestinian places; empty elsewhere.
+  final String region;
+
+  CalcMethod get method => countryByCode(country).method;
 }
 
-const places = <Place>[
-  Place('jerusalem', 'القدس', 31.7683, 35.2137, CalcMethod.muslimWorldLeague),
-  Place('ramallah', 'رام الله', 31.9038, 35.2034, CalcMethod.muslimWorldLeague),
-  Place('nablus', 'نابلس', 32.2211, 35.2544, CalcMethod.muslimWorldLeague),
-  Place('salfit', 'سلفيت', 32.0853, 35.1808, CalcMethod.muslimWorldLeague),
-  Place('hebron', 'الخليل', 31.5326, 35.0998, CalcMethod.muslimWorldLeague),
-  Place('gaza', 'غزة', 31.5017, 34.4668, CalcMethod.muslimWorldLeague),
-  Place('amman', 'عمّان', 31.9539, 35.9106, CalcMethod.jordan),
-  Place('makkah', 'مكة المكرمة', 21.4225, 39.8262, CalcMethod.ummAlQura),
-  Place('madinah', 'المدينة المنورة', 24.4672, 39.6111, CalcMethod.ummAlQura),
-  Place('riyadh', 'الرياض', 24.7136, 46.6753, CalcMethod.ummAlQura),
-  Place('dubai', 'دبي', 25.2048, 55.2708, CalcMethod.dubai),
-  Place('doha', 'الدوحة', 25.2854, 51.5310, CalcMethod.qatar),
-  Place('kuwait', 'الكويت', 29.3759, 47.9774, CalcMethod.kuwait),
-  Place('cairo', 'القاهرة', 30.0444, 31.2357, CalcMethod.egyptian),
-  Place('istanbul', 'إسطنبول', 41.0082, 28.9784, CalcMethod.turkiye),
-];
+final Place defaultPlace = places.firstWhere((p) => p.id == 'jerusalem');
 
-final defaultPlace = places.first;
+/// The place with [id], or [defaultPlace] for an id no longer listed.
+Place placeById(String id) => places.firstWhere((p) => p.id == id, orElse: () => defaultPlace);
 
-Place placeById(String id) =>
-    places.firstWhere((p) => p.id == id, orElse: () => defaultPlace);
+Country countryByCode(String code) => countries.firstWhere((c) => c.code == code, orElse: () => countries.first);
+
+/// Places in [country], grouped by region in the order they are listed.
+Map<String, List<Place>> placesByRegion(String country) {
+  final out = <String, List<Place>>{};
+  for (final p in places) {
+    if (p.country == country) out.putIfAbsent(p.region, () => []).add(p);
+  }
+  return out;
+}
+
+/// Great-circle distance in kilometres.
+double distanceKm(double lat1, double lon1, double lat2, double lon2) {
+  const r = 6371.0;
+  double rad(double d) => d * math.pi / 180;
+  final dLat = rad(lat2 - lat1), dLon = rad(lon2 - lon1);
+  final a = math.pow(math.sin(dLat / 2), 2) +
+      math.cos(rad(lat1)) * math.cos(rad(lat2)) * math.pow(math.sin(dLon / 2), 2);
+  return 2 * r * math.asin(math.sqrt(a));
+}
+
+/// The listed place closest to a position, and how far it is.
+(Place, double) nearestPlace(double lat, double lon) {
+  var best = places.first;
+  var bestKm = double.infinity;
+  for (final p in places) {
+    final d = distanceKm(lat, lon, p.latitude, p.longitude);
+    if (d < bestKm) {
+      best = p;
+      bestKm = d;
+    }
+  }
+  return (best, bestKm);
+}

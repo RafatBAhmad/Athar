@@ -5,10 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
-import '../../data/repositories/places.dart';
 import '../../domain/prayer/prayer_times.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../backup/backup_actions.dart';
+import '../location/place_picker.dart';
 import '../mushaf/strength_colors.dart';
 
 const _methodNames = {
@@ -55,11 +55,12 @@ class SettingsScreen extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.place_outlined),
             title: Text(l.settingsLocation),
-            subtitle: Text(placeById(repo.placeId).name, style: AppText.muted(13)),
+            subtitle: Text(currentLocationLabel(l, repo), style: AppText.muted(13)),
             onTap: () async {
-              final p = await _pick<Place>(context, l.settingsLocation, places,
-                  (p) => p.name, placeById(repo.placeId));
-              if (p != null) await notifier.setPlace(p);
+              final c = await pickLocation(context);
+              if (c == null) return;
+              await applyLocation(ref, c);
+              ref.invalidate(settingsRepositoryProvider);
             },
           ),
           ListTile(
@@ -110,7 +111,7 @@ class SettingsScreen extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.verified_outlined),
             title: Text(l.aboutSources),
-            subtitle: Text(l.tanzilCredit, style: AppText.muted(12.5)),
+            subtitle: Text('${l.tanzilCredit}\n${l.placesCredit}', style: AppText.muted(12.5)),
             isThreeLine: true,
             onTap: () => _showLicense(context),
           ),

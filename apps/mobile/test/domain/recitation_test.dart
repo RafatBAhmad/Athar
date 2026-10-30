@@ -20,7 +20,7 @@ ActEvent ev(EventPayload p, {int days = 0}) {
 
 void main() {
   test('words rebuild every ayah exactly, and none is a bare sign', () {
-    final letter = RegExp('[ء-غف-يٱ-ۓە]');
+    final letter = RegExp(r'[\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u06D5]');
     for (var i = 0; i < QuranIndex.ayahCount; i++) {
       final text = quran.atIndex(i);
       final words = wordsOf(text);
@@ -31,8 +31,8 @@ void main() {
 
   test('a waqf sign stays with the word before it', () {
     final words = wordsOf(quran.ayah((2, 2)));
-    expect(words.where((w) => w.contains('ۛ')), hasLength(2));
-    expect(words.first.contains('ۛ'), isFalse);
+    expect(words.where((w) => w.contains('\u06DB')), hasLength(2));
+    expect(words.first.contains('\u06DB'), isFalse);
   });
 
   test('the page opens with its first word; the basmala is not tested', () {
