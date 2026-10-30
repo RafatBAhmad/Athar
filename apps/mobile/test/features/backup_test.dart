@@ -1,5 +1,4 @@
 import 'package:athar/domain/events/act_event.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart';
