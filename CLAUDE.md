@@ -9,3 +9,4 @@
 - Never write or paraphrase Quran text, hadith or tafsir in code. Content comes from verified sources in `packages/quran-data`.
 - Widget tests that use Drift: dispose the tree, `pump(Duration.zero)`, then `tester.runAsync(db.close)`.
 - Quran text and mushaf boundaries come from `packages/quran-data` (Tanzil). Never edit files in `source/`; CI checks their SHA-256. Regenerate the index with `dart run tool/generate_index.dart`.
+- Never run the build-apk or build-aab workflows (or build an APK/AAB any other way) unless the user asks for that build. Verify changes with analyze and tests instead.
