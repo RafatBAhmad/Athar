@@ -211,48 +211,76 @@ class _ConsistencyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final r = state.report;
-    return Panel(
-      child: Row(
-        children: [
-          SizedBox(
-            width: 96,
-            height: 96,
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(end: r.score / 100),
-              duration: const Duration(milliseconds: 700),
-              curve: Curves.easeOutCubic,
-              builder: (_, v, _) => CustomPaint(
-                painter: _RingPainter(v),
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '${r.score}',
-                        style: AppText.display(28, w: FontWeight.w700),
-                      ),
-                      Text(l.consistency, style: AppText.muted(10)),
-                    ],
+    final planned = state.schedule.length;
+    // Until there is a week to judge, the ring shows today's progress.
+    final (value, big, small) = state.hasScore
+        ? (r.score / 100, '${r.score}', l.consistency)
+        : (planned == 0 ? 0.0 : state.doneCount / planned, '${state.doneCount}', l.ofPlannedToday(planned));
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _explain(context),
+      child: Panel(
+        child: Row(
+          children: [
+            SizedBox(
+              width: 96,
+              height: 96,
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: value),
+                duration: const Duration(milliseconds: 700),
+                curve: Curves.easeOutCubic,
+                builder: (_, v, _) => CustomPaint(
+                  painter: _RingPainter(v),
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(big, style: AppText.display(28, w: FontWeight.w700)),
+                        Text(small, style: AppText.muted(10)),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.streakDays(r.streak), style: AppText.display(16)),
-                const SizedBox(height: 4),
-                Text(
-                  l.doneOfPlanned(state.doneCount, state.schedule.length),
-                  style: AppText.muted(13),
-                ),
-              ],
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.streakDays(r.streak), style: AppText.display(16)),
+                  const SizedBox(height: 4),
+                  Text(
+                    state.hasScore
+                        ? l.doneOfPlanned(state.doneCount, planned)
+                        : l.scoreAfter(TodayState.daysForScore - state.daysTracked),
+                    style: AppText.muted(13),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+            const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.muted),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _explain(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.panel,
+      showDragHandle: true,
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(l.consistencyWhatTitle, style: AppText.display(19)),
+            const SizedBox(height: 10),
+            Text(l.consistencyWhatBody, style: AppText.body(14.5)),
+          ]),
+        ),
       ),
     );
   }

@@ -17,6 +17,7 @@ class TodayState {
     required this.schedule,
     required this.report,
     required this.plan,
+    this.daysTracked = 1,
   });
 
   final DateTime now;
@@ -24,6 +25,13 @@ class TodayState {
   final List<ScheduledWird> schedule;
   final ConsistencyReport report;
   final ReviewPlan plan;
+
+  /// Worship days since the user started, today included.
+  final int daysTracked;
+
+  /// A score over a day or two says little, so it waits for a week.
+  static const daysForScore = 7;
+  bool get hasScore => daysTracked >= daysForScore;
 
   int get doneCount => schedule.where((s) => s.done).length;
 }
@@ -77,6 +85,7 @@ TodayState buildTodayState({
     firstDay: firstDay ?? day.date,
   );
   return TodayState(
+    daysTracked: firstDay == null ? 1 : day.date.daysSince(firstDay) + 1,
     now: now,
     day: day,
     schedule: scheduleDay(awrad, day, done[day.date] ?? const {}),

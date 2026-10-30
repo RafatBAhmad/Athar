@@ -66,6 +66,10 @@ abstract interface class AlarmScheduler {
 
   /// A reminder a few seconds from now, so the user can see how it looks.
   Future<void> preview(AlarmPayload payload);
+
+  /// Silences reminders that are showing now. A call-style alarm rings until
+  /// its notification goes, so answering in the app must remove it.
+  Future<void> dismissShown();
 }
 
 class LocalNotificationsScheduler implements AlarmScheduler {
@@ -126,6 +130,7 @@ class LocalNotificationsScheduler implements AlarmScheduler {
         snooze(p);
         onResponse(p, AlarmAction.snoozed);
       case answerAction:
+        dismissShown();
         onResponse(p, AlarmAction.answered);
       default:
         onResponse(p, AlarmAction.opened);
@@ -166,6 +171,14 @@ class LocalNotificationsScheduler implements AlarmScheduler {
   @override
   Future<void> preview(AlarmPayload payload) =>
       _schedule(snoozeId(999999), DateTime.now().add(const Duration(seconds: 5)), payload);
+
+  @override
+  Future<void> dismissShown() async {
+    final shown = await _android?.getActiveNotifications() ?? const <ActiveNotification>[];
+    for (final n in shown) {
+      if (n.id != null) await _plugin.cancel(id: n.id!);
+    }
+  }
 
   Future<void> _schedule(int id, DateTime at, AlarmPayload p) => _plugin.zonedSchedule(
         id: id,

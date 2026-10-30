@@ -1861,6 +1861,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لديّ نسخة احتياطية'**
   String get haveBackup;
+
+  /// No description provided for @scoreAfter.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر مؤشر الثبات بعد {days, plural, =1{يوم} =2{يومين} few{{days} أيام} other{{days} يوماً}}.'**
+  String scoreAfter(int days);
+
+  /// No description provided for @consistencyWhatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما هو الثبات؟'**
+  String get consistencyWhatTitle;
+
+  /// No description provided for @consistencyWhatBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم من 0 إلى 100 يقيس مداومتك في آخر 30 يوماً، لا كثرة عملك.\n\nسبعون بالمئة منه: هل حافظت على وِرد واحد على الأقل كل يوم؟ وثلاثون: كم أتممت من أورادك. والأيام القريبة أثقل وزناً من البعيدة.\n\nلذلك وِرد صغير كل يوم يرفعه أكثر من أوراد كثيرة متقطعة.\n\nيظهر بعد أسبوع من الاستخدام، فيوم أو يومان لا يكفيان للحكم.'**
+  String get consistencyWhatBody;
+
+  /// No description provided for @ofPlannedToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {count} اليوم'**
+  String ofPlannedToday(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -1209,4 +1209,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get haveBackup => 'لديّ نسخة احتياطية';
+
+  @override
+  String scoreAfter(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوماً',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوم',
+    );
+    return 'يظهر مؤشر الثبات بعد $_temp0.';
+  }
+
+  @override
+  String get consistencyWhatTitle => 'ما هو الثبات؟';
+
+  @override
+  String get consistencyWhatBody =>
+      'رقم من 0 إلى 100 يقيس مداومتك في آخر 30 يوماً، لا كثرة عملك.\n\nسبعون بالمئة منه: هل حافظت على وِرد واحد على الأقل كل يوم؟ وثلاثون: كم أتممت من أورادك. والأيام القريبة أثقل وزناً من البعيدة.\n\nلذلك وِرد صغير كل يوم يرفعه أكثر من أوراد كثيرة متقطعة.\n\nيظهر بعد أسبوع من الاستخدام، فيوم أو يومان لا يكفيان للحكم.';
+
+  @override
+  String ofPlannedToday(int count) {
+    return 'من $count اليوم';
+  }
 }

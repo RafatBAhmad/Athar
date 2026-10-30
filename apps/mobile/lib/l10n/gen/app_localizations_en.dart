@@ -1173,4 +1173,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get haveBackup => 'I have a backup';
+
+  @override
+  String scoreAfter(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Your consistency score appears in $_temp0.';
+  }
+
+  @override
+  String get consistencyWhatTitle => 'What is consistency?';
+
+  @override
+  String get consistencyWhatBody =>
+      'A number from 0 to 100 that measures how steadily you kept your awrad over the last 30 days, not how much you did.\n\n70% of it is whether you kept at least one wird each day; 30% is how many of your awrad you completed. Recent days weigh more than older ones.\n\nSo a small wird every day raises it more than many awrad now and then.\n\nIt appears after a week of use; a day or two is not enough to judge.';
+
+  @override
+  String ofPlannedToday(int count) {
+    return 'of $count today';
+  }
 }

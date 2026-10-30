@@ -14,6 +14,8 @@ void main() {
     expect(find.text('العصر'), findsOneWidget);
     expect(find.text('أذكار الصباح'), findsOneWidget);
     expect(find.text('0/7'), findsOneWidget);
+    // A new user sees today's progress; the score waits for a week.
+    expect(find.text('يظهر مؤشر الثبات بعد 6 أيام.'), findsOneWidget);
     expect(find.text('ابدأ اليوم، ولو بورد صغير'), findsOneWidget);
     await app.dispose(tester);
   });

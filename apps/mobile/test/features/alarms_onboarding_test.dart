@@ -98,6 +98,7 @@ void main() {
 
     await tester.tap(find.text('أجب'));
     await tester.pumpAndSettle();
+    expect(app.alarms.dismissed, 1); // the ringing stops on answer
     expect(find.text('حان وقت'), findsOneWidget);
     await tester.tap(find.text('أنجزته'));
     await tester.pumpAndSettle();
@@ -111,6 +112,7 @@ void main() {
     final app = await pumpAthar(tester, now: now, initialLocation: '/call/adhkar-masa');
     await tester.tap(find.text('لاحقاً'));
     await tester.pumpAndSettle();
+    expect(app.alarms.dismissed, 1);
     expect(app.alarms.snoozed.single.wirdId, 'adhkar-masa');
     expect(app.alarms.snoozed.single.style, AlarmStyle.call);
     expect(find.text('سيذكّرك بعد 10 دقائق'), findsOneWidget);

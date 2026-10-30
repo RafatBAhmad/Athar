@@ -83,6 +83,7 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> with Si
                   icon: Icons.call_end_rounded,
                   label: l.callLater,
                   onTap: () async {
+                    await ref.read(alarmSchedulerProvider).dismissShown();
                     if (wird != null) {
                       await ref.read(alarmSchedulerProvider).snooze(AlarmPayload(
                             wirdId: wird.id,
@@ -100,7 +101,10 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> with Si
                   color: const Color(0xFF3DBB7C),
                   icon: Icons.call_rounded,
                   label: l.callAnswer,
-                  onTap: () => context.go('/wird/${widget.wirdId}'),
+                  onTap: () {
+                    ref.read(alarmSchedulerProvider).dismissShown();
+                    context.go('/wird/${widget.wirdId}');
+                  },
                 ),
               ]),
             ]),

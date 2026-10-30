@@ -46,6 +46,11 @@ class FakeAlarmScheduler implements AlarmScheduler {
 
   @override
   Future<void> preview(AlarmPayload payload) async => previews.add(payload);
+
+  int dismissed = 0;
+
+  @override
+  Future<void> dismissShown() async => dismissed++;
 }
 
 /// Keeps "saved" backups in memory and hands back whatever [toPick] holds.
