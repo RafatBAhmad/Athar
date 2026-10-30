@@ -279,5 +279,19 @@
   "mistakesCount": "{count, plural, =0{no mistakes} =1{1 mistake} other{{count} mistakes}}",
   "hesitationsCount": "{count, plural, =0{no hesitations} =1{1 hesitation} other{{count} hesitations}}",
   "nextPageToRecite": "Next page",
-  "finish": "Finish"
+  "finish": "Finish",
+  "yourData": "Your data",
+  "saveBackup": "Save a backup",
+  "lastBackup": "Last backup: {when}",
+  "noBackupYet": "No backup yet. Your whole trace is on this phone only.",
+  "restoreBackup": "Restore from a backup",
+  "restoreBackupHint": "Merged with what is on this phone, so nothing is lost",
+  "backupSaved": "Backup ready. Keep it somewhere safe",
+  "backupFailed": "Could not save the backup",
+  "backupInvalid": "This file is not an Athar backup, or it is damaged",
+  "restoreConfirmTitle": "Restore this backup?",
+  "restoreConfirmBody": "Backup from {date} with {count, plural, =1{1 record} other{{count} records}}. Its records are added to what is on this phone, and your awrad and settings are restored from it.",
+  "restore": "Restore",
+  "restoreDone": "{count, plural, =0{Backup restored; nothing new in it} =1{Backup restored: 1 new record} other{Backup restored: {count} new records}}",
+  "haveBackup": "I have a backup"
 }

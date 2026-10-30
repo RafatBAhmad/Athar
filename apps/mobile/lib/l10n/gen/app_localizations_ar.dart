@@ -1143,4 +1143,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get finish => 'إنهاء';
+
+  @override
+  String get yourData => 'بياناتك';
+
+  @override
+  String get saveBackup => 'احفظ نسخة احتياطية';
+
+  @override
+  String lastBackup(String when) {
+    return 'آخر نسخة: $when';
+  }
+
+  @override
+  String get noBackupYet => 'لم تحفظ نسخة بعد. أثرك كله على هذا الهاتف فقط.';
+
+  @override
+  String get restoreBackup => 'استعد من نسخة';
+
+  @override
+  String get restoreBackupHint => 'تُدمج مع ما على هذا الهاتف، فلا يضيع شيء';
+
+  @override
+  String get backupSaved => 'جُهّزت النسخة. احفظها في مكان آمن';
+
+  @override
+  String get backupFailed => 'تعذّر حفظ النسخة';
+
+  @override
+  String get backupInvalid => 'هذا الملف ليس نسخة احتياطية من أثر، أو أنه تالف';
+
+  @override
+  String get restoreConfirmTitle => 'استعادة هذه النسخة؟';
+
+  @override
+  String restoreConfirmBody(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سجلاً',
+      few: '$count سجلات',
+      two: 'سجلان',
+      one: 'سجل واحد',
+      zero: 'لا سجلات',
+    );
+    return 'نسخة بتاريخ $date فيها $_temp0. تُضاف سجلاتها إلى ما على هذا الهاتف، وتُستعاد أورادك وإعداداتك منها.';
+  }
+
+  @override
+  String get restore => 'استعد';
+
+  @override
+  String restoreDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'استُعيدت النسخة: $count سجلاً جديداً',
+      few: 'استُعيدت النسخة: $count سجلات جديدة',
+      two: 'استُعيدت النسخة: سجلان جديدان',
+      one: 'استُعيدت النسخة: سجل واحد جديد',
+      zero: 'استُعيدت النسخة، ولم يكن فيها جديد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get haveBackup => 'لديّ نسخة احتياطية';
 }

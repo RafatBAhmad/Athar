@@ -10,6 +10,7 @@ import '../../domain/memorization/mushaf.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../alarms/alarm_providers.dart';
 import '../alarms/alarm_sheet.dart';
+import '../backup/backup_actions.dart';
 import '../today/today_screen.dart';
 
 enum _MemoStart { none, firstJuz, more }
@@ -81,6 +82,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (mounted) context.go(_memo == _MemoStart.more ? '/mushaf' : '/today');
   }
 
+  /// A returning user brings their trace from another phone and skips setup.
+  Future<void> _restore() async {
+    if (await restoreBackup(context, ref) && mounted) context.go('/today');
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -109,7 +115,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               controller: _pages,
               physics: const NeverScrollableScrollPhysics(),
               children: [
-                _WelcomeStep(),
+                _WelcomeStep(onRestore: _restore),
                 _AboutStep(name: _name, place: _place, onPlace: (p) => setState(() => _place = p)),
                 _AwradStep(
                   chosen: _chosen,
@@ -148,6 +154,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 }
 
 class _WelcomeStep extends StatelessWidget {
+  const _WelcomeStep({required this.onRestore});
+  final VoidCallback onRestore;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -173,6 +182,14 @@ class _WelcomeStep extends StatelessWidget {
       point(Icons.wb_twilight_rounded, l.welcomePoint1),
       point(Icons.menu_book_rounded, l.welcomePoint2),
       point(Icons.insights_rounded, l.welcomePoint3),
+      const SizedBox(height: 12),
+      Center(
+        child: TextButton.icon(
+          icon: const Icon(Icons.settings_backup_restore_rounded, size: 18),
+          label: Text(l.haveBackup),
+          onPressed: onRestore,
+        ),
+      ),
     ]);
   }
 }

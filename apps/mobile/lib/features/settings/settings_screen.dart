@@ -8,6 +8,8 @@ import '../../core/theme/app_theme.dart';
 import '../../data/repositories/places.dart';
 import '../../domain/prayer/prayer_times.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../backup/backup_actions.dart';
+import '../mushaf/strength_colors.dart';
 
 const _methodNames = {
   CalcMethod.muslimWorldLeague: 'رابطة العالم الإسلامي',
@@ -80,6 +82,29 @@ class SettingsScreen extends ConsumerWidget {
                   (m) => m == AsrMadhab.hanafi ? l.madhabHanafi : l.madhabShafi, settings.madhab);
               if (m != null) await notifier.setMadhab(m);
             },
+          ),
+          const Divider(height: 24),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+            child: Text(l.yourData, style: AppText.muted(12.5)),
+          ),
+          ListTile(
+            leading: const Icon(Icons.cloud_upload_outlined),
+            title: Text(l.saveBackup),
+            subtitle: Text(
+              switch (repo.lastBackup) {
+                final t? => l.lastBackup(agoDays(l, t, ref.read(clockProvider)())),
+                null => l.noBackupYet,
+              },
+              style: AppText.muted(13),
+            ),
+            onTap: () => saveBackup(context, ref),
+          ),
+          ListTile(
+            leading: const Icon(Icons.settings_backup_restore_rounded),
+            title: Text(l.restoreBackup),
+            subtitle: Text(l.restoreBackupHint, style: AppText.muted(13)),
+            onTap: () => restoreBackup(context, ref),
           ),
           const Divider(height: 24),
           ListTile(

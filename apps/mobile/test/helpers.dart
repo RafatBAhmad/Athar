@@ -4,10 +4,12 @@ import 'package:athar/app/app.dart';
 import 'package:athar/app/providers.dart';
 import 'package:athar/app/router.dart';
 import 'package:athar/data/alarms/alarm_service.dart';
+import 'package:athar/data/backup/backup_files.dart';
 import 'package:athar/data/db/app_database.dart';
 import 'package:athar/domain/alarms/alarm_plan.dart';
 import 'package:athar/domain/awrad/wird.dart';
 import 'package:athar/features/alarms/alarm_providers.dart';
+import 'package:athar/features/backup/backup_actions.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,14 +48,27 @@ class FakeAlarmScheduler implements AlarmScheduler {
   Future<void> preview(AlarmPayload payload) async => previews.add(payload);
 }
 
+/// Keeps "saved" backups in memory and hands back whatever [toPick] holds.
+class FakeBackupFiles implements BackupFiles {
+  final List<(String, String)> saved = [];
+  String? toPick;
+
+  @override
+  Future<void> save(String name, String contents) async => saved.add((name, contents));
+
+  @override
+  Future<String?> pick() async => toPick;
+}
+
 QuranText? _quran;
 QuranText loadQuran() => _quran ??= QuranText.parse(
     File('../../packages/quran-data/source/tanzil/quran-uthmani.txt').readAsStringSync());
 
 class TestApp {
-  TestApp(this.db, this.alarms);
+  TestApp(this.db, this.alarms, this.files);
   final AppDatabase db;
   final FakeAlarmScheduler alarms;
+  final FakeBackupFiles files;
 
   Future<List<String>> eventTypes(WidgetTester tester) async =>
       (await tester.runAsync(() => db.select(db.events).get()))!.map((r) => r.type).toList();
@@ -85,6 +100,7 @@ Future<TestApp> pumpAthar(
   final db = AppDatabase(NativeDatabase.memory());
   if (seed != null) await tester.runAsync(() => seed(db));
   final alarms = FakeAlarmScheduler();
+  final files = FakeBackupFiles();
   await tester.pumpWidget(ProviderScope(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sp),
@@ -93,6 +109,7 @@ Future<TestApp> pumpAthar(
       nowProvider.overrideWith((ref) => Stream.value(now)),
       quranTextProvider.overrideWith((ref) async => loadQuran()),
       alarmSchedulerProvider.overrideWithValue(alarms),
+      backupFilesProvider.overrideWithValue(files),
       if (initialLocation != null) initialLocationProvider.overrideWithValue(initialLocation),
     ],
     child: const AtharApp(),
@@ -105,7 +122,7 @@ Future<TestApp> pumpAthar(
   } else {
     await tester.pumpAndSettle();
   }
-  return TestApp(db, alarms);
+  return TestApp(db, alarms, files);
 }
 
 Wird wirdById(String id) => defaultAwrad.firstWhere((w) => w.id == id);

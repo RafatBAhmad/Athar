@@ -1777,6 +1777,90 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إنهاء'**
   String get finish;
+
+  /// No description provided for @yourData.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك'**
+  String get yourData;
+
+  /// No description provided for @saveBackup.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ نسخة احتياطية'**
+  String get saveBackup;
+
+  /// No description provided for @lastBackup.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر نسخة: {when}'**
+  String lastBackup(String when);
+
+  /// No description provided for @noBackupYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تحفظ نسخة بعد. أثرك كله على هذا الهاتف فقط.'**
+  String get noBackupYet;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعد من نسخة'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreBackupHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُدمج مع ما على هذا الهاتف، فلا يضيع شيء'**
+  String get restoreBackupHint;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'جُهّزت النسخة. احفظها في مكان آمن'**
+  String get backupSaved;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ النسخة'**
+  String get backupFailed;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الملف ليس نسخة احتياطية من أثر، أو أنه تالف'**
+  String get backupInvalid;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة هذه النسخة؟'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة بتاريخ {date} فيها {count, plural, =0{لا سجلات} =1{سجل واحد} =2{سجلان} few{{count} سجلات} other{{count} سجلاً}}. تُضاف سجلاتها إلى ما على هذا الهاتف، وتُستعاد أورادك وإعداداتك منها.'**
+  String restoreConfirmBody(String date, int count);
+
+  /// No description provided for @restore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعد'**
+  String get restore;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{استُعيدت النسخة، ولم يكن فيها جديد} =1{استُعيدت النسخة: سجل واحد جديد} =2{استُعيدت النسخة: سجلان جديدان} few{استُعيدت النسخة: {count} سجلات جديدة} other{استُعيدت النسخة: {count} سجلاً جديداً}}'**
+  String restoreDone(int count);
+
+  /// No description provided for @haveBackup.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديّ نسخة احتياطية'**
+  String get haveBackup;
 }
 
 class _AppLocalizationsDelegate

@@ -103,6 +103,12 @@ Each wird has an `AlarmStyle`: none, notification, or call. `domain/alarms/alarm
 
 `alarmSyncProvider` reschedules whenever the awrad, the prayer settings or the day's completions change. On Android a call-style alarm uses the alarm audio stream, rings until answered (for up to a minute), and opens full screen over the lock screen (`USE_FULL_SCREEN_INTENT`, `showWhenLocked`). The app then shows `/call/:wird`; Answer opens `/wird/:wird`, Later snoozes for ten minutes (also from the notification while the app is closed).
 
+## Backup and restore
+
+Until sync exists, the user's trace lives only on their phone, so Settings can save it as one JSON file (`athar-backup-YYYY-MM-DD.json`) through the share sheet: the whole event log, the awrad and the settings that describe the user (place, calculation method, name, memorization plan). The device id is not included; restored events keep the id of the phone that wrote them.
+
+Restoring merges rather than replaces: events are inserted by id and duplicates ignored, so restoring the same file twice adds nothing, and two phones' logs can be combined. The backup's awrad and settings replace the current ones. A file that is not a backup, is damaged, or comes from a newer format is refused whole. A returning user can restore from the welcome screen and skip setup.
+
 ## Content integrity
 
 Quran text comes only from verified sources with checksums (see `packages/quran-data`). The app never generates, paraphrases or "summarizes" Quran text or tafsir. AI features, when added, retrieve from licensed tafsir sources and cite them.

@@ -52,6 +52,7 @@ Generated `*.g.dart` files are committed, so a fresh clone builds without this s
 | 2 · Tadabbur | Reflection journal tied to ayat, themes map, search, entry from the reader | done |
 | 2 · Books | Shelf, daily pages and pace, benefit cards with spaced review | done |
 | 2 · Recitation | Ayah-by-ayah self-test with hints, weak ayat flagged next time | done |
+| 2 · Backup | Save the whole trace to a file, restore it on a new phone (merged, never duplicated) | done |
 | 2 | iOS AlarmKit | planned |
 | 3 | Companions, halaqa dashboard, sync API, watch | planned |
 

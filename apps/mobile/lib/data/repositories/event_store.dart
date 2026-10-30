@@ -59,6 +59,14 @@ class EventStore {
     return q.watch().map((rows) => rows.map(_fromRow).toList());
   }
 
+  /// The whole log, oldest first. Used for backups.
+  Future<List<ActEvent>> all() async {
+    final q = _db.select(_db.events)..orderBy([(e) => OrderingTerm.asc(e.recordedAt)]);
+    return (await q.get()).map(_fromRow).toList();
+  }
+
+  Future<int> count() => _db.events.count().getSingle();
+
   Future<LocalDate?> firstDay() async {
     final min = _db.events.localDate.min();
     final row = await (_db.selectOnly(_db.events)..addColumns([min])).getSingle();

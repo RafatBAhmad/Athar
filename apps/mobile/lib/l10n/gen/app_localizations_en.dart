@@ -1109,4 +1109,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finish => 'Finish';
+
+  @override
+  String get yourData => 'Your data';
+
+  @override
+  String get saveBackup => 'Save a backup';
+
+  @override
+  String lastBackup(String when) {
+    return 'Last backup: $when';
+  }
+
+  @override
+  String get noBackupYet =>
+      'No backup yet. Your whole trace is on this phone only.';
+
+  @override
+  String get restoreBackup => 'Restore from a backup';
+
+  @override
+  String get restoreBackupHint =>
+      'Merged with what is on this phone, so nothing is lost';
+
+  @override
+  String get backupSaved => 'Backup ready. Keep it somewhere safe';
+
+  @override
+  String get backupFailed => 'Could not save the backup';
+
+  @override
+  String get backupInvalid =>
+      'This file is not an Athar backup, or it is damaged';
+
+  @override
+  String get restoreConfirmTitle => 'Restore this backup?';
+
+  @override
+  String restoreConfirmBody(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return 'Backup from $date with $_temp0. Its records are added to what is on this phone, and your awrad and settings are restored from it.';
+  }
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String restoreDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Backup restored: $count new records',
+      one: 'Backup restored: 1 new record',
+      zero: 'Backup restored; nothing new in it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get haveBackup => 'I have a backup';
 }

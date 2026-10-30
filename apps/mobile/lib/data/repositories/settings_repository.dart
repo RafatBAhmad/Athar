@@ -71,6 +71,43 @@ class SettingsRepository {
 
   String? get userName => _prefs.getString(_kName);
   Future<void> setUserName(String n) => _prefs.setString(_kName, n);
+
+  static const _kLastBackup = 'backup.last';
+
+  /// When the user last saved a backup, if ever.
+  DateTime? get lastBackup {
+    final ms = _prefs.getInt(_kLastBackup);
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  Future<void> setLastBackup(DateTime t) => _prefs.setInt(_kLastBackup, t.millisecondsSinceEpoch);
+
+  /// The user's choices that a backup carries, by type. The device id stays
+  /// with the device, so events keep saying where they were written.
+  static const _backupDoubles = {_kLat, _kLon};
+  static const _backupInts = {_kMemoDir, _kMemoPerDay};
+  static const _backupStrings = {_kPlace, _kMethod, _kMadhab, _kName};
+
+  Map<String, Object> exportForBackup() => {
+        for (final k in {..._backupDoubles, ..._backupInts, ..._backupStrings})
+          if (_prefs.get(k) case final Object v) k: v,
+      };
+
+  /// Applies settings from a backup. Unknown keys and wrong types are skipped.
+  Future<void> importFromBackup(Map<String, Object?> values) async {
+    for (final MapEntry(:key, :value) in values.entries) {
+      switch (value) {
+        case num v when _backupDoubles.contains(key):
+          await _prefs.setDouble(key, v.toDouble());
+        case int v when _backupInts.contains(key):
+          await _prefs.setInt(key, v);
+        case String v when _backupStrings.contains(key):
+          await _prefs.setString(key, v);
+        default:
+          break;
+      }
+    }
+  }
 }
 
 /// How the user memorizes new pages.
