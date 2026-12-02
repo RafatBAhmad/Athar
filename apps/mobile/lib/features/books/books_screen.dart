@@ -7,7 +7,10 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/panel.dart';
 import '../../domain/books/books.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../account/account_providers.dart';
 import 'books_providers.dart';
+import 'circles_providers.dart';
+import 'circles_screen.dart';
 
 /// The shelf: reading stats, benefits due for review, and the books.
 class BooksScreen extends ConsumerWidget {
@@ -24,7 +27,17 @@ class BooksScreen extends ConsumerWidget {
     final aside = [for (final b in books) if (b.archived && !b.finished) b];
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.tabBooks)),
+      appBar: AppBar(
+        title: Text(l.tabBooks),
+        actions: [
+          if (ref.watch(remoteApiProvider) != null)
+            IconButton(
+              tooltip: l.circlesTitle,
+              onPressed: () => context.push('/circles'),
+              icon: const Icon(Icons.groups_rounded),
+            ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showAddBookSheet(context),
         icon: const Icon(Icons.add_rounded),
@@ -374,6 +387,21 @@ class _BookSheet extends ConsumerWidget {
           ),
           const SizedBox(height: 6),
           Text(l.pagesOf(book.pagesRead, book.totalPages), style: AppText.muted(12)),
+          if (ref.watch(sessionProvider).value != null) ...[
+            const SizedBox(height: 10),
+            switch (ref.watch(circleLinksProvider).entries.where((e) => e.value == bookId).firstOrNull) {
+              final link? => OutlinedButton.icon(
+                  icon: const Icon(Icons.groups_rounded),
+                  label: Text(l.openCircle),
+                  onPressed: () => context.push('/circles/${link.key}'),
+                ),
+              null => OutlinedButton.icon(
+                  icon: const Icon(Icons.group_add_rounded),
+                  label: Text(l.createCircle),
+                  onPressed: () => createCircleDialog(context, ref, book),
+                ),
+            },
+          ],
           if (!book.finished) ...[
             const SizedBox(height: 16),
             Text(l.logPagesToday, style: AppText.body(14, w: FontWeight.w500)),

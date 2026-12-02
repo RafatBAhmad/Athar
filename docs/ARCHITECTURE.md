@@ -120,6 +120,8 @@ A small Dart server on Railway with PostgreSQL. Accounts are optional; the app w
 - Every collection can also be read from the adhkar library (`/adhkar`), and starred adhkar are read as the `favorites` collection; these record `dhikr.session` but complete no wird.
 - The tasbih records `dhikr.session` with a set id `tasbih:<phrase>`: one per completed round, plus what is left when the user switches phrase, resets or leaves. A day with any `dhikr.session` counts as kept, like memorization work.
 - Hiding diacritics is display only, and never touches text in the Uthmani Quran script (`hasQuranScript`), so Quran items always show as Tanzil wrote them.
+- Reading circles live on the server, not in the event log: a circle, its members' chosen names and pages read. A circle is linked to a book on this phone (`circles.links` in settings); whenever that book's pages read change, the app sends the new count. Members never see each other's email or any other data.
+- When memorizing a new page, the user may count repetitions; the count is kept per page until the page is recorded and then travels in `page.memorized` as `repetitions`.
 - The optional after-prayer reminders are planned as five extra awrad (`after-prayer-*`) that only the alarm plan sees; opening one leads to `/adhkar/prayer`.
 
 ### Sync

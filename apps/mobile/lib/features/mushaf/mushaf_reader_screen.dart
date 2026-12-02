@@ -333,17 +333,7 @@ class _ActionBar extends ConsumerWidget {
         border: Border(top: BorderSide(color: AppColors.line)),
       ),
       child: memory == null && page == next
-          ? FilledButton.icon(
-              icon: const Icon(Icons.auto_awesome_rounded),
-              label: Text(l.markMemorized),
-              onPressed: () async {
-                HapticFeedback.mediumImpact();
-                await actions.memorizeNew(page);
-                messenger
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(SnackBar(content: Text(l.memorizedLogged)));
-              },
-            )
+          ? _MemorizeNew(page: page)
           : memory == null
           // New memorization only moves on from An-Nas or Al-Fatiha, so a page
           // elsewhere can only be recorded as already known.
@@ -394,5 +384,67 @@ class _ActionBar extends ConsumerWidget {
               ]),
             ]),
     );
+  }
+}
+
+/// Counts the repetitions while a new page is being memorized, then records
+/// it. The count is kept per page until then, so leaving the page loses nothing.
+class _MemorizeNew extends ConsumerStatefulWidget {
+  const _MemorizeNew({required this.page});
+  final int page;
+
+  @override
+  ConsumerState<_MemorizeNew> createState() => _MemorizeNewState();
+}
+
+class _MemorizeNewState extends ConsumerState<_MemorizeNew> {
+  String get _key => 'memo.reps.${widget.page}';
+  int get _count => ref.read(sharedPreferencesProvider).getInt(_key) ?? 0;
+
+  Future<void> _set(int n) async {
+    await ref.read(sharedPreferencesProvider).setInt(_key, n < 0 ? 0 : n);
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final n = _count;
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        IconButton(
+          tooltip: l.repeatLess,
+          onPressed: n > 0 ? () => _set(n - 1) : null,
+          icon: const Icon(Icons.remove_rounded),
+        ),
+        Expanded(
+          child: OutlinedButton(
+            style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12)),
+            onPressed: () {
+              HapticFeedback.selectionClick();
+              _set(n + 1);
+            },
+            child: Column(children: [
+              Text(l.repeatedPage(n), style: AppText.body(14, w: FontWeight.w600)),
+              Text(l.repeatHint, style: AppText.muted(11.5)),
+            ]),
+          ),
+        ),
+      ]),
+      const SizedBox(height: 8),
+      FilledButton.icon(
+        icon: const Icon(Icons.auto_awesome_rounded),
+        label: Text(l.markMemorized),
+        onPressed: () async {
+          HapticFeedback.mediumImpact();
+          await ref.read(memorizationActionsProvider).memorizeNew(widget.page, repetitions: n);
+          await ref.read(sharedPreferencesProvider).remove(_key);
+          messenger
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(n > 0 ? l.memorizedAfter(n) : l.memorizedLogged)));
+        },
+      ),
+    ]);
   }
 }

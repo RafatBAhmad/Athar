@@ -13,6 +13,7 @@ import 'package:athar/data/remote/remote_api.dart';
 import 'package:athar/data/remote/remote_config.dart';
 import 'package:athar/data/remote/token_store.dart';
 import 'package:athar/domain/adhkar/adhkar.dart';
+import 'package:athar/domain/books/circles.dart';
 import 'package:athar/data/db/app_database.dart';
 import 'package:athar/data/repositories/event_store.dart';
 import 'package:athar/domain/events/act_event.dart';
@@ -201,6 +202,100 @@ class FakeRemoteApi implements RemoteApi {
       items[id] = Dhikr(id: d.id, collection: d.collection, text: d.text, source: d.source, repeat: d.repeat, note: d.note, sort: i);
     }
   }
+
+  /// Reading circles by id, with members by account id.
+  final circleStore = <int, FakeCircle>{};
+
+  ReadingCircle _circleFor(FakeCircle c, Account me) => ReadingCircle(
+        id: c.id,
+        code: c.code,
+        name: c.name,
+        bookTitle: c.bookTitle,
+        bookAuthor: c.bookAuthor,
+        totalPages: c.totalPages,
+        isLeader: c.leader == me.id,
+        members: [
+          for (final MapEntry(:key, :value) in c.members.entries)
+            CircleMember(
+              userId: key,
+              name: value.$1,
+              pagesRead: value.$2,
+              updatedAt: DateTime.utc(2026, 12, 1),
+              isLeader: key == c.leader,
+              isMe: key == me.id,
+            ),
+        ]..sort((a, b) => b.pagesRead.compareTo(a.pagesRead)),
+      );
+
+  FakeCircle _member(String token, int id) {
+    final c = circleStore[id];
+    if (c == null || !c.members.containsKey(_account(token).id)) throw const RemoteException(404, 'not found');
+    return c;
+  }
+
+  @override
+  Future<List<ReadingCircle>> circles(String token) async {
+    final me = _account(token);
+    return [for (final c in circleStore.values) if (c.members.containsKey(me.id)) _circleFor(c, me)];
+  }
+
+  @override
+  Future<ReadingCircle> createCircle(String token,
+      {required String name,
+      required String bookTitle,
+      required String bookAuthor,
+      required int totalPages,
+      required String displayName}) async {
+    final me = _account(token);
+    final id = circleStore.length + 1;
+    final c = FakeCircle(id, 'K7P2Q${String.fromCharCode(64 + id)}', name, bookTitle, bookAuthor, totalPages, me.id)
+      ..members[me.id] = (displayName, 0);
+    circleStore[id] = c;
+    return _circleFor(c, me);
+  }
+
+  @override
+  Future<ReadingCircle> joinCircle(String token, String code, String displayName) async {
+    final me = _account(token);
+    final c = circleStore.values.where((c) => c.code == code).firstOrNull ?? (throw const RemoteException(404, 'no circle'));
+    c.members[me.id] = (displayName, c.members[me.id]?.$2 ?? 0);
+    return _circleFor(c, me);
+  }
+
+  @override
+  Future<ReadingCircle> setCircleProgress(String token, int circleId, int pagesRead) async {
+    final c = _member(token, circleId);
+    final me = _account(token);
+    c.members[me.id] = (c.members[me.id]!.$1, pagesRead.clamp(0, c.totalPages));
+    return _circleFor(c, me);
+  }
+
+  @override
+  Future<void> removeCircleMember(String token, int circleId, {int? userId}) async {
+    final c = _member(token, circleId);
+    c.members.remove(userId ?? _account(token).id);
+  }
+
+  @override
+  Future<void> deleteCircle(String token, int circleId) async {
+    final c = _member(token, circleId);
+    if (c.leader != _account(token).id) throw const RemoteException(404, 'not found');
+    circleStore.remove(circleId);
+  }
+}
+
+class FakeCircle {
+  FakeCircle(this.id, this.code, this.name, this.bookTitle, this.bookAuthor, this.totalPages, this.leader);
+  final int id;
+  final String code;
+  final String name;
+  final String bookTitle;
+  final String bookAuthor;
+  final int totalPages;
+  final int leader;
+
+  /// Account id → (name shown, pages read).
+  final members = <int, (String, int)>{};
 }
 
 /// Google that signs in whoever [email] says, or cancels when it is null.

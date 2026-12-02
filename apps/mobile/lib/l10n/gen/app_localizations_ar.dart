@@ -1676,4 +1676,153 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quickAccess => 'وصول سريع';
+
+  @override
+  String get repeatHint => 'المس مع كل تكرار للصفحة';
+
+  @override
+  String repeatedPage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'كرّرتها $count مرة',
+      few: 'كرّرتها $count مرات',
+      two: 'كرّرتها مرتين',
+      one: 'كرّرتها مرة واحدة',
+      zero: 'لم تكرّرها بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatLess => 'أنقص واحدة';
+
+  @override
+  String get memorizedRepetitions => 'التكرار عند الحفظ';
+
+  @override
+  String memorizedAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سُجّل الحفظ بعد $count تكراراً',
+      few: 'سُجّل الحفظ بعد $count تكرارات',
+      two: 'سُجّل الحفظ بعد تكرارين',
+      one: 'سُجّل الحفظ بعد تكرار واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get circlesTitle => 'حلقات القراءة';
+
+  @override
+  String get circlesHint =>
+      'اقرأ كتاباً مع أصحابك: أنشئ حلقة لكتاب من رفّك وشارك كودها، فيرى كل عضو أين وصل الآخرون.';
+
+  @override
+  String get circlesSignIn =>
+      'سجّل الدخول من الإعدادات لتنشئ حلقة أو تنضم إليها.';
+
+  @override
+  String get circlesEmpty =>
+      'لست في أي حلقة بعد. أنشئ حلقة من صفحة أي كتاب في رفّك، أو انضم بكود.';
+
+  @override
+  String get joinCircle => 'انضم بكود';
+
+  @override
+  String get circleCode => 'كود الحلقة';
+
+  @override
+  String get yourNameInCircle => 'اسمك في الحلقة';
+
+  @override
+  String get yourNameInCircleHint => 'يراه أعضاء الحلقة فقط، لا بريدك';
+
+  @override
+  String get join => 'انضم';
+
+  @override
+  String get createCircle => 'أنشئ حلقة قراءة لهذا الكتاب';
+
+  @override
+  String get openCircle => 'افتح حلقة هذا الكتاب';
+
+  @override
+  String get circleName => 'اسم الحلقة';
+
+  @override
+  String circleDefaultName(String book) {
+    return 'حلقة $book';
+  }
+
+  @override
+  String get create => 'أنشئ';
+
+  @override
+  String get circleNotFound => 'لا توجد حلقة بهذا الكود';
+
+  @override
+  String get circleError => 'تعذّر الاتصال بالخادم. حاول لاحقاً.';
+
+  @override
+  String get circleShare => 'شارك الدعوة';
+
+  @override
+  String get circleCopied => 'نُسخ الكود';
+
+  @override
+  String circleInvite(String book, String code, String link) {
+    return 'انضم إلى حلقة قراءة «$book» في تطبيق أثر: الكتب ← حلقات القراءة ← انضم بكود، واكتب $code\n$link';
+  }
+
+  @override
+  String get circleLeader => 'قائد الحلقة';
+
+  @override
+  String circleMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عضواً',
+      few: '$count أعضاء',
+      two: 'عضوان',
+      one: 'عضو واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get circleYou => 'أنت';
+
+  @override
+  String circleAverage(int count) {
+    return 'متوسط الحلقة: $count صفحة';
+  }
+
+  @override
+  String get circleAutoProgress =>
+      'يتحدّث موضعك تلقائياً كلما سجّلت قراءة من هذا الكتاب في رفّك.';
+
+  @override
+  String get leaveCircle => 'اخرج من الحلقة';
+
+  @override
+  String get leaveCircleConfirm =>
+      'تخرج من الحلقة، ويبقى الكتاب وقراءتك على رفّك.';
+
+  @override
+  String get endCircle => 'أنهِ الحلقة';
+
+  @override
+  String get endCircleConfirm => 'تنتهي الحلقة لكل أعضائها ولا يمكن استرجاعها.';
+
+  @override
+  String get removeMember => 'أخرجه من الحلقة';
+
+  @override
+  String removeMemberConfirm(String name) {
+    return 'إخراج $name من الحلقة؟';
+  }
 }

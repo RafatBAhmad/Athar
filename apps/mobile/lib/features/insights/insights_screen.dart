@@ -39,11 +39,23 @@ class InsightsScreen extends ConsumerWidget {
             children: [
               Text(l.last30Days, style: AppText.muted(12)),
               const SizedBox(height: 10),
-              _ScoreCard(r: value),
-              if (!value.hasEnoughData) ...[
-                const SizedBox(height: 12),
-                Panel(child: Text(l.notEnoughData(7 - value.daysTracked), style: AppText.muted(13))),
-              ],
+              // Like Today, no score until there is a week to judge.
+              if (value.hasEnoughData)
+                _ScoreCard(r: value)
+              else
+                Panel(
+                  child: Row(children: [
+                    Text('—', style: AppText.display(54, w: FontWeight.w700, color: AppColors.muted)),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(l.scoreAfter(7 - value.daysTracked), style: AppText.display(16)),
+                        const SizedBox(height: 2),
+                        Text(l.notEnoughData(7 - value.daysTracked), style: AppText.muted(12.5)),
+                      ]),
+                    ),
+                  ]),
+                ),
               const SizedBox(height: 12),
               Panel(
                 title: l.yearTitle,

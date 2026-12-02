@@ -2611,6 +2611,216 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'وصول سريع'**
   String get quickAccess;
+
+  /// No description provided for @repeatHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'المس مع كل تكرار للصفحة'**
+  String get repeatHint;
+
+  /// No description provided for @repeatedPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لم تكرّرها بعد} =1{كرّرتها مرة واحدة} =2{كرّرتها مرتين} few{كرّرتها {count} مرات} other{كرّرتها {count} مرة}}'**
+  String repeatedPage(int count);
+
+  /// No description provided for @repeatLess.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنقص واحدة'**
+  String get repeatLess;
+
+  /// No description provided for @memorizedRepetitions.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكرار عند الحفظ'**
+  String get memorizedRepetitions;
+
+  /// No description provided for @memorizedAfter.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{سُجّل الحفظ بعد تكرار واحد} =2{سُجّل الحفظ بعد تكرارين} few{سُجّل الحفظ بعد {count} تكرارات} other{سُجّل الحفظ بعد {count} تكراراً}}'**
+  String memorizedAfter(int count);
+
+  /// No description provided for @circlesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلقات القراءة'**
+  String get circlesTitle;
+
+  /// No description provided for @circlesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرأ كتاباً مع أصحابك: أنشئ حلقة لكتاب من رفّك وشارك كودها، فيرى كل عضو أين وصل الآخرون.'**
+  String get circlesHint;
+
+  /// No description provided for @circlesSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول من الإعدادات لتنشئ حلقة أو تنضم إليها.'**
+  String get circlesSignIn;
+
+  /// No description provided for @circlesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لست في أي حلقة بعد. أنشئ حلقة من صفحة أي كتاب في رفّك، أو انضم بكود.'**
+  String get circlesEmpty;
+
+  /// No description provided for @joinCircle.
+  ///
+  /// In ar, this message translates to:
+  /// **'انضم بكود'**
+  String get joinCircle;
+
+  /// No description provided for @circleCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الحلقة'**
+  String get circleCode;
+
+  /// No description provided for @yourNameInCircle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمك في الحلقة'**
+  String get yourNameInCircle;
+
+  /// No description provided for @yourNameInCircleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يراه أعضاء الحلقة فقط، لا بريدك'**
+  String get yourNameInCircleHint;
+
+  /// No description provided for @join.
+  ///
+  /// In ar, this message translates to:
+  /// **'انضم'**
+  String get join;
+
+  /// No description provided for @createCircle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ حلقة قراءة لهذا الكتاب'**
+  String get createCircle;
+
+  /// No description provided for @openCircle.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح حلقة هذا الكتاب'**
+  String get openCircle;
+
+  /// No description provided for @circleName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الحلقة'**
+  String get circleName;
+
+  /// No description provided for @circleDefaultName.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلقة {book}'**
+  String circleDefaultName(String book);
+
+  /// No description provided for @create.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ'**
+  String get create;
+
+  /// No description provided for @circleNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حلقة بهذا الكود'**
+  String get circleNotFound;
+
+  /// No description provided for @circleError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال بالخادم. حاول لاحقاً.'**
+  String get circleError;
+
+  /// No description provided for @circleShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك الدعوة'**
+  String get circleShare;
+
+  /// No description provided for @circleCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'نُسخ الكود'**
+  String get circleCopied;
+
+  /// No description provided for @circleInvite.
+  ///
+  /// In ar, this message translates to:
+  /// **'انضم إلى حلقة قراءة «{book}» في تطبيق أثر: الكتب ← حلقات القراءة ← انضم بكود، واكتب {code}\n{link}'**
+  String circleInvite(String book, String code, String link);
+
+  /// No description provided for @circleLeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائد الحلقة'**
+  String get circleLeader;
+
+  /// No description provided for @circleMembers.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{عضو واحد} =2{عضوان} few{{count} أعضاء} other{{count} عضواً}}'**
+  String circleMembers(int count);
+
+  /// No description provided for @circleYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت'**
+  String get circleYou;
+
+  /// No description provided for @circleAverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الحلقة: {count} صفحة'**
+  String circleAverage(int count);
+
+  /// No description provided for @circleAutoProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتحدّث موضعك تلقائياً كلما سجّلت قراءة من هذا الكتاب في رفّك.'**
+  String get circleAutoProgress;
+
+  /// No description provided for @leaveCircle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اخرج من الحلقة'**
+  String get leaveCircle;
+
+  /// No description provided for @leaveCircleConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخرج من الحلقة، ويبقى الكتاب وقراءتك على رفّك.'**
+  String get leaveCircleConfirm;
+
+  /// No description provided for @endCircle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنهِ الحلقة'**
+  String get endCircle;
+
+  /// No description provided for @endCircleConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي الحلقة لكل أعضائها ولا يمكن استرجاعها.'**
+  String get endCircleConfirm;
+
+  /// No description provided for @removeMember.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرجه من الحلقة'**
+  String get removeMember;
+
+  /// No description provided for @removeMemberConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخراج {name} من الحلقة؟'**
+  String removeMemberConfirm(String name);
 }
 
 class _AppLocalizationsDelegate

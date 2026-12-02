@@ -167,6 +167,7 @@ class _PageSheet extends ConsumerWidget {
               _kv(l.lastReview, agoDays(l, m.lastReviewed.toLocal(), now)),
               _kv(l.nextReview, nextReviewLabel(l, m, now)),
               _kv(l.reviewsCount, '${m.reviews}'),
+              if (m.repetitions case final n?) _kv(l.memorizedRepetitions, l.timesCount(n)),
             ] else
               Text(l.notMemorized, style: AppText.muted(13)),
             const SizedBox(height: 16),

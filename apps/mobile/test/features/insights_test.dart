@@ -44,6 +44,10 @@ void main() {
   testWidgets('a new user sees how long until insights fill in', (tester) async {
     final app = await open(tester, withHistory: false);
     expect(find.textContaining('تكتمل تحليلاتك بعد أسبوع'), findsOneWidget);
+    // No score on the first day: there is nothing yet to judge.
+    expect(find.text('—'), findsOneWidget);
+    expect(find.text('ثبات متوسط'), findsNothing);
+    expect(find.text('بداية الطريق'), findsNothing);
     await app.dispose(tester);
   });
 

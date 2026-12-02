@@ -948,5 +948,95 @@
   "occEidAdha": "عيد الأضحى",
   "occTashreeq": "أيام التشريق",
   "whiteDays": "الأيام البيض",
-  "quickAccess": "وصول سريع"
+  "quickAccess": "وصول سريع",
+  "repeatHint": "المس مع كل تكرار للصفحة",
+  "repeatedPage": "{count, plural, =0{لم تكرّرها بعد} =1{كرّرتها مرة واحدة} =2{كرّرتها مرتين} few{كرّرتها {count} مرات} other{كرّرتها {count} مرة}}",
+  "@repeatedPage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatLess": "أنقص واحدة",
+  "memorizedRepetitions": "التكرار عند الحفظ",
+  "memorizedAfter": "{count, plural, =1{سُجّل الحفظ بعد تكرار واحد} =2{سُجّل الحفظ بعد تكرارين} few{سُجّل الحفظ بعد {count} تكرارات} other{سُجّل الحفظ بعد {count} تكراراً}}",
+  "@memorizedAfter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "circlesTitle": "حلقات القراءة",
+  "circlesHint": "اقرأ كتاباً مع أصحابك: أنشئ حلقة لكتاب من رفّك وشارك كودها، فيرى كل عضو أين وصل الآخرون.",
+  "circlesSignIn": "سجّل الدخول من الإعدادات لتنشئ حلقة أو تنضم إليها.",
+  "circlesEmpty": "لست في أي حلقة بعد. أنشئ حلقة من صفحة أي كتاب في رفّك، أو انضم بكود.",
+  "joinCircle": "انضم بكود",
+  "circleCode": "كود الحلقة",
+  "yourNameInCircle": "اسمك في الحلقة",
+  "yourNameInCircleHint": "يراه أعضاء الحلقة فقط، لا بريدك",
+  "join": "انضم",
+  "createCircle": "أنشئ حلقة قراءة لهذا الكتاب",
+  "openCircle": "افتح حلقة هذا الكتاب",
+  "circleName": "اسم الحلقة",
+  "circleDefaultName": "حلقة {book}",
+  "@circleDefaultName": {
+    "placeholders": {
+      "book": {
+        "type": "String"
+      }
+    }
+  },
+  "create": "أنشئ",
+  "circleNotFound": "لا توجد حلقة بهذا الكود",
+  "circleError": "تعذّر الاتصال بالخادم. حاول لاحقاً.",
+  "circleShare": "شارك الدعوة",
+  "circleCopied": "نُسخ الكود",
+  "circleInvite": "انضم إلى حلقة قراءة «{book}» في تطبيق أثر: الكتب ← حلقات القراءة ← انضم بكود، واكتب {code}\n{link}",
+  "@circleInvite": {
+    "placeholders": {
+      "book": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "circleLeader": "قائد الحلقة",
+  "circleMembers": "{count, plural, =1{عضو واحد} =2{عضوان} few{{count} أعضاء} other{{count} عضواً}}",
+  "@circleMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "circleYou": "أنت",
+  "circleAverage": "متوسط الحلقة: {count} صفحة",
+  "@circleAverage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "circleAutoProgress": "يتحدّث موضعك تلقائياً كلما سجّلت قراءة من هذا الكتاب في رفّك.",
+  "leaveCircle": "اخرج من الحلقة",
+  "leaveCircleConfirm": "تخرج من الحلقة، ويبقى الكتاب وقراءتك على رفّك.",
+  "endCircle": "أنهِ الحلقة",
+  "endCircleConfirm": "تنتهي الحلقة لكل أعضائها ولا يمكن استرجاعها.",
+  "removeMember": "أخرجه من الحلقة",
+  "removeMemberConfirm": "إخراج {name} من الحلقة؟",
+  "@removeMemberConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../account/sync_controller.dart';
 import '../alarms/alarm_providers.dart';
+import '../books/circles_providers.dart';
 
 /// Bottom navigation around the five main sections. While it is on screen,
 /// scheduled reminders follow every change to the awrad, and a signed-in
@@ -17,6 +18,7 @@ class HomeShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(alarmSyncProvider);
     ref.watch(syncControllerProvider);
+    ref.watch(circleProgressSyncProvider);
     final l = AppLocalizations.of(context);
     return Scaffold(
       body: shell,

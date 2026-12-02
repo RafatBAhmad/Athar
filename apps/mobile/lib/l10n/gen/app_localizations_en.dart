@@ -1637,4 +1637,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickAccess => 'Quick access';
+
+  @override
+  String get repeatHint => 'Tap each time you repeat the page';
+
+  @override
+  String repeatedPage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Repeated $count times',
+      one: 'Repeated once',
+      zero: 'Not repeated yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatLess => 'One less';
+
+  @override
+  String get memorizedRepetitions => 'Repetitions when memorized';
+
+  @override
+  String memorizedAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Memorized after $count repetitions',
+      one: 'Memorized after 1 repetition',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get circlesTitle => 'Reading circles';
+
+  @override
+  String get circlesHint =>
+      'Read a book with friends: create a circle for a book on your shelf and share its code; every member sees how far the others have read.';
+
+  @override
+  String get circlesSignIn =>
+      'Sign in from Settings to create or join a circle.';
+
+  @override
+  String get circlesEmpty =>
+      'You are in no circle yet. Create one from any book on your shelf, or join with a code.';
+
+  @override
+  String get joinCircle => 'Join with a code';
+
+  @override
+  String get circleCode => 'Circle code';
+
+  @override
+  String get yourNameInCircle => 'Your name in the circle';
+
+  @override
+  String get yourNameInCircleHint => 'Only members see it, never your email';
+
+  @override
+  String get join => 'Join';
+
+  @override
+  String get createCircle => 'Create a reading circle for this book';
+
+  @override
+  String get openCircle => 'Open this book\'s circle';
+
+  @override
+  String get circleName => 'Circle name';
+
+  @override
+  String circleDefaultName(String book) {
+    return '$book circle';
+  }
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get circleNotFound => 'No circle has this code';
+
+  @override
+  String get circleError => 'Could not reach the server. Try again later.';
+
+  @override
+  String get circleShare => 'Share the invitation';
+
+  @override
+  String get circleCopied => 'Code copied';
+
+  @override
+  String circleInvite(String book, String code, String link) {
+    return 'Join the «$book» reading circle in Athar: Books → Reading circles → Join with a code, and enter $code\n$link';
+  }
+
+  @override
+  String get circleLeader => 'Circle leader';
+
+  @override
+  String circleMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get circleYou => 'You';
+
+  @override
+  String circleAverage(int count) {
+    return 'Circle average: $count pages';
+  }
+
+  @override
+  String get circleAutoProgress =>
+      'Your place updates by itself whenever you log reading of this book on your shelf.';
+
+  @override
+  String get leaveCircle => 'Leave the circle';
+
+  @override
+  String get leaveCircleConfirm =>
+      'You leave the circle; the book and your reading stay on your shelf.';
+
+  @override
+  String get endCircle => 'End the circle';
+
+  @override
+  String get endCircleConfirm =>
+      'The circle ends for every member and cannot be restored.';
+
+  @override
+  String get removeMember => 'Remove from the circle';
+
+  @override
+  String removeMemberConfirm(String name) {
+    return 'Remove $name from the circle?';
+  }
 }

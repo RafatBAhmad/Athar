@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../../domain/adhkar/adhkar.dart';
+import '../../domain/books/circles.dart';
 
 /// The signed-in account, as the server describes it.
 class Account {
@@ -61,6 +62,19 @@ abstract class RemoteApi {
   Future<void> putDhikr(String token, Dhikr d);
   Future<void> deleteDhikr(String token, String id);
   Future<void> reorder(String token, String collection, List<String> ids);
+
+  /// Reading circles the signed-in user is in.
+  Future<List<ReadingCircle>> circles(String token);
+  Future<ReadingCircle> createCircle(String token,
+      {required String name, required String bookTitle, required String bookAuthor, required int totalPages, required String displayName});
+
+  /// Throws a 404 [RemoteException] when no circle has [code].
+  Future<ReadingCircle> joinCircle(String token, String code, String displayName);
+  Future<ReadingCircle> setCircleProgress(String token, int circleId, int pagesRead);
+
+  /// Leaves, or as its leader removes [userId]; `null` is the user themself.
+  Future<void> removeCircleMember(String token, int circleId, {int? userId});
+  Future<void> deleteCircle(String token, int circleId);
 }
 
 class HttpRemoteApi implements RemoteApi {
@@ -165,4 +179,40 @@ class HttpRemoteApi implements RemoteApi {
   @override
   Future<void> reorder(String token, String collection, List<String> ids) =>
       _send('POST', 'v1/admin/adhkar/collections/$collection/order', token: token, body: {'ids': ids});
+
+  @override
+  Future<List<ReadingCircle>> circles(String token) async => [
+        for (final c in (await _send('GET', 'v1/circles', token: token))['circles']! as List)
+          ReadingCircle.fromJson((c as Map).cast()),
+      ];
+
+  @override
+  Future<ReadingCircle> createCircle(String token,
+          {required String name,
+          required String bookTitle,
+          required String bookAuthor,
+          required int totalPages,
+          required String displayName}) async =>
+      ReadingCircle.fromJson(await _send('POST', 'v1/circles', token: token, body: {
+        'name': name,
+        'bookTitle': bookTitle,
+        'bookAuthor': bookAuthor,
+        'totalPages': totalPages,
+        'displayName': displayName,
+      }));
+
+  @override
+  Future<ReadingCircle> joinCircle(String token, String code, String displayName) async => ReadingCircle.fromJson(
+      await _send('POST', 'v1/circles/join', token: token, body: {'code': code, 'displayName': displayName}));
+
+  @override
+  Future<ReadingCircle> setCircleProgress(String token, int circleId, int pagesRead) async => ReadingCircle.fromJson(
+      await _send('PUT', 'v1/circles/$circleId/progress', token: token, body: {'pagesRead': pagesRead}));
+
+  @override
+  Future<void> removeCircleMember(String token, int circleId, {int? userId}) =>
+      _send('DELETE', 'v1/circles/$circleId/members/${userId ?? 'me'}', token: token);
+
+  @override
+  Future<void> deleteCircle(String token, int circleId) => _send('DELETE', 'v1/circles/$circleId', token: token);
 }

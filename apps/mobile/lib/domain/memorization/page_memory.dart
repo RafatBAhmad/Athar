@@ -13,6 +13,7 @@ class PageMemory {
     this.reviews = 0,
     this.lapses = 0,
     this.knownBefore = false,
+    this.repetitions,
   });
 
   final int page;
@@ -27,6 +28,9 @@ class PageMemory {
   /// Recorded as already known when the user started (e.g. a whole juz),
   /// so it belongs to far review from day one.
   final bool knownBefore;
+
+  /// Times the page was repeated while it was memorized, if counted.
+  final int? repetitions;
 
   static const _factor = 19 / 81;
   static const _decay = -0.5;
@@ -74,6 +78,7 @@ class MemoryModel {
       reviews: m.reviews + 1,
       lapses: m.lapses + (grade == ReviewGrade.again ? 1 : 0),
       knownBefore: m.knownBefore,
+      repetitions: m.repetitions,
     );
   }
 
@@ -91,13 +96,14 @@ class MemoryModel {
     final pages = <int, PageMemory>{};
     for (final e in sorted) {
       switch (e.payload) {
-        case PageMemorized(:final page, :final stabilityDays) when Mushaf.isValidPage(page):
+        case PageMemorized(:final page, :final stabilityDays, :final repetitions) when Mushaf.isValidPage(page):
           pages[page] = PageMemory(
             page: page,
             stabilityDays: stabilityDays ?? initialStabilityDays,
             lastReviewed: e.occurredAt,
             memorizedAt: e.occurredAt,
             knownBefore: stabilityDays != null,
+            repetitions: repetitions,
           );
         case PageReviewed(:final page, :final grade):
           final m = pages[page];

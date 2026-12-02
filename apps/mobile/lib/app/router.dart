@@ -10,6 +10,7 @@ import '../features/admin/admin_adhkar_screens.dart';
 import '../features/alarms/incoming_call_screen.dart';
 import '../features/books/benefit_review_screen.dart';
 import '../features/books/books_screen.dart';
+import '../features/books/circles_screen.dart';
 import '../features/alarms/wird_focus_screen.dart';
 import '../features/insights/insights_screen.dart';
 import '../features/mushaf/mushaf_map_screen.dart';
@@ -86,6 +87,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => AdminCollectionScreen(collection: state.pathParameters['collection']!),
       ),
       GoRoute(path: '/benefits', builder: (_, _) => const BenefitReviewScreen()),
+      GoRoute(path: '/circles', builder: (_, _) => const CirclesScreen()),
+      GoRoute(
+        path: '/circles/:id',
+        builder: (_, state) => CircleScreen(circleId: int.tryParse(state.pathParameters['id']!) ?? -1),
+      ),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(
         path: '/page/:page',

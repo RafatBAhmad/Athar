@@ -161,8 +161,8 @@ class MemorizationActions {
 
   /// A page memorized today. The plan moves on by itself, because the next
   /// page is the first unmemorized one from An-Nas or Al-Fatiha.
-  Future<void> memorizeNew(int page) =>
-      _store.append(PageMemorized(page: page), day: _day);
+  Future<void> memorizeNew(int page, {int? repetitions}) => _store.append(
+      PageMemorized(page: page, repetitions: repetitions == null || repetitions <= 0 ? null : repetitions), day: _day);
 
   /// Pages the user knew before the app (for example a whole juz).
   Future<void> recordKnown(Iterable<int> pages, PriorStrength strength) async {

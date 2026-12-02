@@ -114,6 +114,12 @@ class SettingsRepository {
   List<String> get favoriteAdhkar => _prefs.getStringList(_kFavorites) ?? const [];
   Future<void> setFavoriteAdhkar(List<String> ids) => _prefs.setStringList(_kFavorites, ids);
 
+  static const _kCircleLinks = 'circles.links';
+
+  /// Which book on this phone each reading circle follows, as `circleId:bookId`.
+  List<String> get circleLinks => _prefs.getStringList(_kCircleLinks) ?? const [];
+  Future<void> setCircleLinks(List<String> links) => _prefs.setStringList(_kCircleLinks, links);
+
   static const _kHijriOffset = 'hijri.offset';
 
   /// Days added to the calculated Hijri date, to follow the local moon sighting.
@@ -142,7 +148,7 @@ class SettingsRepository {
   static const _backupInts = {_kMemoDir, _kMemoPerDay, _kHijriOffset};
   static const _backupStrings = {_kPlace, _kMethod, _kMadhab, _kName, _kTheme, _kReadSpacing};
   static const _backupBools = {_kGps, _kReadTashkeel, _kAfterPrayer};
-  static const _backupStringLists = {_kFavorites};
+  static const _backupStringLists = {_kFavorites, _kCircleLinks};
 
   Map<String, Object> exportForBackup() => {
         for (final k in {..._backupDoubles, ..._backupInts, ..._backupStrings, ..._backupBools, ..._backupStringLists})

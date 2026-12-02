@@ -97,6 +97,7 @@ sealed class EventPayload {
         return PageMemorized(
           page: j['page']! as int,
           stabilityDays: (j['stabilityDays'] as num?)?.toDouble(),
+          repetitions: j['repetitions'] as int?,
         );
       case PageReviewed.kType:
         return PageReviewed(
@@ -191,15 +192,18 @@ final class WirdUncompleted extends EventPayload {
 /// [stabilityDays] is set when the user records pages they already knew
 /// before using the app, so well-known pages are not all due tomorrow.
 final class PageMemorized extends EventPayload {
-  const PageMemorized({required this.page, this.stabilityDays});
+  const PageMemorized({required this.page, this.stabilityDays, this.repetitions});
   static const kType = 'page.memorized';
   final int page;
   final double? stabilityDays;
+
+  /// How many times the user repeated the page while memorizing it, if counted.
+  final int? repetitions;
   @override
   String get type => kType;
   @override
   Map<String, Object?> toJson() =>
-      {'page': page, 'stabilityDays': ?stabilityDays};
+      {'page': page, 'stabilityDays': ?stabilityDays, 'repetitions': ?repetitions};
 }
 
 /// How well a page was recalled during a review.

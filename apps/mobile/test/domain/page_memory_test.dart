@@ -56,6 +56,16 @@ void main() {
     expect(pages[604]!.reviews, 1);
   });
 
+  test('the repetitions counted when memorizing stay with the page after reviews', () {
+    final pages = model.replay([
+      ev(const PageMemorized(page: 604, repetitions: 25), t0),
+      ev(const PageReviewed(page: 604, grade: ReviewGrade.good), t0.add(const Duration(days: 1))),
+      ev(const PageMemorized(page: 603), t0),
+    ]);
+    expect(pages[604]!.repetitions, 25);
+    expect(pages[603]!.repetitions, isNull);
+  });
+
   test('plan splits due pages into near and far review, weakest far first', () {
     final now = t0.add(const Duration(days: 60));
     final memory = {

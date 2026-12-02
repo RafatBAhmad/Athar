@@ -20,6 +20,7 @@ void main() {
       const WirdUncompleted(wirdId: 'adhkar-sabah'),
       const PageMemorized(page: 604),
       const PageMemorized(page: 582, stabilityDays: 30),
+      const PageMemorized(page: 603, repetitions: 20),
       const PageReviewed(page: 604, grade: ReviewGrade.good, mistakes: 1),
       const DhikrSessionCompleted(setId: 'masa', count: 106),
       const ReadingLogged(bookId: 'riyad', pages: 10),
