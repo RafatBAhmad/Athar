@@ -44,7 +44,7 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> with Si
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: RadialGradient(
             center: Alignment(0, -0.55),
             radius: 1.1,

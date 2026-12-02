@@ -224,7 +224,7 @@ class _AboutStep extends StatelessWidget {
         color: AppColors.panel,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.dawn),
+          side: BorderSide(color: AppColors.dawn),
         ),
         child: ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),

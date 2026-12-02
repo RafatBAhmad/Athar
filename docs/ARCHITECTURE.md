@@ -116,7 +116,11 @@ A small Dart server on Railway with PostgreSQL. Accounts are optional; the app w
 - **Sign-in**: the app gets a Google ID token, the server verifies it against Google's keys (RS256 only, our client ids, unexpired, verified email) and returns its own session token (HS256, 60 days), kept in the phone's secure storage.
 - **Admins** are the emails in `ADMIN_EMAILS`, checked on every request. In the app, the content tools appear only for an admin account; there is no web dashboard.
 - **Adhkar** are collections of items, each with its text, count and a required source. Every edit bumps a content version and is written to an append-only audit table. Apps fetch `/v1/adhkar` with the version as an ETag (304 when unchanged) and keep a local copy, so adhkar work offline once fetched.
-- The morning and evening awrad open their collection in a reader with a counter; finishing it records `dhikr.session` and completes the wird. Answering their call-style alarm opens the reader directly.
+- The adhkar awrad (waking, morning, evening, sleep) open their collection in a reader with a counter; finishing it records `dhikr.session` and completes the wird. Answering their call-style alarm opens the reader directly.
+- Every collection can also be read from the adhkar library (`/adhkar`), and starred adhkar are read as the `favorites` collection; these record `dhikr.session` but complete no wird.
+- The tasbih records `dhikr.session` with a set id `tasbih:<phrase>`: one per completed round, plus what is left when the user switches phrase, resets or leaves. A day with any `dhikr.session` counts as kept, like memorization work.
+- Hiding diacritics is display only, and never touches text in the Uthmani Quran script (`hasQuranScript`), so Quran items always show as Tanzil wrote them.
+- The optional after-prayer reminders are planned as five extra awrad (`after-prayer-*`) that only the alarm plan sees; opening one leads to `/adhkar/prayer`.
 
 ### Sync
 

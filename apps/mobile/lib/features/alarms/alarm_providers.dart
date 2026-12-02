@@ -23,8 +23,9 @@ final alarmSyncProvider = Provider<void>((ref) {
   final today = ref.watch(worshipDayProvider);
   final now = ref.read(clockProvider)();
   final calc = PrayerCalculator(settings);
+  final l = lookupAppLocalizations(const Locale('ar'));
   final plan = planAlarms(
-    awrad: awrad,
+    awrad: [...awrad, if (ref.watch(afterPrayerReminderProvider)) ...afterPrayerReminders(l.afterPrayerAdhkar)],
     days: [today, calc.compute(today.date.addDays(1)), calc.compute(today.date.addDays(2))],
     now: now,
     done: completedByDay(events),
@@ -33,7 +34,6 @@ final alarmSyncProvider = Provider<void>((ref) {
   final last = ref.read(_lastSignature);
   if (signature == last.value) return;
   last.value = signature;
-  final l = lookupAppLocalizations(const Locale('ar'));
   unawaited(ref.read(alarmSchedulerProvider).replaceAll(plan, (a) => l.alarmBody(a.wird.title)));
 });
 
@@ -52,7 +52,18 @@ Future<bool> setWirdAlarm(WidgetRef ref, Wird wird, AlarmStyle style) async {
   return true;
 }
 
+/// Turns the after-prayer reminders on or off, asking for permission first.
+Future<bool> setAfterPrayerReminder(WidgetRef ref, bool on) async {
+  if (on && !await ref.read(alarmSchedulerProvider).requestPermissions(AlarmStyle.notification)) return false;
+  await ref.read(afterPrayerReminderProvider.notifier).set(on);
+  return true;
+}
+
 /// Where a reminder leads: the incoming-call screen first for call-style
-/// alarms opened from the lock screen, otherwise the wird itself.
-String routeForAlarm(AlarmPayload p, AlarmAction action) =>
-    p.style == AlarmStyle.call && action == AlarmAction.opened ? '/call/${p.wirdId}' : '/wird/${p.wirdId}';
+/// alarms opened from the lock screen, otherwise the wird itself. An
+/// after-prayer reminder opens the adhkar after the prayer.
+String routeForAlarm(AlarmPayload p, AlarmAction action) => isAfterPrayerReminder(p.wirdId)
+    ? '/adhkar/prayer'
+    : p.style == AlarmStyle.call && action == AlarmAction.opened
+        ? '/call/${p.wirdId}'
+        : '/wird/${p.wirdId}';

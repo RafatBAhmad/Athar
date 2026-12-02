@@ -61,6 +61,7 @@ class _FridaySheetState extends ConsumerState<_FridaySheet> {
             row(l.fridayAwrad, l.ofCount(w.awradDone, w.awradPlanned)),
             row(l.fridayMemorized, '${w.pagesMemorized}'),
             row(l.fridayReviewed, '${w.pagesReviewed}'),
+            if (w.tasbih > 0) row(l.tasbih, '${w.tasbih}'),
             if (missedTitle != null && w.mostMissedCount > 0)
               row(l.fridayMissed, '$missedTitle · ${l.timesCount(w.mostMissedCount)}', color: AppColors.rose),
             if (w.lastIntention != null) ...[

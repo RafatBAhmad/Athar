@@ -53,7 +53,7 @@ class AccountSection extends ConsumerWidget {
         ),
       ] else ...[
         ListTile(
-          leading: const Icon(Icons.account_circle_rounded, color: AppColors.sage),
+          leading: Icon(Icons.account_circle_rounded, color: AppColors.sage),
           title: Text(account.name.isEmpty ? account.email : account.name),
           subtitle: account.name.isEmpty ? null : Text(account.email, style: AppText.muted(13)),
           trailing: TextButton(
@@ -63,13 +63,13 @@ class AccountSection extends ConsumerWidget {
         ),
         _SyncTile(),
         ListTile(
-          leading: const Icon(Icons.person_remove_outlined, color: AppColors.rose),
+          leading: Icon(Icons.person_remove_outlined, color: AppColors.rose),
           title: Text(l.deleteAccount, style: AppText.body(15, color: AppColors.rose)),
           onTap: () => _confirmDelete(context, ref),
         ),
         if (account.isAdmin)
           ListTile(
-            leading: const Icon(Icons.admin_panel_settings_outlined, color: AppColors.dawn),
+            leading: Icon(Icons.admin_panel_settings_outlined, color: AppColors.dawn),
             title: Text(l.adminAdhkar),
             subtitle: Text(l.adminOnly, style: AppText.muted(13)),
             onTap: () => context.push('/admin/adhkar'),

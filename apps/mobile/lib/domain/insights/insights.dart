@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:hijri/hijri_calendar.dart';
 
 import '../awrad/wird.dart';
+import '../adhkar/tasbih.dart';
 import '../consistency/consistency.dart';
 import '../events/act_event.dart';
 import '../prayer/prayer_times.dart';
@@ -104,10 +105,10 @@ class InsightsModel {
     final planned = math.max(1, awrad.length);
     final pageDays = <LocalDate>{
       for (final e in events)
-        if (e.payload is PageReviewed || e.payload is PageMemorized) e.localDate,
+        if (e.payload is PageReviewed || e.payload is PageMemorized || e.payload is DhikrSessionCompleted) e.localDate,
     };
 
-    // A day with only memorization work still counts as kept.
+    // A day with only memorization work or dhikr still counts as kept.
     final history = <LocalDate, DayActivity>{};
     for (final d in {...done.keys, ...pageDays}) {
       final n = (done[d] ?? const <String>{}).where(active.contains).length;
@@ -253,6 +254,7 @@ class WeekReview {
     required this.awradPlanned,
     required this.pagesMemorized,
     required this.pagesReviewed,
+    this.tasbih = 0,
     required this.mostMissedWirdId,
     required this.mostMissedCount,
     required this.lastIntention,
@@ -264,6 +266,9 @@ class WeekReview {
   final int awradPlanned;
   final int pagesMemorized;
   final int pagesReviewed;
+
+  /// Tasbih said in the week, from the misbaha.
+  final int tasbih;
   final String? mostMissedWirdId;
   final int mostMissedCount;
 
@@ -311,6 +316,7 @@ class WeekReview {
       awradPlanned: awrad.length * 7,
       pagesMemorized: events.where((e) => e.payload is PageMemorized && inWeek(e.localDate)).length,
       pagesReviewed: events.where((e) => e.payload is PageReviewed && inWeek(e.localDate)).length,
+      tasbih: [for (var d = from; !d.isAfter(today); d = d.addDays(1)) tasbihOn(events, d)].fold(0, (a, b) => a + b),
       mostMissedWirdId: worst,
       mostMissedCount: worstCount,
       lastIntention: intention,

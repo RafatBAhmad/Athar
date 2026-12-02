@@ -1419,4 +1419,222 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleted => 'Account deleted. Your data on this phone stays';
+
+  @override
+  String get settingsAppearance => 'Appearance and reading';
+
+  @override
+  String get settingsAppearanceHint =>
+      'Colours, text size, line spacing and diacritics';
+
+  @override
+  String get themeLabel => 'App theme';
+
+  @override
+  String get themeSystem => 'As the phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get fontSize => 'Text size';
+
+  @override
+  String get lineSpacing => 'Line spacing';
+
+  @override
+  String get spacingCompact => 'Compact';
+
+  @override
+  String get spacingMedium => 'Medium';
+
+  @override
+  String get spacingRelaxed => 'Relaxed';
+
+  @override
+  String get showTashkeel => 'Show diacritics';
+
+  @override
+  String get showTashkeelHint =>
+      'Hidden from adhkar only; Quran text is never changed.';
+
+  @override
+  String get readingPreview => 'This is how adhkar look when you read them';
+
+  @override
+  String get hijriAdjust => 'Hijri date adjustment';
+
+  @override
+  String get hijriAdjustHint =>
+      'If it differs from the moon sighting where you live';
+
+  @override
+  String get hijriNoAdjust => 'No adjustment';
+
+  @override
+  String hijriAdjustDays(int count, String direction) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0 $direction';
+  }
+
+  @override
+  String get hijriLater => 'later';
+
+  @override
+  String get hijriEarlier => 'earlier';
+
+  @override
+  String get afterPrayerReminder => 'Reminder for the adhkar after prayer';
+
+  @override
+  String get afterPrayerReminderHint =>
+      'A quarter hour after each call to prayer';
+
+  @override
+  String get afterPrayerAdhkar => 'Adhkar after prayer';
+
+  @override
+  String get adhkarLibrary => 'Adhkar';
+
+  @override
+  String get adhkarLibraryEmpty =>
+      'Adhkar appear here after the first time online.';
+
+  @override
+  String get favorites => 'Favourites';
+
+  @override
+  String get favoritesEmpty => 'Tap the star on any dhikr to keep it here.';
+
+  @override
+  String get addFavorite => 'Add to favourites';
+
+  @override
+  String get removeFavorite => 'Remove from favourites';
+
+  @override
+  String get tasbih => 'Tasbih';
+
+  @override
+  String get tasbihOpen => 'Open';
+
+  @override
+  String tasbihOf(int count) {
+    return 'of $count';
+  }
+
+  @override
+  String tasbihRounds(int count) {
+    return 'Rounds: $count';
+  }
+
+  @override
+  String tasbihToday(int count) {
+    return 'Today: $count';
+  }
+
+  @override
+  String get tasbihUndo => 'Undo one';
+
+  @override
+  String get tasbihReset => 'Reset the count';
+
+  @override
+  String get tasbihCount => 'Tasbih count';
+
+  @override
+  String get tasbihSubhanallah => 'Subhan Allah';
+
+  @override
+  String get tasbihAlhamdulillah => 'Alhamdulillah';
+
+  @override
+  String get tasbihAllahuakbar => 'Allahu akbar';
+
+  @override
+  String get tasbihTahlil => 'La ilaha illa Allah';
+
+  @override
+  String get tasbihIstighfar => 'Astaghfirullah';
+
+  @override
+  String get tasbihSalawat => 'Allahumma salli ala Muhammad';
+
+  @override
+  String get tasbihHawqala => 'La hawla wa la quwwata illa billah';
+
+  @override
+  String get tasbihFree => 'Any dhikr';
+
+  @override
+  String get hijriCalendar => 'Hijri calendar';
+
+  @override
+  String get hijriMonths =>
+      'Muharram|Safar|Rabi al-Awwal|Rabi al-Akhir|Jumada al-Ula|Jumada al-Akhirah|Rajab|Shaban|Ramadan|Shawwal|Dhul Qadah|Dhul Hijjah';
+
+  @override
+  String get gregorianMonths =>
+      'January|February|March|April|May|June|July|August|September|October|November|December';
+
+  @override
+  String get weekdaysFromSaturday => 'Sat|Sun|Mon|Tue|Wed|Thu|Fri';
+
+  @override
+  String hijriDate(int day, String month, int year) {
+    return '$day $month $year AH';
+  }
+
+  @override
+  String get nextOccasion => 'Next occasion';
+
+  @override
+  String get thisMonth => 'This month';
+
+  @override
+  String get noOccasions => 'Nothing this month besides the white days';
+
+  @override
+  String get occHijriNewYear => 'Hijri new year';
+
+  @override
+  String get occTasua => 'Day of Tasu\'a';
+
+  @override
+  String get occAshura => 'Day of Ashura';
+
+  @override
+  String get occRamadan => 'Ramadan begins';
+
+  @override
+  String get occLastTen => 'The last ten nights';
+
+  @override
+  String get occEidFitr => 'Eid al-Fitr';
+
+  @override
+  String get occDhulHijjahTen => 'The ten days of Dhul Hijjah';
+
+  @override
+  String get occArafah => 'Day of Arafah';
+
+  @override
+  String get occEidAdha => 'Eid al-Adha';
+
+  @override
+  String get occTashreeq => 'Days of Tashreeq';
+
+  @override
+  String get whiteDays => 'The white days';
+
+  @override
+  String get quickAccess => 'Quick access';
 }

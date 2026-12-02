@@ -14,6 +14,8 @@ import 'package:athar/data/remote/remote_config.dart';
 import 'package:athar/data/remote/token_store.dart';
 import 'package:athar/domain/adhkar/adhkar.dart';
 import 'package:athar/data/db/app_database.dart';
+import 'package:athar/data/repositories/event_store.dart';
+import 'package:athar/domain/events/act_event.dart';
 import 'package:athar/domain/alarms/alarm_plan.dart';
 import 'package:athar/domain/awrad/wird.dart';
 import 'package:athar/features/account/account_providers.dart';
@@ -91,6 +93,7 @@ class FakeRemoteApi implements RemoteApi {
   final collections = <AdhkarCollection>[
     const AdhkarCollection(id: 'sabah', title: 'أذكار الصباح', sort: 1),
     const AdhkarCollection(id: 'masa', title: 'أذكار المساء', sort: 2),
+    const AdhkarCollection(id: 'prayer', title: 'أذكار بعد الصلاة', sort: 3),
   ];
   final items = <String, Dhikr>{};
   int version = 1;
@@ -240,6 +243,9 @@ class TestApp {
   /// Set only when the test asked for an iPhone ([iPhone] in pumpAthar).
   final FakeAppleIdentity? apple;
 
+  /// Every event in the log, decoded. Call from `tester.runAsync`.
+  Future<List<ActEvent>> events() => EventStore(db, deviceId: 'test').all();
+
   Future<List<String>> eventTypes(WidgetTester tester) async =>
       (await tester.runAsync(() => db.select(db.events).get()))!.map((r) => r.type).toList();
 
@@ -310,3 +316,14 @@ Future<TestApp> pumpAthar(
 }
 
 Wird wirdById(String id) => defaultAwrad.firstWhere((w) => w.id == id);
+
+extension TapInList on WidgetTester {
+  /// Scrolls the screen's list until [f] is in view, then taps it.
+  Future<void> tapInList(Finder f) async {
+    await scrollUntilVisible(f, 120, scrollable: find.byType(Scrollable).first);
+    await ensureVisible(f);
+    await pumpAndSettle();
+    await tap(f);
+    await pumpAndSettle();
+  }
+}

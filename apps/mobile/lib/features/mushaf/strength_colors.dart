@@ -8,7 +8,8 @@ import '../../l10n/gen/app_localizations.dart';
 abstract final class StrengthColors {
   static const ember = Color(0xFF4A3220);
   static const copper = Color(0xFFB97B3C);
-  static const empty = Color(0x0FFFFFFF);
+  /// An unmemorized page: a faint cell that suits either theme.
+  static Color get empty => AppColors.text.withValues(alpha: 0.06);
 
   /// Maps recall probability (0.6–1) onto ember → copper → glow.
   static Color forRecall(double r) {

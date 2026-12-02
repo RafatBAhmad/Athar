@@ -75,7 +75,7 @@ class _MushafMapScreenState extends ConsumerState<MushafMapScreen> {
                 height: 7,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(7),
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [AppColors.glow, StrengthColors.copper, StrengthColors.ember],
                   ),
                 ),

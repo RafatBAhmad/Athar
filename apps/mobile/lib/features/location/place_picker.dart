@@ -118,7 +118,7 @@ class _PlacePickerScreenState extends ConsumerState<PlacePickerScreen> {
         for (final c in countries)
           ListTile(
             title: Text(c.name, style: AppText.body(15.5)),
-            trailing: const Icon(Icons.chevron_left_rounded, color: AppColors.muted),
+            trailing: Icon(Icons.chevron_left_rounded, color: AppColors.muted),
             onTap: () => setState(() => _country = c),
           ),
       ];
@@ -130,7 +130,7 @@ class _PlacePickerScreenState extends ConsumerState<PlacePickerScreen> {
             ListTile(
               title: Text(l.governorate(region), style: AppText.body(15.5)),
               subtitle: Text(l.placesCount(list.length), style: AppText.muted(12)),
-              trailing: const Icon(Icons.chevron_left_rounded, color: AppColors.muted),
+              trailing: Icon(Icons.chevron_left_rounded, color: AppColors.muted),
               onTap: () => setState(() => _region = region),
             ),
         ];
@@ -162,9 +162,9 @@ class _PlacePickerScreenState extends ConsumerState<PlacePickerScreen> {
                   padding: const EdgeInsets.all(14),
                   child: Row(children: [
                     _locating
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: AppColors.dawn))
-                        : const Icon(Icons.my_location_rounded, color: AppColors.dawn),
+                        : Icon(Icons.my_location_rounded, color: AppColors.dawn),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

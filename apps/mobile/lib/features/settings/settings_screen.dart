@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:quran_data/quran_assets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../domain/hijri/hijri.dart';
 import '../../domain/prayer/prayer_times.dart';
+import '../../domain/shared/local_date.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../account/account_section.dart';
+import '../alarms/alarm_providers.dart';
 import '../backup/backup_actions.dart';
+import '../hijri/hijri_labels.dart';
 import '../location/place_picker.dart';
 import '../mushaf/strength_colors.dart';
 
@@ -85,6 +90,32 @@ class SettingsScreen extends ConsumerWidget {
               if (m != null) await notifier.setMadhab(m);
             },
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications_active_outlined),
+            title: Text(l.afterPrayerReminder),
+            subtitle: Text(l.afterPrayerReminderHint, style: AppText.muted(13)),
+            value: ref.watch(afterPrayerReminderProvider),
+            onChanged: (v) => setAfterPrayerReminder(ref, v),
+          ),
+          ListTile(
+            leading: const Icon(Icons.calendar_month_outlined),
+            title: Text(l.hijriAdjust),
+            subtitle: Text('${_offsetLabel(l, ref.watch(hijriOffsetProvider))} · ${hijriDateLabel(l, ref.watch(hijriTodayProvider))}',
+                style: AppText.muted(13)),
+            onTap: () async {
+              final today = LocalDate.fromDateTime(ref.read(clockProvider)());
+              final n = await _pick<int>(context, '${l.hijriAdjust}\n${l.hijriAdjustHint}', const [-2, -1, 0, 1, 2],
+                  (n) => '${_offsetLabel(l, n)} · ${hijriDateLabel(l, HijriCalendarModel(offset: n).of(today))}',
+                  ref.read(hijriOffsetProvider));
+              if (n != null) await ref.read(hijriOffsetProvider.notifier).set(n);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.palette_outlined),
+            title: Text(l.settingsAppearance),
+            subtitle: Text(l.settingsAppearanceHint, style: AppText.muted(13)),
+            onTap: () => context.push('/settings/reading'),
+          ),
           const Divider(height: 24),
           const AccountSection(),
           Padding(
@@ -121,6 +152,10 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
   }
+
+  String _offsetLabel(AppLocalizations l, int n) => n == 0
+      ? l.hijriNoAdjust
+      : l.hijriAdjustDays(n.abs(), n > 0 ? l.hijriLater : l.hijriEarlier);
 
   Future<void> _showLicense(BuildContext context) async {
     final l = AppLocalizations.of(context);
@@ -161,7 +196,7 @@ class SettingsScreen extends ConsumerWidget {
               for (final item in items)
                 ListTile(
                   title: Text(label(item)),
-                  trailing: item == current ? const Icon(Icons.check_rounded, color: AppColors.dawn) : null,
+                  trailing: item == current ? Icon(Icons.check_rounded, color: AppColors.dawn) : null,
                   onTap: () => Navigator.pop(context, item),
                 ),
             ],

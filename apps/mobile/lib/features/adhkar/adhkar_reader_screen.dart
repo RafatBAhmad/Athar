@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../data/repositories/settings_repository.dart';
 import '../../domain/adhkar/adhkar.dart';
 import '../../domain/events/act_event.dart';
+import '../../domain/shared/arabic.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../account/account_providers.dart';
 
@@ -47,15 +49,26 @@ class _AdhkarReaderScreenState extends ConsumerState<AdhkarReaderScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final content = ref.watch(adhkarProvider).value ?? AdhkarContent.empty;
-    final items = content.itemsOf(widget.collection);
-    final title = content.collection(widget.collection)?.title ?? '';
+    final favorites = ref.watch(favoriteAdhkarProvider);
+    final isFavorites = widget.collection == favoritesCollection;
+    final items = isFavorites ? content.byIds(favorites) : content.itemsOf(widget.collection);
+    final title = isFavorites ? l.favorites : content.collection(widget.collection)?.title ?? '';
     if (_session == null && items.isNotEmpty) _session = AdhkarSession(items);
     final s = _session;
+    final current = s == null || s.done ? null : s.items[s.index];
+    final starred = current != null && favorites.contains(current.id);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
         actions: [
+          if (current != null)
+            IconButton(
+              tooltip: starred ? l.removeFavorite : l.addFavorite,
+              onPressed: () => ref.read(favoriteAdhkarProvider.notifier).toggle(current.id),
+              icon: Icon(starred ? Icons.star_rounded : Icons.star_outline_rounded,
+                  color: starred ? AppColors.dawn : null),
+            ),
           if (s != null && !s.done)
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 16),
@@ -72,14 +85,20 @@ class _AdhkarReaderScreenState extends ConsumerState<AdhkarReaderScreen> {
             )
           : s.done
               ? _Done(said: s.said)
-              : _Card(session: s, onTap: _tap, onJump: (i) => setState(() => s.jumpTo(i))),
+              : _Card(
+                  session: s,
+                  reading: ref.watch(readingSettingsProvider),
+                  onTap: _tap,
+                  onJump: (i) => setState(() => s.jumpTo(i)),
+                ),
     );
   }
 }
 
 class _Card extends StatelessWidget {
-  const _Card({required this.session, required this.onTap, required this.onJump});
+  const _Card({required this.session, required this.reading, required this.onTap, required this.onJump});
   final AdhkarSession session;
+  final ReadingSettings reading;
   final VoidCallback onTap;
   final ValueChanged<int> onJump;
 
@@ -104,7 +123,11 @@ class _Card extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               // The Quran font: adhkar are fully vowelled, and some are ayat in Uthmani script.
-              Text(d.text, textAlign: TextAlign.center, style: AppText.quran(22)),
+              Text(
+                reading.showTashkeel ? d.text : withoutTashkeel(d.text),
+                textAlign: TextAlign.center,
+                style: AppText.quran(reading.fontSize, height: reading.spacing.height),
+              ),
               const SizedBox(height: 18),
               if (d.note.isNotEmpty) ...[
                 Text(d.note, textAlign: TextAlign.center, style: AppText.muted(13.5)),
@@ -170,7 +193,7 @@ class _Done extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(32),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.check_circle_rounded, size: 64, color: AppColors.sage),
+          Icon(Icons.check_circle_rounded, size: 64, color: AppColors.sage),
           const SizedBox(height: 14),
           Text(l.adhkarDone, style: AppText.display(24)),
           const SizedBox(height: 6),

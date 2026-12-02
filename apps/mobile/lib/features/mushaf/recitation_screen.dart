@@ -176,7 +176,7 @@ class _RecitedText extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: 8),
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            const Icon(Icons.flag_rounded, size: 16, color: AppColors.rose),
+            Icon(Icons.flag_rounded, size: 16, color: AppColors.rose),
             const SizedBox(width: 6),
             Text(l.weakLastTime, style: AppText.body(12.5, color: AppColors.rose)),
           ]),
@@ -196,7 +196,7 @@ class _Controls extends StatelessWidget {
     final r = recitation;
     return Container(
       padding: EdgeInsets.fromLTRB(16, 10, 16, 10 + MediaQuery.paddingOf(context).bottom),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.panel,
         border: Border(top: BorderSide(color: AppColors.line)),
       ),
@@ -265,7 +265,7 @@ class _Summary extends ConsumerWidget {
     };
     return Container(
       padding: EdgeInsets.fromLTRB(20, 16, 20, 12 + MediaQuery.paddingOf(context).bottom),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.panel,
         border: Border(top: BorderSide(color: AppColors.line)),
       ),

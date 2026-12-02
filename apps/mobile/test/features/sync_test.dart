@@ -13,8 +13,7 @@ void main() {
     await tester.tap(find.byTooltip('الإعدادات'));
     await tester.pumpAndSettle();
     app.google.email = me;
-    await tester.tap(find.text('سجّل الدخول بحساب Google'));
-    await tester.pumpAndSettle();
+    await tester.tapInList(find.text('سجّل الدخول بحساب Google'));
   }
 
   testWidgets('a wird done on one phone shows on the other after signing in', (tester) async {
@@ -63,10 +62,7 @@ void main() {
     await signIn(tester, app);
     expect(server.events[me], isNotEmpty);
 
-    await tester.scrollUntilVisible(find.text('حذف الحساب'), 100,
-        scrollable: find.byType(Scrollable).first);
-    await tester.tap(find.text('حذف الحساب'));
-    await tester.pumpAndSettle();
+    await tester.tapInList(find.text('حذف الحساب'));
     await tester.tap(find.widgetWithText(FilledButton, 'حذف الحساب'));
     await tester.pumpAndSettle();
 

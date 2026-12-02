@@ -20,6 +20,11 @@ void main() {
     expect(AdhkarContent.fromJson(const {}).items, isEmpty);
   });
 
+  test('favourites come back in the order starred, without removed adhkar', () {
+    const content = AdhkarContent(version: 1, collections: [], items: [a, b, c]);
+    expect(content.byIds(['c', 'gone', 'a']).map((d) => d.id), ['c', 'a']);
+  });
+
   test('the morning and evening awrad read their collections', () {
     expect(adhkarCollectionFor('adhkar-sabah'), 'sabah');
     expect(adhkarCollectionFor('adhkar-masa'), 'masa');

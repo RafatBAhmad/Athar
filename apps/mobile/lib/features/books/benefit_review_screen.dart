@@ -43,7 +43,7 @@ class _BenefitReviewScreenState extends ConsumerState<BenefitReviewScreen> {
         child: card == null
             ? Center(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.task_alt_rounded, size: 48, color: AppColors.sage),
+                  Icon(Icons.task_alt_rounded, size: 48, color: AppColors.sage),
                   const SizedBox(height: 12),
                   Text(l.benefitsAllDone, style: AppText.display(20)),
                   const SizedBox(height: 6),

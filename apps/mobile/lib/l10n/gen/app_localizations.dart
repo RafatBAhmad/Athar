@@ -2221,6 +2221,396 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حُذف حسابك. بياناتك على هذا الهاتف باقية'**
   String get accountDeleted;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر والقراءة'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsAppearanceHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الألوان وحجم الخط وتباعد الأسطر والتشكيل'**
+  String get settingsAppearanceHint;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مظهر التطبيق'**
+  String get themeLabel;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب الهاتف'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتح'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In ar, this message translates to:
+  /// **'داكن'**
+  String get themeDark;
+
+  /// No description provided for @fontSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم الخط'**
+  String get fontSize;
+
+  /// No description provided for @lineSpacing.
+  ///
+  /// In ar, this message translates to:
+  /// **'تباعد الأسطر'**
+  String get lineSpacing;
+
+  /// No description provided for @spacingCompact.
+  ///
+  /// In ar, this message translates to:
+  /// **'متقارب'**
+  String get spacingCompact;
+
+  /// No description provided for @spacingMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط'**
+  String get spacingMedium;
+
+  /// No description provided for @spacingRelaxed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مريح'**
+  String get spacingRelaxed;
+
+  /// No description provided for @showTashkeel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار التشكيل'**
+  String get showTashkeel;
+
+  /// No description provided for @showTashkeelHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُخفى من الأذكار فقط، ولا يُمسّ نص القرآن أبداً.'**
+  String get showTashkeelHint;
+
+  /// No description provided for @readingPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'هَكَذَا تَظْهَرُ الْأَذْكَارُ عِنْدَ قِرَاءَتِهَا'**
+  String get readingPreview;
+
+  /// No description provided for @hijriAdjust.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل التاريخ الهجري'**
+  String get hijriAdjust;
+
+  /// No description provided for @hijriAdjustHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إن اختلف عن رؤية الهلال في بلدك'**
+  String get hijriAdjustHint;
+
+  /// No description provided for @hijriNoAdjust.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا تعديل'**
+  String get hijriNoAdjust;
+
+  /// No description provided for @hijriAdjustDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{يوم واحد} =2{يومان} other{{count} أيام}} {direction}'**
+  String hijriAdjustDays(int count, String direction);
+
+  /// No description provided for @hijriLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'للأمام'**
+  String get hijriLater;
+
+  /// No description provided for @hijriEarlier.
+  ///
+  /// In ar, this message translates to:
+  /// **'للخلف'**
+  String get hijriEarlier;
+
+  /// No description provided for @afterPrayerReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير بأذكار ما بعد الصلاة'**
+  String get afterPrayerReminder;
+
+  /// No description provided for @afterPrayerReminderHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد ربع ساعة من كل أذان'**
+  String get afterPrayerReminderHint;
+
+  /// No description provided for @afterPrayerAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار بعد الصلاة'**
+  String get afterPrayerAdhkar;
+
+  /// No description provided for @adhkarLibrary.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذكار'**
+  String get adhkarLibrary;
+
+  /// No description provided for @adhkarLibraryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر الأذكار هنا بعد أول اتصال بالإنترنت.'**
+  String get adhkarLibraryEmpty;
+
+  /// No description provided for @favorites.
+  ///
+  /// In ar, this message translates to:
+  /// **'المفضلة'**
+  String get favorites;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'المس النجمة في أي ذكر ليُحفظ هنا.'**
+  String get favoritesEmpty;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف إلى المفضلة'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In ar, this message translates to:
+  /// **'أزل من المفضلة'**
+  String get removeFavorite;
+
+  /// No description provided for @tasbih.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسبحة'**
+  String get tasbih;
+
+  /// No description provided for @tasbihOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح'**
+  String get tasbihOpen;
+
+  /// No description provided for @tasbihOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {count}'**
+  String tasbihOf(int count);
+
+  /// No description provided for @tasbihRounds.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدورات: {count}'**
+  String tasbihRounds(int count);
+
+  /// No description provided for @tasbihToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم: {count}'**
+  String tasbihToday(int count);
+
+  /// No description provided for @tasbihUndo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع عن واحدة'**
+  String get tasbihUndo;
+
+  /// No description provided for @tasbihReset.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفير العدّاد'**
+  String get tasbihReset;
+
+  /// No description provided for @tasbihCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد التسبيح'**
+  String get tasbihCount;
+
+  /// No description provided for @tasbihSubhanallah.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُبْحَانَ اللَّهِ'**
+  String get tasbihSubhanallah;
+
+  /// No description provided for @tasbihAlhamdulillah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الْحَمْدُ لِلَّهِ'**
+  String get tasbihAlhamdulillah;
+
+  /// No description provided for @tasbihAllahuakbar.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللَّهُ أَكْبَرُ'**
+  String get tasbihAllahuakbar;
+
+  /// No description provided for @tasbihTahlil.
+  ///
+  /// In ar, this message translates to:
+  /// **'لَا إِلَهَ إِلَّا اللَّهُ'**
+  String get tasbihTahlil;
+
+  /// No description provided for @tasbihIstighfar.
+  ///
+  /// In ar, this message translates to:
+  /// **'أَسْتَغْفِرُ اللَّهَ'**
+  String get tasbihIstighfar;
+
+  /// No description provided for @tasbihSalawat.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ'**
+  String get tasbihSalawat;
+
+  /// No description provided for @tasbihHawqala.
+  ///
+  /// In ar, this message translates to:
+  /// **'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ'**
+  String get tasbihHawqala;
+
+  /// No description provided for @tasbihFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكر حر'**
+  String get tasbihFree;
+
+  /// No description provided for @hijriCalendar.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقويم الهجري'**
+  String get hijriCalendar;
+
+  /// No description provided for @hijriMonths.
+  ///
+  /// In ar, this message translates to:
+  /// **'محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة'**
+  String get hijriMonths;
+
+  /// No description provided for @gregorianMonths.
+  ///
+  /// In ar, this message translates to:
+  /// **'يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر'**
+  String get gregorianMonths;
+
+  /// No description provided for @weekdaysFromSaturday.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبت|أحد|اثنين|ثلاثاء|أربعاء|خميس|جمعة'**
+  String get weekdaysFromSaturday;
+
+  /// No description provided for @hijriDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'{day} {month} {year} هـ'**
+  String hijriDate(int day, String month, int year);
+
+  /// No description provided for @nextOccasion.
+  ///
+  /// In ar, this message translates to:
+  /// **'المناسبة القادمة'**
+  String get nextOccasion;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'في هذا الشهر'**
+  String get thisMonth;
+
+  /// No description provided for @noOccasions.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مناسبات في هذا الشهر سوى الأيام البيض'**
+  String get noOccasions;
+
+  /// No description provided for @occHijriNewYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'رأس السنة الهجرية'**
+  String get occHijriNewYear;
+
+  /// No description provided for @occTasua.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم تاسوعاء'**
+  String get occTasua;
+
+  /// No description provided for @occAshura.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم عاشوراء'**
+  String get occAshura;
+
+  /// No description provided for @occRamadan.
+  ///
+  /// In ar, this message translates to:
+  /// **'بداية رمضان'**
+  String get occRamadan;
+
+  /// No description provided for @occLastTen.
+  ///
+  /// In ar, this message translates to:
+  /// **'العشر الأواخر من رمضان'**
+  String get occLastTen;
+
+  /// No description provided for @occEidFitr.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيد الفطر'**
+  String get occEidFitr;
+
+  /// No description provided for @occDhulHijjahTen.
+  ///
+  /// In ar, this message translates to:
+  /// **'عشر ذي الحجة'**
+  String get occDhulHijjahTen;
+
+  /// No description provided for @occArafah.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم عرفة'**
+  String get occArafah;
+
+  /// No description provided for @occEidAdha.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيد الأضحى'**
+  String get occEidAdha;
+
+  /// No description provided for @occTashreeq.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام التشريق'**
+  String get occTashreeq;
+
+  /// No description provided for @whiteDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام البيض'**
+  String get whiteDays;
+
+  /// No description provided for @quickAccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصول سريع'**
+  String get quickAccess;
 }
 
 class _AppLocalizationsDelegate

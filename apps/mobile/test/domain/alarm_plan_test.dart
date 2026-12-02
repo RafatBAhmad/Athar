@@ -56,4 +56,18 @@ void main() {
     final week = [for (var d = 0; d < 7; d++) calc.compute(today.addDays(d), utcOffset: offset)];
     expect(planAlarms(awrad: many, days: week, now: DateTime(2026, 11, 1)).length, maxPendingAlarms);
   });
+
+  test('after-prayer reminders come a quarter hour after each remaining prayer', () {
+    final noon = DateTime(2026, 11, 2, 12);
+    final extra = afterPrayerReminders('أذكار بعد الصلاة');
+    final plan = planAlarms(awrad: extra, days: [days.first], now: noon);
+    // Dhuhr's reminder (about 11:45 in Jerusalem in November) has passed.
+    expect(plan.map((a) => a.wird.anchor.prayer), [PrayerName.asr, PrayerName.maghrib, PrayerName.isha]);
+    expect(plan.first.at, days.first[PrayerName.asr].add(const Duration(minutes: afterPrayerMinutes)));
+    expect(plan.every((a) => isAfterPrayerReminder(a.wird.id)), isTrue);
+    expect(awrad.any((w) => isAfterPrayerReminder(w.id)), isFalse);
+    // Alongside the user's awrad, ids stay distinct.
+    final all = planAlarms(awrad: [...awrad, ...extra], days: days, now: noon);
+    expect(all.map((a) => a.id).toSet(), hasLength(all.length));
+  });
 }

@@ -76,10 +76,19 @@ class AdhkarContent {
 
   AdhkarCollection? collection(String id) => collections.where((c) => c.id == id).firstOrNull;
 
+  /// The adhkar with [ids], in that order, skipping any no longer published.
+  List<Dhikr> byIds(List<String> ids) {
+    final byId = {for (final i in items) i.id: i};
+    return [for (final id in ids) ?byId[id]];
+  }
+
   /// The adhkar of [collection] in reading order.
   List<Dhikr> itemsOf(String collection) =>
       [for (final i in items) if (i.collection == collection) i]..sort((a, b) => a.sort.compareTo(b.sort));
 }
+
+/// The reader's id for the user's starred adhkar, read like a collection.
+const favoritesCollection = 'favorites';
 
 /// Which collection a wird reads, if any.
 String? adhkarCollectionFor(String wirdId) => const {

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hijri/hijri_calendar.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
@@ -15,6 +14,7 @@ import '../../domain/prayer/prayer_times.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../account/account_providers.dart';
 import '../alarms/alarm_sheet.dart';
+import '../hijri/hijri_labels.dart';
 import 'today_state.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -58,7 +58,11 @@ class _TodayBody extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(hijriLabel(state.now), style: AppText.muted(12)),
+                  InkWell(
+                    onTap: () => context.push('/hijri'),
+                    borderRadius: BorderRadius.circular(8),
+                    child: Text(hijriDateLabel(l, ref.watch(hijriTodayProvider)), style: AppText.muted(12)),
+                  ),
                   Text(
                     name == null || name.isEmpty
                         ? greeting
@@ -72,7 +76,7 @@ class _TodayBody extends ConsumerWidget {
               tooltip: l.settings,
               onPressed: () => context.push('/settings'),
               style: IconButton.styleFrom(backgroundColor: AppColors.panel2),
-              icon: const Icon(
+              icon: Icon(
                 Icons.tune_rounded,
                 color: AppColors.text,
                 size: 20,
@@ -82,6 +86,8 @@ class _TodayBody extends ConsumerWidget {
         ),
         const SizedBox(height: 12),
         _PrayerStrip(day: state.day, now: state.now),
+        const SizedBox(height: 12),
+        const _QuickAccess(),
         const SizedBox(height: 12),
         _ConsistencyCard(state: state),
         const SizedBox(height: 12),
@@ -93,25 +99,46 @@ class _TodayBody extends ConsumerWidget {
   }
 }
 
-const _hijriMonths = [
-  'محرم',
-  'صفر',
-  'ربيع الأول',
-  'ربيع الآخر',
-  'جمادى الأولى',
-  'جمادى الآخرة',
-  'رجب',
-  'شعبان',
-  'رمضان',
-  'شوال',
-  'ذو القعدة',
-  'ذو الحجة',
-];
+/// Round shortcuts to what is used at any time of day.
+class _QuickAccess extends StatelessWidget {
+  const _QuickAccess();
 
-/// e.g. "15 جمادى الأولى 1448 هـ" (Umm al-Qura).
-String hijriLabel(DateTime t) {
-  final h = HijriCalendar.fromDate(t);
-  return '${h.hDay} ${_hijriMonths[h.hMonth - 1]} ${h.hYear} هـ';
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    Widget item(IconData icon, String label, String route) => Expanded(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () => context.push(route),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Column(children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.panel,
+                    border: Border.all(color: AppColors.line),
+                  ),
+                  child: Icon(icon, color: AppColors.dawn),
+                ),
+                const SizedBox(height: 6),
+                Text(label, style: AppText.body(12.5)),
+              ]),
+            ),
+          ),
+        );
+    return Semantics(
+      container: true,
+      label: l.quickAccess,
+      child: Row(children: [
+        item(Icons.auto_stories_outlined, l.adhkarLibrary, '/adhkar'),
+        item(Icons.radio_button_checked_rounded, l.tasbih, '/tasbih'),
+        item(Icons.calendar_month_outlined, l.hijriCalendar, '/hijri'),
+      ]),
+    );
+  }
 }
 
 String prayerLabel(AppLocalizations l, PrayerName p) => switch (p) {
@@ -270,7 +297,7 @@ class _ConsistencyCard extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(
+            Icon(
               Icons.info_outline_rounded,
               size: 18,
               color: AppColors.muted,
@@ -322,7 +349,7 @@ class _RingPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = stroke
-        ..color = const Color(0xFF232B55),
+        ..color = AppColors.panel2,
     );
     canvas.drawArc(
       arcRect,
@@ -524,7 +551,7 @@ class _WirdTile extends ConsumerWidget {
                     ),
                   ),
                   child: done
-                      ? const Icon(
+                      ? Icon(
                           Icons.check_rounded,
                           size: 15,
                           color: AppColors.surface,

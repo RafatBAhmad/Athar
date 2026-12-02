@@ -1,7 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/adhkar/adhkar_library_screen.dart';
 import '../features/adhkar/adhkar_reader_screen.dart';
+import '../features/hijri/hijri_calendar_screen.dart';
+import '../features/settings/reading_settings_screen.dart';
+import '../features/tasbih/tasbih_screen.dart';
 import '../features/admin/admin_adhkar_screens.dart';
 import '../features/alarms/incoming_call_screen.dart';
 import '../features/books/benefit_review_screen.dart';
@@ -65,6 +69,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ].ifEmpty(604),
         ),
       ),
+      GoRoute(path: '/adhkar', builder: (_, _) => const AdhkarLibraryScreen()),
+      GoRoute(path: '/tasbih', builder: (_, _) => const TasbihScreen()),
+      GoRoute(path: '/hijri', builder: (_, _) => const HijriCalendarScreen()),
+      GoRoute(path: '/settings/reading', builder: (_, _) => const ReadingSettingsScreen()),
       GoRoute(
         path: '/adhkar/:collection',
         builder: (_, state) => AdhkarReaderScreen(

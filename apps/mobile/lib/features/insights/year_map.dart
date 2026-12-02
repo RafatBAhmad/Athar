@@ -11,13 +11,9 @@ const _monthNames = [
 ];
 
 /// Colours for activity levels 0–4, from empty to first light.
-const yearLevelColors = [
-  Color(0xFF1A2142),
-  Color(0xFF4A3A2E),
-  Color(0xFF8A6236),
-  Color(0xFFC98F48),
-  AppColors.glow,
-];
+List<Color> get yearLevelColors => [
+      for (final t in const [0.0, 0.3, 0.55, 0.8, 1.0]) Color.lerp(AppColors.panel2, AppColors.glow, t)!,
+    ];
 
 /// A year of days as week columns, newest on the left (read right to left).
 class YearMap extends StatelessWidget {

@@ -839,5 +839,114 @@
   "deleteAccount": "حذف الحساب",
   "deleteAccountTitle": "حذف حسابك؟",
   "deleteAccountBody": "يُحذف حسابك وكل ما زامنته من خادم أثر نهائياً، ولا يمكن استرجاعه. ما على هذا الهاتف يبقى كما هو.",
-  "accountDeleted": "حُذف حسابك. بياناتك على هذا الهاتف باقية"
+  "accountDeleted": "حُذف حسابك. بياناتك على هذا الهاتف باقية",
+  "settingsAppearance": "المظهر والقراءة",
+  "settingsAppearanceHint": "الألوان وحجم الخط وتباعد الأسطر والتشكيل",
+  "themeLabel": "مظهر التطبيق",
+  "themeSystem": "حسب الهاتف",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "fontSize": "حجم الخط",
+  "lineSpacing": "تباعد الأسطر",
+  "spacingCompact": "متقارب",
+  "spacingMedium": "متوسط",
+  "spacingRelaxed": "مريح",
+  "showTashkeel": "إظهار التشكيل",
+  "showTashkeelHint": "يُخفى من الأذكار فقط، ولا يُمسّ نص القرآن أبداً.",
+  "readingPreview": "هَكَذَا تَظْهَرُ الْأَذْكَارُ عِنْدَ قِرَاءَتِهَا",
+  "hijriAdjust": "تعديل التاريخ الهجري",
+  "hijriAdjustHint": "إن اختلف عن رؤية الهلال في بلدك",
+  "hijriNoAdjust": "بلا تعديل",
+  "hijriAdjustDays": "{count, plural, =1{يوم واحد} =2{يومان} other{{count} أيام}} {direction}",
+  "@hijriAdjustDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "hijriLater": "للأمام",
+  "hijriEarlier": "للخلف",
+  "afterPrayerReminder": "تذكير بأذكار ما بعد الصلاة",
+  "afterPrayerReminderHint": "بعد ربع ساعة من كل أذان",
+  "afterPrayerAdhkar": "أذكار بعد الصلاة",
+  "adhkarLibrary": "الأذكار",
+  "adhkarLibraryEmpty": "تظهر الأذكار هنا بعد أول اتصال بالإنترنت.",
+  "favorites": "المفضلة",
+  "favoritesEmpty": "المس النجمة في أي ذكر ليُحفظ هنا.",
+  "addFavorite": "أضف إلى المفضلة",
+  "removeFavorite": "أزل من المفضلة",
+  "tasbih": "المسبحة",
+  "tasbihOpen": "مفتوح",
+  "tasbihOf": "من {count}",
+  "@tasbihOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihRounds": "الدورات: {count}",
+  "@tasbihRounds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihToday": "اليوم: {count}",
+  "@tasbihToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihUndo": "تراجع عن واحدة",
+  "tasbihReset": "تصفير العدّاد",
+  "tasbihCount": "عدد التسبيح",
+  "tasbihSubhanallah": "سُبْحَانَ اللَّهِ",
+  "tasbihAlhamdulillah": "الْحَمْدُ لِلَّهِ",
+  "tasbihAllahuakbar": "اللَّهُ أَكْبَرُ",
+  "tasbihTahlil": "لَا إِلَهَ إِلَّا اللَّهُ",
+  "tasbihIstighfar": "أَسْتَغْفِرُ اللَّهَ",
+  "tasbihSalawat": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",
+  "tasbihHawqala": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+  "tasbihFree": "ذكر حر",
+  "hijriCalendar": "التقويم الهجري",
+  "hijriMonths": "محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة",
+  "gregorianMonths": "يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر",
+  "weekdaysFromSaturday": "سبت|أحد|اثنين|ثلاثاء|أربعاء|خميس|جمعة",
+  "hijriDate": "{day} {month} {year} هـ",
+  "@hijriDate": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "nextOccasion": "المناسبة القادمة",
+  "thisMonth": "في هذا الشهر",
+  "noOccasions": "لا مناسبات في هذا الشهر سوى الأيام البيض",
+  "occHijriNewYear": "رأس السنة الهجرية",
+  "occTasua": "يوم تاسوعاء",
+  "occAshura": "يوم عاشوراء",
+  "occRamadan": "بداية رمضان",
+  "occLastTen": "العشر الأواخر من رمضان",
+  "occEidFitr": "عيد الفطر",
+  "occDhulHijjahTen": "عشر ذي الحجة",
+  "occArafah": "يوم عرفة",
+  "occEidAdha": "عيد الأضحى",
+  "occTashreeq": "أيام التشريق",
+  "whiteDays": "الأيام البيض",
+  "quickAccess": "وصول سريع"
 }

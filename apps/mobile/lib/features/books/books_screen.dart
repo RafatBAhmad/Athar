@@ -153,7 +153,7 @@ class _DueCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Row(children: [
-            const Icon(Icons.style_rounded, color: AppColors.sage),
+            Icon(Icons.style_rounded, color: AppColors.sage),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -161,7 +161,7 @@ class _DueCard extends StatelessWidget {
                 Text(l.benefitsDueHint, style: AppText.muted(12)),
               ]),
             ),
-            const Icon(Icons.chevron_left_rounded, color: AppColors.muted),
+            Icon(Icons.chevron_left_rounded, color: AppColors.muted),
           ]),
         ),
       ),
@@ -181,7 +181,7 @@ class _BookCard extends StatelessWidget {
       color: AppColors.panel,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: AppColors.line),
+        side: BorderSide(color: AppColors.line),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),

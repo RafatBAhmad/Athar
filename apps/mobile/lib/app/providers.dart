@@ -193,3 +193,58 @@ final yearEventsProvider = StreamProvider<List<ActEvent>>((ref) {
 final intentionActionProvider = Provider((ref) => (String text) => ref
     .read(eventStoreProvider)
     .append(IntentionSet(text: text), day: ref.read(worshipDayProvider).date));
+
+/// Theme, text size, line spacing and diacritics for reading adhkar.
+class ReadingSettingsNotifier extends Notifier<ReadingSettings> {
+  @override
+  ReadingSettings build() => ref.watch(settingsRepositoryProvider).reading;
+
+  Future<void> update(ReadingSettings r) async {
+    state = r;
+    await ref.read(settingsRepositoryProvider).setReading(r);
+  }
+}
+
+final readingSettingsProvider =
+    NotifierProvider<ReadingSettingsNotifier, ReadingSettings>(ReadingSettingsNotifier.new);
+
+/// The adhkar the user starred, most recent first.
+class FavoriteAdhkarNotifier extends Notifier<List<String>> {
+  @override
+  List<String> build() => ref.watch(settingsRepositoryProvider).favoriteAdhkar;
+
+  Future<void> toggle(String id) async {
+    state = state.contains(id) ? [for (final x in state) if (x != id) x] : [id, ...state];
+    await ref.read(settingsRepositoryProvider).setFavoriteAdhkar(state);
+  }
+}
+
+final favoriteAdhkarProvider =
+    NotifierProvider<FavoriteAdhkarNotifier, List<String>>(FavoriteAdhkarNotifier.new);
+
+/// Days added to the calculated Hijri date to follow the local sighting.
+class HijriOffsetNotifier extends Notifier<int> {
+  @override
+  int build() => ref.watch(settingsRepositoryProvider).hijriOffset;
+
+  Future<void> set(int days) async {
+    await ref.read(settingsRepositoryProvider).setHijriOffset(days);
+    state = ref.read(settingsRepositoryProvider).hijriOffset;
+  }
+}
+
+final hijriOffsetProvider = NotifierProvider<HijriOffsetNotifier, int>(HijriOffsetNotifier.new);
+
+/// Whether a reminder for the adhkar comes after each prayer.
+class AfterPrayerReminderNotifier extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(settingsRepositoryProvider).afterPrayerReminder;
+
+  Future<void> set(bool on) async {
+    state = on;
+    await ref.read(settingsRepositoryProvider).setAfterPrayerReminder(on);
+  }
+}
+
+final afterPrayerReminderProvider =
+    NotifierProvider<AfterPrayerReminderNotifier, bool>(AfterPrayerReminderNotifier.new);

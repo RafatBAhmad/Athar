@@ -56,3 +56,25 @@ int alarmId(LocalDate day, int wirdIndex) {
 
 /// The snoozed copy of an alarm gets an id outside the planned range.
 int snoozeId(int alarmId) => 900000000 + alarmId % 100000000;
+
+/// Minutes after each prayer's time that the after-prayer reminder comes:
+/// about when the prayer in congregation has ended.
+const afterPrayerMinutes = 15;
+
+const _afterPrayerPrefix = 'after-prayer-';
+
+/// Reminders for the adhkar after each of the five prayers, shaped as awrad
+/// so the plan can schedule them. They never appear in the user's awrad.
+List<Wird> afterPrayerReminders(String title) => [
+      for (final p in const [PrayerName.fajr, PrayerName.dhuhr, PrayerName.asr, PrayerName.maghrib, PrayerName.isha])
+        Wird(
+          id: '$_afterPrayerPrefix${p.name}',
+          title: title,
+          anchor: PrayerAnchor(p, afterPrayerMinutes),
+          kind: WirdKind.adhkar,
+          alarm: AlarmStyle.notification,
+          order: 100,
+        ),
+    ];
+
+bool isAfterPrayerReminder(String wirdId) => wirdId.startsWith(_afterPrayerPrefix);

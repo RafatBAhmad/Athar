@@ -31,16 +31,13 @@ void main() {
     await openSettings(tester);
 
     app.google.email = 'someone@gmail.com';
-    await tester.tap(find.text('سجّل الدخول بحساب Google'));
-    await tester.pumpAndSettle();
+    await tester.tapInList(find.text('سجّل الدخول بحساب Google'));
     expect(find.text('someone@gmail.com'), findsOneWidget);
     expect(find.text('إدارة الأذكار'), findsNothing);
 
-    await tester.tap(find.text('خروج'));
-    await tester.pumpAndSettle();
+    await tester.tapInList(find.text('خروج'));
     app.google.email = 'rafat.b.ahmad@gmail.com';
-    await tester.tap(find.text('سجّل الدخول بحساب Google'));
-    await tester.pumpAndSettle();
+    await tester.tapInList(find.text('سجّل الدخول بحساب Google'));
     expect(find.text('إدارة الأذكار'), findsOneWidget);
     await app.dispose(tester);
   });
@@ -69,10 +66,8 @@ void main() {
     final app = await pumpAthar(tester, now: now, server: server);
     await openSettings(tester);
     app.google.email = 'rafat.b.ahmad@gmail.com';
-    await tester.tap(find.text('سجّل الدخول بحساب Google'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('إدارة الأذكار'));
-    await tester.pumpAndSettle();
+    await tester.tapInList(find.text('سجّل الدخول بحساب Google'));
+    await tester.tapInList(find.text('إدارة الأذكار'));
     await tester.tap(find.text('أذكار الصباح'));
     await tester.pumpAndSettle();
     expect(find.text('لا أذكار في هذه المجموعة بعد'), findsOneWidget);
