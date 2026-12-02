@@ -2,6 +2,21 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
+		<!-- Google sign-in on iPhone: the iOS OAuth client, and its reversed id as
+		     the URL scheme Google's sheet returns to. Not secrets. -->
+		<key>GIDClientID</key>
+		<string>50160711695-j74g03qej5qur9csqsdt8ab1qm2faokg.apps.googleusercontent.com</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.50160711695-j74g03qej5qur9csqsdt8ab1qm2faokg</string>
+				</array>
+			</dict>
+		</array>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>يستخدم أثر موقعك لحساب مواقيت الصلاة في مكانك. لا يغادر موقعك هاتفك.</string>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
