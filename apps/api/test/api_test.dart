@@ -215,6 +215,83 @@ void main() {
     expect((await call('GET', '/v1/adhkar', headers: {'if-none-match': etag})).statusCode, 200);
   });
 
+  Map<String, Object?> event(String id, {String type = 'wird.completed'}) => {
+        'id': id,
+        'type': type,
+        'v': 1,
+        'payload': {'wirdId': 'duha'},
+        'occurredAt': 1,
+        'recordedAt': 1,
+        'localDate': '2026-12-02',
+        'deviceId': 'phone-a',
+      };
+
+  test('events sync between phones: union by id, paged by cursor', () async {
+    final token = await signIn();
+    final up = await call('POST', '/v1/sync/events', body: {'events': [event('e1'), event('e2')]}, token: token);
+    expect((await json(up))['added'], 2);
+    // Retrying the same upload adds nothing.
+    final again = await call('POST', '/v1/sync/events', body: {'events': [event('e2'), event('e3')]}, token: token);
+    expect((await json(again))['added'], 1);
+
+    final page = await json(await call('GET', '/v1/sync/events?after=0', token: token));
+    expect((page['events'] as List).map((e) => e['id']), ['e1', 'e2', 'e3']);
+    expect(page['events'][0], event('e1')); // stored exactly as sent
+    expect(page['more'], isFalse);
+    final rest = await json(await call('GET', '/v1/sync/events?after=${page['cursor']}', token: token));
+    expect(rest['events'], isEmpty);
+    expect(rest['cursor'], page['cursor']);
+  });
+
+  test('each account sees only its own events', () async {
+    final a = await signIn();
+    final b = await signIn(email: 'someone@gmail.com', sub: '222');
+    await call('POST', '/v1/sync/events', body: {'events': [event('mine')]}, token: a);
+    final theirs = await json(await call('GET', '/v1/sync/events?after=0', token: b));
+    expect(theirs['events'], isEmpty);
+    expect((await call('GET', '/v1/sync/events?after=0')).statusCode, 401);
+  });
+
+  test('uploads are checked before anything is stored', () async {
+    final token = await signIn();
+    Future<int> up(List<Object?> events) async =>
+        (await call('POST', '/v1/sync/events', body: {'events': events}, token: token)).statusCode;
+    expect(await up([{'id': 'no type', 'occurredAt': 1, 'recordedAt': 1, 'localDate': 'x'}]), 400);
+    expect(await up([event('ok'), {...event('bad id!')}]), 400);
+    expect(await up([for (var i = 0; i < 501; i++) event('e$i')]), 400);
+    expect(await up([{...event('big'), 'payload': {'text': 'x' * 20000}}]), 400);
+    final page = await json(await call('GET', '/v1/sync/events?after=0', token: token));
+    expect(page['events'], isEmpty); // the valid one in a bad batch was not kept either
+  });
+
+  test('the profile keeps the newest copy', () async {
+    final token = await signIn();
+    expect((await json(await call('GET', '/v1/sync/profile', token: token)))['doc'], isNull);
+    final first = await json(await call('PUT', '/v1/sync/profile', body: {'doc': {'v': 1}, 'updatedAt': 100}, token: token));
+    expect(first['doc'], {'v': 1});
+    // An older copy from another phone does not overwrite it, and learns the newer one.
+    final stale = await json(await call('PUT', '/v1/sync/profile', body: {'doc': {'v': 0}, 'updatedAt': 50}, token: token));
+    expect(stale, {'doc': {'v': 1}, 'updatedAt': 100});
+    final newer = await json(await call('PUT', '/v1/sync/profile', body: {'doc': {'v': 2}, 'updatedAt': 200}, token: token));
+    expect(newer['doc'], {'v': 2});
+  });
+
+  test('deleting the account removes it and its synced data', () async {
+    final token = await signIn();
+    await call('PUT', '/v1/admin/adhkar/items/d1', body: dhikr, token: token); // leaves an audit row
+    await call('POST', '/v1/sync/events', body: {'events': [event('e1')]}, token: token);
+    await call('PUT', '/v1/sync/profile', body: {'doc': {'v': 1}, 'updatedAt': 1}, token: token);
+    expect((await call('DELETE', '/v1/me', token: token)).statusCode, 200);
+    expect((await call('GET', '/v1/me', token: token)).statusCode, 401);
+    expect((await db.execute('SELECT count(*) FROM user_events')).single[0], 0);
+    expect((await db.execute('SELECT count(*) FROM user_profile')).single[0], 0);
+    expect((await db.execute('SELECT user_id FROM content_audit')).single[0], isNull);
+    // Signing in again starts a fresh account.
+    final fresh = await json(await call('POST', '/v1/auth/google', body: {'idToken': googleToken()}));
+    final page = await json(await call('GET', '/v1/sync/events?after=0', token: fresh['token'] as String));
+    expect(page['events'], isEmpty);
+  });
+
   test('the home page and privacy policy are public', () async {
     final home = await call('GET', '/');
     expect(home.statusCode, 200);

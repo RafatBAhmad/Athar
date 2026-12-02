@@ -32,15 +32,38 @@ class EventStore {
       localDate: day,
       deviceId: deviceId,
     );
-    await _db.into(_db.events).insert(_toRow(event));
+    await _db.transaction(() async {
+      await _db.into(_db.events).insert(_toRow(event));
+      await _db.into(_db.pendingUploads).insert(PendingUploadsCompanion.insert(id: event.id));
+    });
     return event;
   }
 
   /// Inserts events that came from elsewhere (sync, backup restore).
-  /// Duplicates are ignored, which makes import idempotent.
-  Future<void> importAll(Iterable<ActEvent> events) => _db.batch((b) {
+  /// Duplicates are ignored, which makes import idempotent. Events from a
+  /// backup may never have reached the server, so they are queued with
+  /// [upload]; events downloaded from it are not.
+  Future<void> importAll(Iterable<ActEvent> events, {bool upload = false}) => _db.batch((b) {
         b.insertAll(_db.events, events.map(_toRow), mode: InsertMode.insertOrIgnore);
+        if (upload) {
+          b.insertAll(_db.pendingUploads, [for (final e in events) PendingUploadsCompanion.insert(id: e.id)],
+              mode: InsertMode.insertOrIgnore);
+        }
       });
+
+  /// Up to [limit] events still to upload, oldest first.
+  Future<List<ActEvent>> pendingUploads({int limit = 500}) async {
+    final q = _db.select(_db.events).join([innerJoin(_db.pendingUploads, _db.pendingUploads.id.equalsExp(_db.events.id))])
+      ..orderBy([OrderingTerm.asc(_db.events.recordedAt)])
+      ..limit(limit);
+    return [for (final r in await q.get()) _fromRow(r.readTable(_db.events))];
+  }
+
+  /// The server has stored these.
+  Future<void> markUploaded(Iterable<String> ids) =>
+      (_db.delete(_db.pendingUploads)..where((p) => p.id.isIn(ids))).go();
+
+  Future<int> pendingCount() => _db.pendingUploads.count().getSingle();
 
   /// Every event on or after [from], live.
   Stream<List<ActEvent>> watchSince(LocalDate from) {

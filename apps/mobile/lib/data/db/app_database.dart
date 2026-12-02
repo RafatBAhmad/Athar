@@ -40,14 +40,24 @@ class Awrad extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [Events, Awrad])
+/// Events written on this phone that the server has not stored yet. Kept
+/// apart from [Events] so the log itself is never updated. Added in schema 3.
+@DataClassName('PendingUploadRow')
+class PendingUploads extends Table {
+  TextColumn get id => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(tables: [Events, Awrad, PendingUploads])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _open());
 
   static QueryExecutor _open() => driftDatabase(name: 'athar');
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -59,6 +69,11 @@ class AppDatabase extends _$AppDatabase {
         },
         onUpgrade: (m, from, to) async {
           if (from < 2) await m.addColumn(awrad, awrad.alarm);
+          if (from < 3) {
+            await m.createTable(pendingUploads);
+            // Everything recorded before sync existed still has to reach the server.
+            await customStatement('INSERT INTO pending_uploads (id) SELECT id FROM events');
+          }
         },
       );
 }

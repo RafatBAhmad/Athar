@@ -1429,4 +1429,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signInApple => 'سجّل الدخول بـApple';
+
+  @override
+  String get syncNow => 'زامن الآن';
+
+  @override
+  String get syncRunning => 'تجري المزامنة…';
+
+  @override
+  String get syncFailed => 'تعذّرت المزامنة. سنحاول مجدداً تلقائياً';
+
+  @override
+  String get syncNever => 'لم تتم مزامنة بعد';
+
+  @override
+  String syncedAt(String when) {
+    return 'آخر مزامنة: $when';
+  }
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountTitle => 'حذف حسابك؟';
+
+  @override
+  String get deleteAccountBody =>
+      'يُحذف حسابك وكل ما زامنته من خادم أثر نهائياً، ولا يمكن استرجاعه. ما على هذا الهاتف يبقى كما هو.';
+
+  @override
+  String get accountDeleted => 'حُذف حسابك. بياناتك على هذا الهاتف باقية';
 }

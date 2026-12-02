@@ -344,5 +344,14 @@
   "adhkarDone": "May Allah accept it",
   "adhkarSaid": "{count, plural, =1{Said once} other{Said {count} times}}",
   "backToToday": "Back to Today",
-  "signInApple": "Sign in with Apple"
+  "signInApple": "Sign in with Apple",
+  "syncNow": "Sync now",
+  "syncRunning": "Syncing…",
+  "syncFailed": "Could not sync. We will try again automatically",
+  "syncNever": "Not synced yet",
+  "syncedAt": "Last synced: {when}",
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "Your account and everything synced are permanently removed from Athar's server. What is on this phone stays.",
+  "accountDeleted": "Account deleted. Your data on this phone stays"
 }

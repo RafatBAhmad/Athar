@@ -1389,4 +1389,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInApple => 'Sign in with Apple';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncRunning => 'Syncing…';
+
+  @override
+  String get syncFailed => 'Could not sync. We will try again automatically';
+
+  @override
+  String get syncNever => 'Not synced yet';
+
+  @override
+  String syncedAt(String when) {
+    return 'Last synced: $when';
+  }
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'Your account and everything synced are permanently removed from Athar\'s server. What is on this phone stays.';
+
+  @override
+  String get accountDeleted => 'Account deleted. Your data on this phone stays';
 }

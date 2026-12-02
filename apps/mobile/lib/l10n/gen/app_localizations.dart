@@ -2167,6 +2167,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سجّل الدخول بـApple'**
   String get signInApple;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'زامن الآن'**
+  String get syncNow;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجري المزامنة…'**
+  String get syncRunning;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّرت المزامنة. سنحاول مجدداً تلقائياً'**
+  String get syncFailed;
+
+  /// No description provided for @syncNever.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتم مزامنة بعد'**
+  String get syncNever;
+
+  /// No description provided for @syncedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة: {when}'**
+  String syncedAt(String when);
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحساب'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف حسابك؟'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحذف حسابك وكل ما زامنته من خادم أثر نهائياً، ولا يمكن استرجاعه. ما على هذا الهاتف يبقى كما هو.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف حسابك. بياناتك على هذا الهاتف باقية'**
+  String get accountDeleted;
 }
 
 class _AppLocalizationsDelegate

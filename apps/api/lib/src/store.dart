@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:postgres/postgres.dart';
 
 import 'identity.dart';
@@ -54,6 +56,80 @@ class Store {
   Future<User?> userById(int id) async {
     final r = await db.execute(Sql.named('SELECT id, email, name FROM users WHERE id = @id'), parameters: {'id': id});
     return r.isEmpty ? null : _user(r.single);
+  }
+
+  /// Deletes the account with its synced events and profile.
+  Future<void> deleteUser(int id) =>
+      db.execute(Sql.named('DELETE FROM users WHERE id = @id'), parameters: {'id': id});
+
+  static final _eventId = RegExp(r'^[A-Za-z0-9-]{1,64}$');
+
+  /// Stores events the app uploaded. Already stored ids are ignored, so an
+  /// upload can be retried safely. Returns how many were new.
+  Future<int> putEvents(User u, List<Object?> events) async {
+    if (events.length > 500) throw const InvalidInput('at most 500 events per upload');
+    final valid = <String, Map<String, Object?>>{};
+    for (final e in events) {
+      if (e is! Map<String, Object?>) throw const InvalidInput('events must be objects');
+      final id = e['id'], type = e['type'];
+      if (id is! String || !_eventId.hasMatch(id)) throw const InvalidInput('bad event id');
+      if (type is! String || type.isEmpty || type.length > 64) throw const InvalidInput('bad event type');
+      if (e['occurredAt'] is! int || e['recordedAt'] is! int || e['localDate'] is! String) {
+        throw const InvalidInput('bad event fields');
+      }
+      if (jsonEncode(e).length > 16 * 1024) throw const InvalidInput('event too large');
+      valid[id] = e;
+    }
+    return db.runTx((tx) async {
+      // One upload per user at a time, so sequence numbers commit in order
+      // and a download never skips an event that commits later.
+      await tx.execute(Sql.named('SELECT pg_advisory_xact_lock(@u)'), parameters: {'u': u.id});
+      var added = 0;
+      for (final MapEntry(key: id, value: body) in valid.entries) {
+        final r = await tx.execute(
+          Sql.named('INSERT INTO user_events (user_id, id, body) VALUES (@u, @id, @body) ON CONFLICT DO NOTHING'),
+          parameters: {'u': u.id, 'id': id, 'body': TypedValue(Type.jsonb, body)},
+        );
+        added += r.affectedRows;
+      }
+      return added;
+    });
+  }
+
+  /// The user's events after [after], oldest first, at most [limit].
+  Future<({List<Object?> events, int cursor, bool more})> eventsAfter(User u, int after, {int limit = 500}) async {
+    final r = await db.execute(
+      Sql.named('SELECT seq, body FROM user_events WHERE user_id = @u AND seq > @after ORDER BY seq LIMIT @n'),
+      parameters: {'u': u.id, 'after': after, 'n': limit + 1},
+    );
+    final rows = r.take(limit).toList();
+    return (
+      events: [for (final row in rows) row[1]],
+      cursor: rows.isEmpty ? after : rows.last[0]! as int,
+      more: r.length > limit,
+    );
+  }
+
+  /// The user's profile document and when the app last changed it.
+  Future<({Object? doc, int updatedAt})?> profile(User u) async {
+    final r = await db.execute(Sql.named('SELECT doc, updated_at FROM user_profile WHERE user_id = @u'),
+        parameters: {'u': u.id});
+    return r.isEmpty ? null : (doc: r.single[0], updatedAt: r.single[1]! as int);
+  }
+
+  /// Keeps [doc] only if it is newer than the stored one; returns what is
+  /// stored afterwards, so a phone with an older copy learns the newer one.
+  Future<({Object? doc, int updatedAt})> putProfile(User u, Object? doc, Object? updatedAt) async {
+    if (doc is! Map<String, Object?>) throw const InvalidInput('doc must be an object');
+    if (updatedAt is! int) throw const InvalidInput('updatedAt must be a timestamp');
+    if (jsonEncode(doc).length > 64 * 1024) throw const InvalidInput('profile too large');
+    await db.execute(
+      Sql.named('''INSERT INTO user_profile (user_id, doc, updated_at) VALUES (@u, @doc, @t)
+                   ON CONFLICT (user_id) DO UPDATE SET doc = @doc, updated_at = @t
+                   WHERE user_profile.updated_at < @t'''),
+      parameters: {'u': u.id, 'doc': TypedValue(Type.jsonb, doc), 't': updatedAt},
+    );
+    return (await profile(u))!;
   }
 
   static User _user(ResultRow r) => User(id: r[0]! as int, email: r[1]! as String, name: r[2]! as String);

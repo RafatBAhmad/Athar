@@ -42,6 +42,29 @@ class Api {
       ..post('/v1/auth/google', (Request req) => _signIn(req, google, 'idToken'))
       ..post('/v1/auth/apple', (Request req) => _signIn(req, apple, 'identityToken'))
       ..get('/v1/me', (Request req) => _withUser(req, (u) async => _json(_userJson(u))))
+      ..delete('/v1/me', (Request req) => _withUser(req, (u) async {
+            await store.deleteUser(u.id);
+            return _json({'deleted': true});
+          }))
+      ..post('/v1/sync/events', (Request req) => _withUser(req, (u) async {
+            final events = (await _body(req))['events'];
+            if (events is! List) return _error(400, 'events must be a list');
+            return _json({'added': await store.putEvents(u, events)});
+          }))
+      ..get('/v1/sync/events', (Request req) => _withUser(req, (u) async {
+            final after = int.tryParse(req.url.queryParameters['after'] ?? '0') ?? 0;
+            final page = await store.eventsAfter(u, after);
+            return _json({'events': page.events, 'cursor': page.cursor, 'more': page.more});
+          }))
+      ..get('/v1/sync/profile', (Request req) => _withUser(req, (u) async {
+            final p = await store.profile(u);
+            return _json(p == null ? {'doc': null, 'updatedAt': 0} : {'doc': p.doc, 'updatedAt': p.updatedAt});
+          }))
+      ..put('/v1/sync/profile', (Request req) => _withUser(req, (u) async {
+            final body = await _body(req);
+            final p = await store.putProfile(u, body['doc'], body['updatedAt']);
+            return _json({'doc': p.doc, 'updatedAt': p.updatedAt});
+          }))
       ..get('/v1/adhkar', _adhkar)
       ..put('/v1/admin/adhkar/collections/<id>', (Request req, String id) => _admin(req, (u, body) async {
             await store.putCollection(u, id, body);

@@ -59,6 +59,32 @@ const migrations = <String>[
   ALTER TABLE users ADD COLUMN apple_sub TEXT UNIQUE;
   CREATE INDEX users_email ON users (lower(email));
   ''',
+  // 3: sync. Each user's events as the app wrote them, and one profile
+  // document (awrad and settings). Deleting a user keeps the audit trail
+  // of their content edits without the link to them.
+  '''
+  CREATE TABLE user_events (
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    seq BIGSERIAL NOT NULL,
+    body JSONB NOT NULL,
+    received_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, id)
+  );
+  CREATE INDEX user_events_seq ON user_events (user_id, seq);
+  CREATE TABLE user_profile (
+    user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    doc JSONB NOT NULL,
+    updated_at BIGINT NOT NULL
+  );
+  ALTER TABLE content_audit ALTER COLUMN user_id DROP NOT NULL;
+  ALTER TABLE content_audit DROP CONSTRAINT content_audit_user_id_fkey;
+  ALTER TABLE content_audit ADD CONSTRAINT content_audit_user_id_fkey
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL;
+  ALTER TABLE adhkar_items DROP CONSTRAINT adhkar_items_updated_by_fkey;
+  ALTER TABLE adhkar_items ADD CONSTRAINT adhkar_items_updated_by_fkey
+    FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL;
+  ''',
 ];
 
 /// A pool of connections that replaces broken ones, so a database restart

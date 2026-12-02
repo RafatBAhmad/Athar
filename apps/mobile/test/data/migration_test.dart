@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 void main() {
-  test('a schema 1 database upgrades to 2 and keeps its awrad', () async {
+  test('a schema 1 database upgrades, keeps its awrad and queues its events for sync', () async {
     // Build the schema 1 tables by hand, as the first release created them.
     final raw = sqlite3.openInMemory();
     raw.execute('''
@@ -17,6 +17,7 @@ void main() {
         anchor_prayer TEXT NOT NULL, anchor_offset INTEGER NOT NULL DEFAULT 0, kind TEXT NOT NULL,
         sort_order INTEGER NOT NULL DEFAULT 0, archived INTEGER NOT NULL DEFAULT 0 CHECK (archived IN (0, 1)));
       INSERT INTO awrad (id, title, anchor_prayer, kind) VALUES ('duha', 'صلاة الضحى', 'sunrise', 'prayer');
+      INSERT INTO events VALUES ('e1', 'wird.completed', 1, '{"wirdId":"duha"}', 1, 1, '2026-10-20', 'phone');
       PRAGMA user_version = 1;
     ''');
     final db = AppDatabase(NativeDatabase.opened(raw));
@@ -26,7 +27,8 @@ void main() {
     expect(list.single.alarm, AlarmStyle.none);
     await repo.save(list.single.copyWith(alarm: AlarmStyle.call));
     expect((await repo.all()).single.alarm, AlarmStyle.call);
-    expect(await db.customSelect('PRAGMA user_version').map((r) => r.read<int>('user_version')).getSingle(), 2);
+    expect(await db.customSelect('PRAGMA user_version').map((r) => r.read<int>('user_version')).getSingle(), 3);
+    expect((await db.select(db.pendingUploads).get()).map((r) => r.id), ['e1']);
     await db.close();
   });
 }

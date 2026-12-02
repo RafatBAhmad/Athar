@@ -34,7 +34,7 @@ class Backup {
         'version': version,
         'createdAt': createdAt.toUtc().toIso8601String(),
         'settings': settings,
-        'awrad': [for (final w in awrad) _wirdToJson(w)],
+        'awrad': [for (final w in awrad) wirdToJson(w)],
         'events': [for (final e in events) e.toJson()],
       });
 
@@ -56,7 +56,7 @@ class Backup {
       return Backup(
         createdAt: DateTime.parse(json['createdAt']! as String),
         settings: (json['settings'] as Map?)?.cast<String, Object?>() ?? const {},
-        awrad: [for (final w in json['awrad']! as List) _wirdFromJson((w as Map).cast<String, Object?>())],
+        awrad: [for (final w in json['awrad']! as List) wirdFromJson((w as Map).cast<String, Object?>())],
         events: [for (final e in json['events']! as List) ActEvent.fromJson((e as Map).cast<String, Object?>())],
       );
     } catch (e) {
@@ -64,7 +64,7 @@ class Backup {
     }
   }
 
-  static Map<String, Object?> _wirdToJson(Wird w) => {
+  static Map<String, Object?> wirdToJson(Wird w) => {
         'id': w.id,
         'title': w.title,
         'detail': w.detail,
@@ -76,7 +76,7 @@ class Backup {
         'alarm': w.alarm.name,
       };
 
-  static Wird _wirdFromJson(Map<String, Object?> j) => Wird(
+  static Wird wirdFromJson(Map<String, Object?> j) => Wird(
         id: j['id']! as String,
         title: j['title']! as String,
         detail: (j['detail'] as String?) ?? '',
@@ -116,7 +116,7 @@ class BackupService {
   /// only grows), and the backup's awrad and settings replace the current ones.
   Future<RestoreResult> restore(Backup b) async {
     final before = await events.count();
-    await events.importAll(b.events);
+    await events.importAll(b.events, upload: true);
     final added = await events.count() - before;
     for (final w in b.awrad) {
       await awrad.save(w);

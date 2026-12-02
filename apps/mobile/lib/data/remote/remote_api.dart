@@ -39,6 +39,21 @@ abstract class RemoteApi {
   Future<(String token, Account account)> signInWithApple(String identityToken, String rawNonce, String name);
   Future<Account> me(String token);
 
+  /// Deletes the account and everything synced to it.
+  Future<void> deleteAccount(String token);
+
+  /// Stores events; already stored ids are ignored. Returns how many were new.
+  Future<int> uploadEvents(String token, List<Map<String, Object?>> events);
+
+  /// The account's events after [cursor], oldest first, a page at a time.
+  Future<({List<Map<String, Object?>> events, int cursor, bool more})> downloadEvents(String token, int cursor);
+
+  /// The account's profile (awrad and settings), or a null doc if none yet.
+  Future<({Map<String, Object?>? doc, int updatedAt})> profile(String token);
+
+  /// Offers a profile; the server keeps the newer and returns what it kept.
+  Future<({Map<String, Object?>? doc, int updatedAt})> putProfile(String token, Map<String, Object?> doc, int updatedAt);
+
   /// Null when the content has not changed since [etag].
   Future<(AdhkarContent, String etag)?> adhkar({String? etag});
 
@@ -86,6 +101,35 @@ class HttpRemoteApi implements RemoteApi {
         body: {'identityToken': identityToken, 'nonce': rawNonce, if (name.isNotEmpty) 'name': name});
     return (j['token']! as String, Account.fromJson((j['user']! as Map).cast()));
   }
+
+  @override
+  Future<void> deleteAccount(String token) => _send('DELETE', 'v1/me', token: token);
+
+  @override
+  Future<int> uploadEvents(String token, List<Map<String, Object?>> events) async =>
+      (await _send('POST', 'v1/sync/events', token: token, body: {'events': events}))['added']! as int;
+
+  @override
+  Future<({List<Map<String, Object?>> events, int cursor, bool more})> downloadEvents(String token, int cursor) async {
+    final j = await _send('GET', 'v1/sync/events?after=$cursor', token: token);
+    return (
+      events: [for (final e in j['events']! as List) (e as Map).cast<String, Object?>()],
+      cursor: j['cursor']! as int,
+      more: j['more']! as bool,
+    );
+  }
+
+  static ({Map<String, Object?>? doc, int updatedAt}) _profile(Map<String, Object?> j) =>
+      (doc: (j['doc'] as Map?)?.cast<String, Object?>(), updatedAt: (j['updatedAt'] as int?) ?? 0);
+
+  @override
+  Future<({Map<String, Object?>? doc, int updatedAt})> profile(String token) async =>
+      _profile(await _send('GET', 'v1/sync/profile', token: token));
+
+  @override
+  Future<({Map<String, Object?>? doc, int updatedAt})> putProfile(
+          String token, Map<String, Object?> doc, int updatedAt) async =>
+      _profile(await _send('PUT', 'v1/sync/profile', token: token, body: {'doc': doc, 'updatedAt': updatedAt}));
 
   @override
   Future<Account> me(String token) async => Account.fromJson(await _send('GET', 'v1/me', token: token));

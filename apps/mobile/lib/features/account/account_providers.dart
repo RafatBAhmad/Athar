@@ -92,6 +92,15 @@ class SessionNotifier extends AsyncNotifier<Session?> {
     return true;
   }
 
+  /// Deletes the account and everything synced to it, then signs out.
+  /// What is on this phone stays.
+  Future<void> deleteAccount() async {
+    final api = ref.read(remoteApiProvider), s = state.value;
+    if (api == null || s == null) return;
+    await api.deleteAccount(s.token);
+    await signOut();
+  }
+
   Future<void> signOut() async {
     await ref.read(googleIdentityProvider)?.signOut();
     await ref.read(tokenStoreProvider).write(null);

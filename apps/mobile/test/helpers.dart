@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:athar/app/app.dart';
@@ -119,6 +120,51 @@ class FakeRemoteApi implements RemoteApi {
 
   @override
   Future<Account> me(String token) async => _account(token);
+
+  /// Synced data per account email: events in arrival order, and the profile.
+  final events = <String, List<Map<String, Object?>>>{};
+  final profiles = <String, ({Map<String, Object?>? doc, int updatedAt})>{};
+
+  @override
+  Future<void> deleteAccount(String token) async {
+    final email = _account(token).email;
+    events.remove(email);
+    profiles.remove(email);
+    tokens.removeWhere((_, a) => a.email == email);
+  }
+
+  @override
+  Future<int> uploadEvents(String token, List<Map<String, Object?>> batch) async {
+    final list = events.putIfAbsent(_account(token).email, () => []);
+    var added = 0;
+    for (final e in batch) {
+      if (list.any((x) => x['id'] == e['id'])) continue;
+      list.add(jsonDecode(jsonEncode(e)) as Map<String, Object?>);
+      added++;
+    }
+    return added;
+  }
+
+  @override
+  Future<({List<Map<String, Object?>> events, int cursor, bool more})> downloadEvents(String token, int cursor) async {
+    final list = events[_account(token).email] ?? const [];
+    return (events: list.skip(cursor).toList(), cursor: list.length, more: false);
+  }
+
+  @override
+  Future<({Map<String, Object?>? doc, int updatedAt})> profile(String token) async =>
+      profiles[_account(token).email] ?? (doc: null, updatedAt: 0);
+
+  @override
+  Future<({Map<String, Object?>? doc, int updatedAt})> putProfile(
+      String token, Map<String, Object?> doc, int updatedAt) async {
+    final email = _account(token).email;
+    final current = profiles[email];
+    if (current == null || current.updatedAt < updatedAt) {
+      profiles[email] = (doc: jsonDecode(jsonEncode(doc)) as Map<String, Object?>, updatedAt: updatedAt);
+    }
+    return profiles[email]!;
+  }
 
   @override
   Future<(AdhkarContent, String)?> adhkar({String? etag}) async =>

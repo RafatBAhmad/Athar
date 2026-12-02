@@ -118,6 +118,15 @@ A small Dart server on Railway with PostgreSQL. Accounts are optional; the app w
 - **Adhkar** are collections of items, each with its text, count and a required source. Every edit bumps a content version and is written to an append-only audit table. Apps fetch `/v1/adhkar` with the version as an ETag (304 when unchanged) and keep a local copy, so adhkar work offline once fetched.
 - The morning and evening awrad open their collection in a reader with a counter; finishing it records `dhikr.session` and completes the wird. Answering their call-style alarm opens the reader directly.
 
+### Sync
+
+While signed in, the phone and the account stay in step (`data/sync/sync_service.dart`):
+
+- **Events**: each phone uploads what it recorded and downloads what it has not seen, by a per-account cursor. The log only grows, so merging is a union by event id; there are no conflicts. Events waiting to upload are listed in a separate `pending_uploads` table, so the log itself is never updated. Events downloaded from the server are not uploaded again; events restored from a backup are.
+- **Profile** (awrad and settings): one copy per account. A phone sends its copy when it changed it since the last sync and the server keeps the newest. A phone that has never synced takes the account's copy, so signing in on a new phone brings your awrad, not the defaults.
+- It runs on sign-in and app start, on returning to the app, and five seconds after a local change. Offline, it waits for the next chance.
+- **Deleting the account** (Settings → Account) removes it and everything synced from the server at once; the phone keeps its data.
+
 Setup steps: [SERVER.md](SERVER.md).
 
 ## Content integrity
@@ -126,5 +135,6 @@ Quran text comes only from verified sources with checksums (see `packages/quran-
 
 ## Later phases
 
-- **Sync** (in `apps/api`): stores encrypted event batches per user; devices pull events they have not seen. Companions and halaqa features read only the projections a user explicitly shares.
+- **Companions and halaqa**: read only the projections a user explicitly shares.
+- **End-to-end encryption** of synced events, so the server stores only what it cannot read.
 - **iOS AlarmKit**: on iOS the call-style alarm is currently a regular notification with Answer/Later actions. AlarmKit (iOS 26) will give it a full-screen alert that breaks through silent mode; it needs native Swift code and an Xcode build.

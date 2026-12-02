@@ -823,5 +823,21 @@
     }
   },
   "backToToday": "عودة إلى اليوم",
-  "signInApple": "سجّل الدخول بـApple"
+  "signInApple": "سجّل الدخول بـApple",
+  "syncNow": "زامن الآن",
+  "syncRunning": "تجري المزامنة…",
+  "syncFailed": "تعذّرت المزامنة. سنحاول مجدداً تلقائياً",
+  "syncNever": "لم تتم مزامنة بعد",
+  "syncedAt": "آخر مزامنة: {when}",
+  "@syncedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccount": "حذف الحساب",
+  "deleteAccountTitle": "حذف حسابك؟",
+  "deleteAccountBody": "يُحذف حسابك وكل ما زامنته من خادم أثر نهائياً، ولا يمكن استرجاعه. ما على هذا الهاتف يبقى كما هو.",
+  "accountDeleted": "حُذف حسابك. بياناتك على هذا الهاتف باقية"
 }
