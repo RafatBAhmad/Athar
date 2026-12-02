@@ -13,7 +13,7 @@ void main() {
     expect(find.text('مساء الخير، عبد الله'), findsOneWidget);
     expect(find.text('العصر'), findsOneWidget);
     expect(find.text('أذكار الصباح'), findsOneWidget);
-    expect(find.text('0/8'), findsOneWidget);
+    expect(find.text('0/9'), findsOneWidget);
     // A new user sees today's progress; the score waits for a week.
     expect(find.text('يظهر مؤشر الثبات بعد 6 أيام.'), findsOneWidget);
     expect(find.text('ابدأ اليوم، ولو بورد صغير'), findsOneWidget);
@@ -24,7 +24,7 @@ void main() {
     final app = await pumpAthar(tester, now: now);
     await tester.tap(find.text('أذكار الصباح'));
     await tester.pumpAndSettle();
-    expect(find.text('1/8'), findsOneWidget);
+    expect(find.text('1/9'), findsOneWidget);
     expect(find.text('ثابت منذ يوم واحد'), findsOneWidget);
 
     final rows = (await tester.runAsync(() => app.db.select(app.db.events).get()))!;
@@ -34,7 +34,7 @@ void main() {
     // Undo from the snackbar writes a compensating event.
     await tester.tap(find.text('تراجع'));
     await tester.pumpAndSettle();
-    expect(find.text('0/8'), findsOneWidget);
+    expect(find.text('0/9'), findsOneWidget);
     expect(await app.eventTypes(tester), hasLength(2));
     await app.dispose(tester);
   });

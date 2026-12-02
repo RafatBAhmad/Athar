@@ -64,8 +64,8 @@ Map<String, Object?> buildCollection(Map<String, Object?> src, TanzilText quran)
 Future<int> seedCollection(Pool<void> db, Map<String, Object?> doc) => db.runTx((tx) async {
       final collection = doc['collection']! as String;
       await tx.execute(
-        Sql.named('INSERT INTO adhkar_collections (id, title) VALUES (@id, @title) ON CONFLICT (id) DO NOTHING'),
-        parameters: {'id': collection, 'title': doc['title']},
+        Sql.named('INSERT INTO adhkar_collections (id, title, sort) VALUES (@id, @title, @sort) ON CONFLICT (id) DO NOTHING'),
+        parameters: {'id': collection, 'title': doc['title'], 'sort': doc['sort'] ?? 0},
       );
       final existing = await tx.execute(Sql.named('SELECT 1 FROM adhkar_items WHERE collection_id = @c LIMIT 1'),
           parameters: {'c': collection});

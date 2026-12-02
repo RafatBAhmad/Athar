@@ -58,7 +58,7 @@ class AppDatabase extends _$AppDatabase {
   static QueryExecutor _open() => driftDatabase(name: 'athar');
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -75,16 +75,16 @@ class AppDatabase extends _$AppDatabase {
             // Everything recorded before sync existed still has to reach the server.
             await customStatement('INSERT INTO pending_uploads (id) SELECT id FROM events');
           }
-          if (from < 4) {
-            // The sleep adhkar wird joined the starter set; phones set up before
-            // it get it too, without an alarm they did not choose.
-            final w = sleepAdhkar;
-            await customStatement(
-              'INSERT OR IGNORE INTO awrad (id, title, anchor_prayer, anchor_offset, kind, sort_order) '
-              'VALUES (?, ?, ?, ?, ?, ?)',
-              [w.id, w.title, w.anchor.prayer.name, w.anchor.offsetMinutes, w.kind.name, w.order],
-            );
-          }
+          // Adhkar awrad that joined the starter set later: phones set up
+          // before them get them too, without an alarm they did not choose.
+          if (from < 4) await _addWird(sleepAdhkar);
+          if (from < 5) await _addWird(wakeAdhkar);
         },
+      );
+
+  Future<void> _addWird(Wird w) => customStatement(
+        'INSERT OR IGNORE INTO awrad (id, title, anchor_prayer, anchor_offset, kind, sort_order) '
+        'VALUES (?, ?, ?, ?, ?, ?)',
+        [w.id, w.title, w.anchor.prayer.name, w.anchor.offsetMinutes, w.kind.name, w.order],
       );
 }

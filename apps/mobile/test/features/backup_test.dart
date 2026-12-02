@@ -36,7 +36,7 @@ void main() {
     await tester.tap(find.text('استعد'));
     await tester.pumpAndSettle();
     expect(await app.eventTypes(tester), eventsBefore);
-    expect(find.text('1/8'), findsOneWidget); // the restored wird is done today
+    expect(find.text('1/9'), findsOneWidget); // the restored wird is done today
     await app.dispose(tester);
   });
 

@@ -59,56 +59,65 @@ class Wird {
       );
 }
 
+/// Added in schema 5, so phones set up before it get it too.
+const wakeAdhkar = Wird(
+    id: 'adhkar-istiqaz',
+    title: 'أذكار الاستيقاظ',
+    anchor: PrayerAnchor(PrayerName.fajr, 0),
+    kind: WirdKind.adhkar,
+    order: 0);
+
 /// Added in schema 4, so phones set up before it get it too.
 const sleepAdhkar = Wird(
     id: 'adhkar-nawm',
     title: 'أذكار النوم',
     anchor: PrayerAnchor(PrayerName.isha, 60),
     kind: WirdKind.adhkar,
-    order: 6);
+    order: 7);
 
 /// The starter set a new user gets. Every item is editable.
 const defaultAwrad = <Wird>[
+  wakeAdhkar,
   Wird(
       id: 'adhkar-sabah',
       title: 'أذكار الصباح',
       anchor: PrayerAnchor(PrayerName.fajr, 10),
       kind: WirdKind.adhkar,
-      order: 0),
+      order: 1),
   Wird(
       id: 'quran-daily',
       title: 'ورد القرآن',
       detail: 'حزب واحد',
       anchor: PrayerAnchor(PrayerName.fajr, 20),
       kind: WirdKind.quran,
-      order: 1),
+      order: 2),
   Wird(
       id: 'duha',
       title: 'صلاة الضحى',
       detail: 'ركعتان',
       anchor: PrayerAnchor(PrayerName.sunrise, 20),
       kind: WirdKind.prayer,
-      order: 2),
+      order: 3),
   Wird(
       id: 'review-near',
       title: 'المراجعة القريبة',
       detail: 'حسب خطة الحفظ',
       anchor: PrayerAnchor(PrayerName.asr, 10),
       kind: WirdKind.review,
-      order: 3),
+      order: 4),
   Wird(
       id: 'adhkar-masa',
       title: 'أذكار المساء',
       anchor: PrayerAnchor(PrayerName.asr, 30),
       kind: WirdKind.adhkar,
-      order: 4),
+      order: 5),
   Wird(
       id: 'reading',
       title: 'قراءة 10 صفحات',
       detail: 'من كتاب تختاره',
       anchor: PrayerAnchor(PrayerName.isha, 30),
       kind: WirdKind.reading,
-      order: 5),
+      order: 6),
   sleepAdhkar,
   Wird(
       id: 'qiyam',
@@ -116,7 +125,7 @@ const defaultAwrad = <Wird>[
       detail: 'ركعتان على الأقل',
       anchor: PrayerAnchor(PrayerName.nextFajr, -60),
       kind: WirdKind.prayer,
-      order: 7),
+      order: 8),
 ];
 
 /// A wird placed on today's timeline.

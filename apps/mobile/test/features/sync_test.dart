@@ -31,11 +31,11 @@ void main() {
 
     // Phone B: a fresh install signs in and finds it.
     app = await pumpAthar(tester, now: now, server: server);
-    expect(find.text('0/8'), findsOneWidget);
+    expect(find.text('0/9'), findsOneWidget);
     await signIn(tester, app);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.text('1/8'), findsOneWidget);
+    expect(find.text('1/9'), findsOneWidget);
     await app.dispose(tester);
   });
 

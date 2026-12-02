@@ -20,7 +20,7 @@ void main() {
               final d = today.addDays(-age);
               if (age >= 20 && age < 26) continue;
               if (d.weekday == DateTime.thursday) continue;
-              for (final id in ['adhkar-sabah', 'quran-daily', 'duha']) {
+              for (final id in ['adhkar-istiqaz', 'adhkar-sabah', 'quran-daily', 'duha']) {
                 await store.append(WirdCompleted(wirdId: id), day: d);
               }
             }

@@ -24,6 +24,7 @@ void main() {
     expect(adhkarCollectionFor('adhkar-sabah'), 'sabah');
     expect(adhkarCollectionFor('adhkar-masa'), 'masa');
     expect(adhkarCollectionFor('adhkar-nawm'), 'sleep');
+    expect(adhkarCollectionFor('adhkar-istiqaz'), 'wake');
     expect(adhkarCollectionFor('duha'), isNull);
   });
 

@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 void main() {
-  test('a schema 1 database upgrades, keeps its awrad, gains the sleep adhkar and queues its events for sync', () async {
+  test('a schema 1 database upgrades, keeps its awrad, gains the sleep and wake adhkar and queues its events for sync', () async {
     // Build the schema 1 tables by hand, as the first release created them.
     final raw = sqlite3.openInMemory();
     raw.execute('''
@@ -23,13 +23,16 @@ void main() {
     final db = AppDatabase(NativeDatabase.opened(raw));
     final repo = AwradRepository(db);
     final list = await repo.all();
-    // The user's own wird is kept, and the sleep adhkar (schema 4) joins it, silent.
-    expect(list.map((w) => w.id), ['duha', 'adhkar-nawm']);
-    expect(list.map((w) => w.alarm), [AlarmStyle.none, AlarmStyle.none]);
-    expect(list.last.anchor, sleepAdhkar.anchor);
-    await repo.save(list.first.copyWith(alarm: AlarmStyle.call));
-    expect((await repo.all()).first.alarm, AlarmStyle.call);
-    expect(await db.customSelect('PRAGMA user_version').map((r) => r.read<int>('user_version')).getSingle(), 4);
+    // The user's own wird is kept, and the wake (schema 5) and sleep (schema 4)
+    // adhkar join it, silent.
+    expect(list.map((w) => w.id).toSet(), {'duha', 'adhkar-nawm', 'adhkar-istiqaz'});
+    expect(list.map((w) => w.alarm).toSet(), {AlarmStyle.none});
+    expect(list.firstWhere((w) => w.id == 'adhkar-nawm').anchor, sleepAdhkar.anchor);
+    expect(list.firstWhere((w) => w.id == 'adhkar-istiqaz').anchor, wakeAdhkar.anchor);
+    final duha = list.firstWhere((w) => w.id == 'duha');
+    await repo.save(duha.copyWith(alarm: AlarmStyle.call));
+    expect((await repo.all()).firstWhere((w) => w.id == 'duha').alarm, AlarmStyle.call);
+    expect(await db.customSelect('PRAGMA user_version').map((r) => r.read<int>('user_version')).getSingle(), 5);
     expect((await db.select(db.pendingUploads).get()).map((r) => r.id), ['e1']);
     await db.close();
   });

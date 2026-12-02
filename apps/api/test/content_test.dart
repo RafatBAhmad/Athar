@@ -19,7 +19,7 @@ void main() {
     }
   }
 
-  for (final (name, count) in [('masa', 22), ('sabah', 24), ('sleep', 15)]) {
+  for (final (name, count) in [('masa', 22), ('sabah', 24), ('sleep', 15), ('wake', 4)]) {
     group(name, () {
       final src = _read('content/adhkar/$name.src.json');
       final built = _read('content/adhkar/$name.json');
@@ -33,7 +33,14 @@ void main() {
 
       test('Quran items are Tanzil verbatim, with ayah numbers', () {
         String text(String id) => items.firstWhere((i) => i['id'] == '$name-$id')['text']! as String;
-        // Every collection has Ayat al-Kursi as item 02.
+        if (name == 'wake') {
+          final imran = text('04');
+          expect(imran, startsWith(quran.ayah(3, 190)));
+          expect(imran, endsWith('${quran.ayah(3, 200)} ﴿٢٠٠﴾'));
+          expect(RegExp('﴿').allMatches(imran), hasLength(11));
+          return;
+        }
+        // The other collections have Ayat al-Kursi as item 02.
         expect(text('02'), '${quran.ayah(2, 255)} ﴿٢٥٥﴾');
         if (name == 'sleep') {
           // The book's words before and after the three Quls stay around them.

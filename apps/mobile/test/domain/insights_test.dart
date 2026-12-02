@@ -32,7 +32,7 @@ void main() {
   test('rhythm shows which part of the day is kept', () {
     // Morning awrad every day, evening adhkar never.
     final r = model.build(
-        events: history(30, (_, _) => {'adhkar-sabah', 'quran-daily'}), awrad: awrad, today: today);
+        events: history(30, (_, _) => {'adhkar-istiqaz', 'adhkar-sabah', 'quran-daily'}), awrad: awrad, today: today);
     expect(r.rhythm[DayWindow.afterFajr], 1.0);
     expect(r.rhythm[DayWindow.afterAsr], 0.0);
     expect(r.hasEnoughData, isTrue);
@@ -99,7 +99,7 @@ void main() {
     final r = model.build(events: events, awrad: awrad, today: const LocalDate(2026, 4, 30));
     expect(r.ramadan, isNotNull);
     expect(r.ramadan!.ramadanRate, greaterThan(0.9));
-    expect(r.ramadan!.carried, closeTo(2 / 7, 0.05));
+    expect(r.ramadan!.carried, closeTo(2 / awrad.length, 0.05));
     expect(['qiyam', 'adhkar-sabah'], contains(r.ramadan!.keptWirdId));
   });
 

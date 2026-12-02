@@ -316,6 +316,20 @@ void main() {
     expect((await json(await call('GET', '/v1/adhkar')))['items'], isEmpty);
   });
 
+  test('a content file can bring a new collection, placed by its sort', () async {
+    final doc = {
+      'collection': 'wake',
+      'title': 'أذكار الاستيقاظ من النوم',
+      'sort': 5,
+      'items': [
+        {'id': 'wake-01', 'text': 'أ', 'repeat': 1, 'note': '', 'source': 'م'},
+      ],
+    };
+    expect(await seedCollection(db, doc), 1);
+    final cs = (await json(await call('GET', '/v1/adhkar')))['collections'] as List;
+    expect(cs.last, {'id': 'wake', 'title': 'أذكار الاستيقاظ من النوم', 'sort': 5});
+  });
+
   test('the home page and privacy policy are public', () async {
     final home = await call('GET', '/');
     expect(home.statusCode, 200);

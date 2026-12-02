@@ -86,6 +86,7 @@ String? adhkarCollectionFor(String wirdId) => const {
       'adhkar-sabah': 'sabah',
       'adhkar-masa': 'masa',
       'adhkar-nawm': 'sleep',
+      'adhkar-istiqaz': 'wake',
     }[wirdId];
 
 /// Reading a collection with a counter: each tap counts one repetition of

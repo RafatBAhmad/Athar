@@ -31,6 +31,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // Drop night prayer; keep the rest.
+    await tester.scrollUntilVisible(find.text('قيام الليل'), 100,
+        scrollable: find.ancestor(of: find.text('أذكار الصباح'), matching: find.byType(Scrollable)).first);
     await tester.tap(find.text('قيام الليل'));
     await tester.tap(find.text('التالي'));
     await tester.pumpAndSettle();
@@ -40,13 +42,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('صباح الخير، مريم'), findsOneWidget);
-    expect(find.text('0/7'), findsOneWidget);
+    expect(find.text('0/8'), findsOneWidget);
     expect(find.text('قيام الليل'), findsNothing);
     // Juz 'Amma recorded as known: 23 pages.
     expect((await app.eventTypes(tester)).where((t) => t == PageMemorized.kType), hasLength(23));
     // The starter reminders were scheduled after asking permission.
     expect(app.alarms.permissionRequests, isNotEmpty);
-    expect(app.alarms.current.map((a) => a.wird.id).toSet(), {'adhkar-sabah', 'adhkar-masa', 'adhkar-nawm'});
+    expect(app.alarms.current.map((a) => a.wird.id).toSet(), {'adhkar-sabah', 'adhkar-masa', 'adhkar-nawm', 'adhkar-istiqaz'});
     await app.dispose(tester);
   });
 
@@ -114,7 +116,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(await app.eventTypes(tester), [WirdCompleted.kType]);
-    expect(find.text('1/8'), findsOneWidget);
+    expect(find.text('1/9'), findsOneWidget);
     await app.dispose(tester);
   });
 

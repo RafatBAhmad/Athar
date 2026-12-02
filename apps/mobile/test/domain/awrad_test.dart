@@ -10,9 +10,10 @@ void main() {
           PrayerSettings(latitude: 31.7683, longitude: 35.2137))
       .compute(today, utcOffset: const Duration(hours: 3));
 
-  test('the day runs from morning adhkar to night prayer', () {
+  test('the day runs from the waking adhkar to night prayer', () {
     final s = scheduleDay(defaultAwrad, day, {'duha'});
-    expect(s.first.wird.id, 'adhkar-sabah');
+    expect(s.first.wird.id, 'adhkar-istiqaz');
+    expect(s[1].wird.id, 'adhkar-sabah');
     expect(s.last.wird.id, 'qiyam');
     expect(s.firstWhere((x) => x.wird.id == 'duha').done, isTrue);
   });
