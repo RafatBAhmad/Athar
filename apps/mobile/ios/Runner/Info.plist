@@ -17,6 +17,9 @@
 				</array>
 			</dict>
 		</array>
+		<!-- Only standard HTTPS: exempt from export compliance paperwork. -->
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>يستخدم أثر موقعك لحساب مواقيت الصلاة في مكانك. لا يغادر موقعك هاتفك.</string>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
