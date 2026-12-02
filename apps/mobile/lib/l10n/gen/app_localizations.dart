@@ -2821,6 +2821,192 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إخراج {name} من الحلقة؟'**
   String removeMemberConfirm(String name);
+
+  /// No description provided for @prayerAlarms.
+  ///
+  /// In ar, this message translates to:
+  /// **'منبّه الصلوات'**
+  String get prayerAlarms;
+
+  /// No description provided for @prayerAlarmsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار أو اتصال عند الأذان أو قبله'**
+  String get prayerAlarmsHint;
+
+  /// No description provided for @prayerAlarmsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرنّ الاتصال بملء الشاشة حتى والهاتف مقفل. الأوقات تتبع مدينتك وطريقة الحساب كل يوم.'**
+  String get prayerAlarmsBody;
+
+  /// No description provided for @prayerAlarmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاة {prayer}'**
+  String prayerAlarmTitle(String prayer);
+
+  /// No description provided for @prayerAlarmSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بقيت دقيقة على {title}} =2{بقيت دقيقتان على {title}} few{بقيت {count} دقائق على {title}} other{بقيت {count} دقيقة على {title}}}'**
+  String prayerAlarmSoon(int count, String title);
+
+  /// No description provided for @atAdhan.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند الأذان'**
+  String get atAdhan;
+
+  /// No description provided for @beforeAdhan.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{قبل الأذان بدقيقة} =2{قبل الأذان بدقيقتين} few{قبل الأذان بـ{count} دقائق} other{قبل الأذان بـ{count} دقيقة}}'**
+  String beforeAdhan(int count);
+
+  /// No description provided for @prayerAlarmsOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{منبّه لصلاة واحدة} =2{منبّه لصلاتين} few{منبّه لـ{count} صلوات} other{منبّه لـ{count} صلاة}}'**
+  String prayerAlarmsOn(int count);
+
+  /// No description provided for @manageAwrad.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الأوراد'**
+  String get manageAwrad;
+
+  /// No description provided for @manageAwradHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف ورداً، أو عدّل اسم ورد ووقته وتنبيهه، أو أخفِه.'**
+  String get manageAwradHint;
+
+  /// No description provided for @newWird.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورد جديد'**
+  String get newWird;
+
+  /// No description provided for @editWird.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الورد'**
+  String get editWird;
+
+  /// No description provided for @wirdTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الورد'**
+  String get wirdTitle;
+
+  /// No description provided for @wirdDetail.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفصيل (اختياري)'**
+  String get wirdDetail;
+
+  /// No description provided for @wirdDetailHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثل: ركعتان، أو حزب واحد'**
+  String get wirdDetailHint;
+
+  /// No description provided for @wirdPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبط بـ'**
+  String get wirdPrayer;
+
+  /// No description provided for @wirdWhen.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى'**
+  String get wirdWhen;
+
+  /// No description provided for @wirdAtTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند الوقت'**
+  String get wirdAtTime;
+
+  /// No description provided for @wirdAfterBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بعده بدقيقة} =2{بعده بدقيقتين} few{بعده بـ{count} دقائق} other{بعده بـ{count} دقيقة}}'**
+  String wirdAfterBy(int count);
+
+  /// No description provided for @wirdBeforeBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{قبله بدقيقة} =2{قبله بدقيقتين} few{قبله بـ{count} دقائق} other{قبله بـ{count} دقيقة}}'**
+  String wirdBeforeBy(int count);
+
+  /// No description provided for @prayerNextFajr.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفجر التالي (السَّحَر)'**
+  String get prayerNextFajr;
+
+  /// No description provided for @hideWird.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخفِ الورد'**
+  String get hideWird;
+
+  /// No description provided for @hiddenAwrad.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوراد المخفية'**
+  String get hiddenAwrad;
+
+  /// No description provided for @hiddenAwradHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تظهر في يومك ولا تُحسب في ثباتك، ويبقى سجلّها. المسها لإظهارها.'**
+  String get hiddenAwradHint;
+
+  /// No description provided for @showWird.
+  ///
+  /// In ar, this message translates to:
+  /// **'أظهره'**
+  String get showWird;
+
+  /// No description provided for @wirdSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ الورد'**
+  String get wirdSaved;
+
+  /// No description provided for @wirdHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُخفي الورد'**
+  String get wirdHidden;
+
+  /// No description provided for @fullScreenOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتصال لن يظهر فوق قفل الشاشة'**
+  String get fullScreenOff;
+
+  /// No description provided for @fullScreenOffBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرنّ المنبّه لكن الشاشة لا تُفتح حتى تسمح لأثر بالتنبيهات بملء الشاشة.'**
+  String get fullScreenOffBody;
+
+  /// No description provided for @fullScreenAllow.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمح الآن'**
+  String get fullScreenAllow;
+
+  /// No description provided for @ringsAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرنّ {time}'**
+  String ringsAt(String time);
 }
 
 class _AppLocalizationsDelegate

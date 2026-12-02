@@ -49,6 +49,16 @@ class FakeAlarmScheduler implements AlarmScheduler {
     return grant;
   }
 
+  /// Whether call alarms may fill the screen (Android 14 asks the user).
+  bool fullScreen = true;
+  int fullScreenSettingsOpened = 0;
+
+  @override
+  Future<bool> canRingFullScreen() async => fullScreen;
+
+  @override
+  Future<void> openFullScreenSettings() async => fullScreenSettingsOpened++;
+
   @override
   Future<void> replaceAll(List<PlannedAlarm> alarms, String Function(PlannedAlarm) bodyFor) async =>
       replaced.add(alarms);

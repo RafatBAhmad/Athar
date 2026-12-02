@@ -1825,4 +1825,155 @@ class AppLocalizationsAr extends AppLocalizations {
   String removeMemberConfirm(String name) {
     return 'إخراج $name من الحلقة؟';
   }
+
+  @override
+  String get prayerAlarms => 'منبّه الصلوات';
+
+  @override
+  String get prayerAlarmsHint => 'إشعار أو اتصال عند الأذان أو قبله';
+
+  @override
+  String get prayerAlarmsBody =>
+      'يرنّ الاتصال بملء الشاشة حتى والهاتف مقفل. الأوقات تتبع مدينتك وطريقة الحساب كل يوم.';
+
+  @override
+  String prayerAlarmTitle(String prayer) {
+    return 'صلاة $prayer';
+  }
+
+  @override
+  String prayerAlarmSoon(int count, String title) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقيت $count دقيقة على $title',
+      few: 'بقيت $count دقائق على $title',
+      two: 'بقيت دقيقتان على $title',
+      one: 'بقيت دقيقة على $title',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get atAdhan => 'عند الأذان';
+
+  @override
+  String beforeAdhan(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل الأذان بـ$count دقيقة',
+      few: 'قبل الأذان بـ$count دقائق',
+      two: 'قبل الأذان بدقيقتين',
+      one: 'قبل الأذان بدقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String prayerAlarmsOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منبّه لـ$count صلاة',
+      few: 'منبّه لـ$count صلوات',
+      two: 'منبّه لصلاتين',
+      one: 'منبّه لصلاة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get manageAwrad => 'إدارة الأوراد';
+
+  @override
+  String get manageAwradHint =>
+      'أضف ورداً، أو عدّل اسم ورد ووقته وتنبيهه، أو أخفِه.';
+
+  @override
+  String get newWird => 'ورد جديد';
+
+  @override
+  String get editWird => 'تعديل الورد';
+
+  @override
+  String get wirdTitle => 'اسم الورد';
+
+  @override
+  String get wirdDetail => 'تفصيل (اختياري)';
+
+  @override
+  String get wirdDetailHint => 'مثل: ركعتان، أو حزب واحد';
+
+  @override
+  String get wirdPrayer => 'مرتبط بـ';
+
+  @override
+  String get wirdWhen => 'متى';
+
+  @override
+  String get wirdAtTime => 'عند الوقت';
+
+  @override
+  String wirdAfterBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بعده بـ$count دقيقة',
+      few: 'بعده بـ$count دقائق',
+      two: 'بعده بدقيقتين',
+      one: 'بعده بدقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wirdBeforeBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبله بـ$count دقيقة',
+      few: 'قبله بـ$count دقائق',
+      two: 'قبله بدقيقتين',
+      one: 'قبله بدقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prayerNextFajr => 'الفجر التالي (السَّحَر)';
+
+  @override
+  String get hideWird => 'أخفِ الورد';
+
+  @override
+  String get hiddenAwrad => 'الأوراد المخفية';
+
+  @override
+  String get hiddenAwradHint =>
+      'لا تظهر في يومك ولا تُحسب في ثباتك، ويبقى سجلّها. المسها لإظهارها.';
+
+  @override
+  String get showWird => 'أظهره';
+
+  @override
+  String get wirdSaved => 'حُفظ الورد';
+
+  @override
+  String get wirdHidden => 'أُخفي الورد';
+
+  @override
+  String get fullScreenOff => 'الاتصال لن يظهر فوق قفل الشاشة';
+
+  @override
+  String get fullScreenOffBody =>
+      'يرنّ المنبّه لكن الشاشة لا تُفتح حتى تسمح لأثر بالتنبيهات بملء الشاشة.';
+
+  @override
+  String get fullScreenAllow => 'اسمح الآن';
+
+  @override
+  String ringsAt(String time) {
+    return 'يرنّ $time';
+  }
 }

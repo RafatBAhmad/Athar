@@ -70,4 +70,23 @@ void main() {
     final all = planAlarms(awrad: [...awrad, ...extra], days: days, now: noon);
     expect(all.map((a) => a.id).toSet(), hasLength(all.length));
   });
+
+  test('prayer alarms ring at the adhan or the chosen minutes before, only when on', () {
+    final alarms = parsePrayerAlarms(['fajr:call:15', 'maghrib:notification:0', 'isha:none:5', 'nonsense', 'dhuhr:call:999']);
+    expect(alarms[PrayerName.fajr], const PrayerAlarm(PrayerName.fajr, style: AlarmStyle.call, minutesBefore: 15));
+    expect(alarms[PrayerName.dhuhr]!.style, AlarmStyle.none); // out of range is ignored
+    expect(parsePrayerAlarms([for (final a in alarms.values) a.encode()]), alarms);
+
+    final awrad = prayerAlarmAwrad(alarms.values, (p) => 'صلاة ${p.name}');
+    expect(awrad.map((w) => w.id), ['prayer-alarm-fajr', 'prayer-alarm-maghrib']);
+    expect(awrad.every((w) => isPrayerAlarm(w.id) && !isAfterPrayerReminder(w.id)), isTrue);
+
+    // Early morning: tomorrow's Fajr alarm rings a quarter hour before its adhan.
+    final plan = planAlarms(awrad: awrad, days: days, now: DateTime(2026, 11, 2, 12));
+    final fajr = plan.firstWhere((a) => a.wird.id == 'prayer-alarm-fajr');
+    expect(fajr.day, today.addDays(1));
+    expect(fajr.at, days[1][PrayerName.fajr].subtract(const Duration(minutes: 15)));
+    expect(fajr.style, AlarmStyle.call);
+    expect(plan.firstWhere((a) => a.wird.id == 'prayer-alarm-maghrib').at, days.first[PrayerName.maghrib]);
+  });
 }

@@ -18,8 +18,7 @@ void main() {
     await tester.pumpAndSettle();
     await openSettings(tester);
     expect(find.textContaining('لم تحفظ نسخة بعد'), findsOneWidget);
-    await tester.tap(find.text('احفظ نسخة احتياطية'));
-    await tester.pumpAndSettle();
+    await tester.tapInList(find.text('احفظ نسخة احتياطية'));
     expect(app.files.saved.single.$1, 'athar-backup-2026-11-02.json');
     expect(find.text('آخر نسخة: اليوم'), findsOneWidget);
     final file = app.files.saved.single.$2;
@@ -44,8 +43,7 @@ void main() {
     final app = await pumpAthar(tester, now: now);
     await openSettings(tester);
     app.files.toPick = '{"hello": "world"}';
-    await tester.tap(find.text('استعد من نسخة'));
-    await tester.pumpAndSettle();
+    await tester.tapInList(find.text('استعد من نسخة'));
     expect(find.text('هذا الملف ليس نسخة احتياطية من أثر، أو أنه تالف'), findsOneWidget);
     expect(await app.eventTypes(tester), isEmpty);
     await app.dispose(tester);

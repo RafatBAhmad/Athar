@@ -8,6 +8,8 @@ import '../features/settings/reading_settings_screen.dart';
 import '../features/tasbih/tasbih_screen.dart';
 import '../features/admin/admin_adhkar_screens.dart';
 import '../features/alarms/incoming_call_screen.dart';
+import '../features/alarms/prayer_alarms_screen.dart';
+import '../features/awrad/awrad_screen.dart';
 import '../features/books/benefit_review_screen.dart';
 import '../features/books/books_screen.dart';
 import '../features/books/circles_screen.dart';
@@ -74,6 +76,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/tasbih', builder: (_, _) => const TasbihScreen()),
       GoRoute(path: '/hijri', builder: (_, _) => const HijriCalendarScreen()),
       GoRoute(path: '/settings/reading', builder: (_, _) => const ReadingSettingsScreen()),
+      GoRoute(path: '/settings/prayer-alarms', builder: (_, _) => const PrayerAlarmsScreen()),
+      GoRoute(path: '/awrad', builder: (_, _) => const AwradScreen()),
       GoRoute(
         path: '/adhkar/:collection',
         builder: (_, state) => AdhkarReaderScreen(

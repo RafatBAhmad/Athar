@@ -12,6 +12,7 @@ import '../data/repositories/awrad_repository.dart';
 import '../data/repositories/event_store.dart';
 import '../data/repositories/places.dart';
 import '../data/repositories/settings_repository.dart';
+import '../domain/alarms/alarm_plan.dart';
 import '../domain/awrad/wird.dart';
 import '../domain/events/act_event.dart';
 import '../domain/memorization/page_memory.dart';
@@ -234,6 +235,20 @@ class HijriOffsetNotifier extends Notifier<int> {
 }
 
 final hijriOffsetProvider = NotifierProvider<HijriOffsetNotifier, int>(HijriOffsetNotifier.new);
+
+/// The alarm set for each of the five prayers.
+class PrayerAlarmsNotifier extends Notifier<Map<PrayerName, PrayerAlarm>> {
+  @override
+  Map<PrayerName, PrayerAlarm> build() => parsePrayerAlarms(ref.watch(settingsRepositoryProvider).prayerAlarms);
+
+  Future<void> set(PrayerAlarm a) async {
+    state = {...state, a.prayer: a};
+    await ref.read(settingsRepositoryProvider).setPrayerAlarms([for (final x in state.values) x.encode()]);
+  }
+}
+
+final prayerAlarmsProvider =
+    NotifierProvider<PrayerAlarmsNotifier, Map<PrayerName, PrayerAlarm>>(PrayerAlarmsNotifier.new);
 
 /// Whether a reminder for the adhkar comes after each prayer.
 class AfterPrayerReminderNotifier extends Notifier<bool> {

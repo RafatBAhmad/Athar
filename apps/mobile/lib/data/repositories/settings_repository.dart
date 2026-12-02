@@ -126,6 +126,12 @@ class SettingsRepository {
   int get hijriOffset => _prefs.getInt(_kHijriOffset) ?? 0;
   Future<void> setHijriOffset(int days) => _prefs.setInt(_kHijriOffset, days.clamp(-2, 2));
 
+  static const _kPrayerAlarms = 'prayer.alarms';
+
+  /// Alarms for the prayers themselves, as `prayer:style:minutesBefore`.
+  List<String> get prayerAlarms => _prefs.getStringList(_kPrayerAlarms) ?? const [];
+  Future<void> setPrayerAlarms(List<String> alarms) => _prefs.setStringList(_kPrayerAlarms, alarms);
+
   static const _kAfterPrayer = 'prayer.afterReminder';
 
   /// Whether a reminder to read the adhkar comes after each prayer.
@@ -148,7 +154,7 @@ class SettingsRepository {
   static const _backupInts = {_kMemoDir, _kMemoPerDay, _kHijriOffset};
   static const _backupStrings = {_kPlace, _kMethod, _kMadhab, _kName, _kTheme, _kReadSpacing};
   static const _backupBools = {_kGps, _kReadTashkeel, _kAfterPrayer};
-  static const _backupStringLists = {_kFavorites, _kCircleLinks};
+  static const _backupStringLists = {_kFavorites, _kCircleLinks, _kPrayerAlarms};
 
   Map<String, Object> exportForBackup() => {
         for (final k in {..._backupDoubles, ..._backupInts, ..._backupStrings, ..._backupBools, ..._backupStringLists})

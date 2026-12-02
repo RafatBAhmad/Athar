@@ -1781,4 +1781,146 @@ class AppLocalizationsEn extends AppLocalizations {
   String removeMemberConfirm(String name) {
     return 'Remove $name from the circle?';
   }
+
+  @override
+  String get prayerAlarms => 'Prayer alarms';
+
+  @override
+  String get prayerAlarmsHint =>
+      'A notification or a call at the adhan or before it';
+
+  @override
+  String get prayerAlarmsBody =>
+      'A call rings full screen even when the phone is locked. Times follow your city and calculation method every day.';
+
+  @override
+  String prayerAlarmTitle(String prayer) {
+    return '$prayer prayer';
+  }
+
+  @override
+  String prayerAlarmSoon(int count, String title) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes to $title',
+      one: '1 minute to $title',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get atAdhan => 'At the adhan';
+
+  @override
+  String beforeAdhan(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes before',
+      one: '1 minute before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String prayerAlarmsOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prayer alarms',
+      one: '1 prayer alarm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get manageAwrad => 'Manage awrad';
+
+  @override
+  String get manageAwradHint =>
+      'Add a wird, or change one\'s name, time and reminder, or hide it.';
+
+  @override
+  String get newWird => 'New wird';
+
+  @override
+  String get editWird => 'Edit wird';
+
+  @override
+  String get wirdTitle => 'Wird name';
+
+  @override
+  String get wirdDetail => 'Detail (optional)';
+
+  @override
+  String get wirdDetailHint => 'For example: two rakahs, or one hizb';
+
+  @override
+  String get wirdPrayer => 'Tied to';
+
+  @override
+  String get wirdWhen => 'When';
+
+  @override
+  String get wirdAtTime => 'At the time';
+
+  @override
+  String wirdAfterBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes after',
+      one: '1 minute after',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wirdBeforeBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes before',
+      one: '1 minute before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prayerNextFajr => 'Next Fajr (suhoor)';
+
+  @override
+  String get hideWird => 'Hide the wird';
+
+  @override
+  String get hiddenAwrad => 'Hidden awrad';
+
+  @override
+  String get hiddenAwradHint =>
+      'They are not in your day or your score; their history stays. Tap one to bring it back.';
+
+  @override
+  String get showWird => 'Show it';
+
+  @override
+  String get wirdSaved => 'Wird saved';
+
+  @override
+  String get wirdHidden => 'Wird hidden';
+
+  @override
+  String get fullScreenOff => 'Calls will not show over the lock screen';
+
+  @override
+  String get fullScreenOffBody =>
+      'The alarm rings, but the screen stays dark until you allow Athar full-screen alerts.';
+
+  @override
+  String get fullScreenAllow => 'Allow now';
+
+  @override
+  String ringsAt(String time) {
+    return 'Rings at $time';
+  }
 }

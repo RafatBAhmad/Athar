@@ -16,6 +16,10 @@ class AwradRepository {
     return q.watch().map((rows) => rows.map(_fromRow).toList());
   }
 
+  /// Every wird, hidden ones too, for managing them.
+  Stream<List<Wird>> watchAll() =>
+      (_db.select(_db.awrad)..orderBy([(w) => OrderingTerm.asc(w.sortOrder)])).watch().map((rows) => rows.map(_fromRow).toList());
+
   /// Adds [defaultAwrad] when the table is empty. Safe to call every launch.
   Future<void> seedIfEmpty() async {
     final count = await _db.awrad.count().getSingle();

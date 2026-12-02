@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../domain/awrad/wird.dart';
 import '../../domain/hijri/hijri.dart';
 import '../../domain/prayer/prayer_times.dart';
 import '../../domain/shared/local_date.dart';
@@ -89,6 +90,18 @@ class SettingsScreen extends ConsumerWidget {
                   (m) => m == AsrMadhab.hanafi ? l.madhabHanafi : l.madhabShafi, settings.madhab);
               if (m != null) await notifier.setMadhab(m);
             },
+          ),
+          ListTile(
+            leading: const Icon(Icons.alarm_rounded),
+            title: Text(l.prayerAlarms),
+            subtitle: Text(
+              switch (ref.watch(prayerAlarmsProvider).values.where((a) => a.style != AlarmStyle.none).length) {
+                0 => l.prayerAlarmsHint,
+                final n => l.prayerAlarmsOn(n),
+              },
+              style: AppText.muted(13),
+            ),
+            onTap: () => context.push('/settings/prayer-alarms'),
           ),
           SwitchListTile(
             secondary: const Icon(Icons.notifications_active_outlined),

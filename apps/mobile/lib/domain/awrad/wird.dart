@@ -128,6 +128,9 @@ const defaultAwrad = <Wird>[
       order: 8),
 ];
 
+/// Where a new wird goes in the list: after every other.
+int nextWirdOrder(Iterable<Wird> awrad) => awrad.isEmpty ? 0 : awrad.map((w) => w.order).reduce((a, b) => a > b ? a : b) + 1;
+
 /// A wird placed on today's timeline.
 class ScheduledWird {
   const ScheduledWird({required this.wird, required this.at, required this.done});

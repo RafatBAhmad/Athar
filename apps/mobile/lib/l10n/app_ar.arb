@@ -1038,5 +1038,88 @@
         "type": "String"
       }
     }
+  },
+  "prayerAlarms": "منبّه الصلوات",
+  "prayerAlarmsHint": "إشعار أو اتصال عند الأذان أو قبله",
+  "prayerAlarmsBody": "يرنّ الاتصال بملء الشاشة حتى والهاتف مقفل. الأوقات تتبع مدينتك وطريقة الحساب كل يوم.",
+  "prayerAlarmTitle": "صلاة {prayer}",
+  "@prayerAlarmTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAlarmSoon": "{count, plural, =1{بقيت دقيقة على {title}} =2{بقيت دقيقتان على {title}} few{بقيت {count} دقائق على {title}} other{بقيت {count} دقيقة على {title}}}",
+  "@prayerAlarmSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "atAdhan": "عند الأذان",
+  "beforeAdhan": "{count, plural, =1{قبل الأذان بدقيقة} =2{قبل الأذان بدقيقتين} few{قبل الأذان بـ{count} دقائق} other{قبل الأذان بـ{count} دقيقة}}",
+  "@beforeAdhan": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerAlarmsOn": "{count, plural, =1{منبّه لصلاة واحدة} =2{منبّه لصلاتين} few{منبّه لـ{count} صلوات} other{منبّه لـ{count} صلاة}}",
+  "@prayerAlarmsOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageAwrad": "إدارة الأوراد",
+  "manageAwradHint": "أضف ورداً، أو عدّل اسم ورد ووقته وتنبيهه، أو أخفِه.",
+  "newWird": "ورد جديد",
+  "editWird": "تعديل الورد",
+  "wirdTitle": "اسم الورد",
+  "wirdDetail": "تفصيل (اختياري)",
+  "wirdDetailHint": "مثل: ركعتان، أو حزب واحد",
+  "wirdPrayer": "مرتبط بـ",
+  "wirdWhen": "متى",
+  "wirdAtTime": "عند الوقت",
+  "wirdAfterBy": "{count, plural, =1{بعده بدقيقة} =2{بعده بدقيقتين} few{بعده بـ{count} دقائق} other{بعده بـ{count} دقيقة}}",
+  "@wirdAfterBy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wirdBeforeBy": "{count, plural, =1{قبله بدقيقة} =2{قبله بدقيقتين} few{قبله بـ{count} دقائق} other{قبله بـ{count} دقيقة}}",
+  "@wirdBeforeBy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerNextFajr": "الفجر التالي (السَّحَر)",
+  "hideWird": "أخفِ الورد",
+  "hiddenAwrad": "الأوراد المخفية",
+  "hiddenAwradHint": "لا تظهر في يومك ولا تُحسب في ثباتك، ويبقى سجلّها. المسها لإظهارها.",
+  "showWird": "أظهره",
+  "wirdSaved": "حُفظ الورد",
+  "wirdHidden": "أُخفي الورد",
+  "fullScreenOff": "الاتصال لن يظهر فوق قفل الشاشة",
+  "fullScreenOffBody": "يرنّ المنبّه لكن الشاشة لا تُفتح حتى تسمح لأثر بالتنبيهات بملء الشاشة.",
+  "fullScreenAllow": "اسمح الآن",
+  "ringsAt": "يرنّ {time}",
+  "@ringsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

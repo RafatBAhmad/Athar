@@ -3,13 +3,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/alarms/alarm_service.dart';
+import '../../domain/alarms/alarm_plan.dart';
 import '../../domain/awrad/wird.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../today/today_screen.dart';
 import 'alarm_providers.dart';
+
+/// A ringing call looks the same in either theme: the night palette.
+const _night = Palette.dark;
 
 /// Shown when a call-style alarm opens the app: answer to go to the wird,
 /// or put it off for ten minutes.
@@ -39,7 +42,7 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> with Si
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final wird = ref.watch(awradProvider).value?.where((w) => w.id == widget.wirdId).firstOrNull;
+    final wird = ref.watch(alarmAwradProvider)?.where((w) => w.id == widget.wirdId).firstOrNull;
     final title = wird?.title ?? '';
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
@@ -48,19 +51,19 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> with Si
           gradient: RadialGradient(
             center: Alignment(0, -0.55),
             radius: 1.1,
-            colors: [Color(0xFF2D3A6E), AppColors.night],
+            colors: [const Color(0xFF2D3A6E), _night.night],
           ),
         ),
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 48, 24, 40),
             child: Column(children: [
-              Text(l.callKicker, style: AppText.muted(13)),
+              Text(l.callKicker, style: AppText.body(13, color: _night.muted)),
               const SizedBox(height: 8),
-              Text(title, textAlign: TextAlign.center, style: AppText.display(32)),
+              Text(title, textAlign: TextAlign.center, style: AppText.display(32, color: _night.text)),
               if (wird != null) ...[
                 const SizedBox(height: 4),
-                Text(slotLabel(l, wird.anchor), style: AppText.body(15, color: AppColors.dawn)),
+                Text(slotLabel(l, wird.anchor), style: AppText.body(15, color: _night.dawn)),
               ],
               const Spacer(),
               SizedBox(
@@ -103,7 +106,7 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> with Si
                   label: l.callAnswer,
                   onTap: () {
                     ref.read(alarmSchedulerProvider).dismissShown();
-                    context.go('/wird/${widget.wirdId}');
+                    context.go(isPrayerAlarm(widget.wirdId) ? '/today' : '/wird/${widget.wirdId}');
                   },
                 ),
               ]),
@@ -139,7 +142,7 @@ class _RoundButton extends StatelessWidget {
                 child: SizedBox(width: 72, height: 72, child: Icon(icon, color: Colors.white, size: 32)),
               ),
               const SizedBox(height: 8),
-              Text(label, style: AppText.body(14)),
+              Text(label, style: AppText.body(14, color: _night.text)),
             ]),
           ),
         ),
@@ -161,7 +164,7 @@ class _RipplePainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2
-          ..color = AppColors.dawn.withValues(alpha: 0.5 * (1 - p)),
+          ..color = _night.dawn.withValues(alpha: 0.5 * (1 - p)),
       );
     }
   }

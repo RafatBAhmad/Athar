@@ -122,6 +122,8 @@ A small Dart server on Railway with PostgreSQL. Accounts are optional; the app w
 - Hiding diacritics is display only, and never touches text in the Uthmani Quran script (`hasQuranScript`), so Quran items always show as Tanzil wrote them.
 - Reading circles live on the server, not in the event log: a circle, its members' chosen names and pages read. A circle is linked to a book on this phone (`circles.links` in settings); whenever that book's pages read change, the app sends the new count. Members never see each other's email or any other data.
 - When memorizing a new page, the user may count repetitions; the count is kept per page until the page is recorded and then travels in `page.memorized` as `repetitions`.
+- Prayer alarms (settings `prayer.alarms`, one per prayer: off, notification or call, at the adhan or up to an hour before) are planned like the after-prayer reminders, as `prayer-alarm-*` awrad only the alarm plan sees; answering one leads to Today. On Android 14 a call needs the user's permission to fill the screen: a native `athar/alarms` channel checks it, and Today and the prayer alarms screen warn and link to the setting.
+- Awrad are added, edited and hidden from the manage screen (`/awrad`) or by long-pressing one on Today. Hidden awrad keep their history and leave the day and the score.
 - The optional after-prayer reminders are planned as five extra awrad (`after-prayer-*`) that only the alarm plan sees; opening one leads to `/adhkar/prayer`.
 
 ### Sync

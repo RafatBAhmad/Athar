@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -57,6 +58,13 @@ abstract interface class AlarmScheduler {
 
   /// Asks for what [style] needs. Returns false if the user refused.
   Future<bool> requestPermissions(AlarmStyle style);
+
+  /// Whether a call-style alarm can fill the screen over the lock screen.
+  /// Android 14 turns this off unless the user allows it.
+  Future<bool> canRingFullScreen();
+
+  /// Opens the system page where the user allows full-screen alarms.
+  Future<void> openFullScreenSettings();
 
   /// Replaces every scheduled reminder with [alarms] (snoozes are kept).
   Future<void> replaceAll(List<PlannedAlarm> alarms, String Function(PlannedAlarm) bodyFor);
@@ -134,6 +142,28 @@ class LocalNotificationsScheduler implements AlarmScheduler {
         onResponse(p, AlarmAction.answered);
       default:
         onResponse(p, AlarmAction.opened);
+    }
+  }
+
+  static const _native = MethodChannel('athar/alarms');
+
+  @override
+  Future<bool> canRingFullScreen() async {
+    if (_android == null) return true;
+    try {
+      return await _native.invokeMethod<bool>('canRingFullScreen') ?? true;
+    } on PlatformException {
+      return true;
+    }
+  }
+
+  @override
+  Future<void> openFullScreenSettings() async {
+    if (_android == null) return;
+    try {
+      await _native.invokeMethod<void>('openFullScreenSettings');
+    } on PlatformException {
+      await _android!.requestFullScreenIntentPermission();
     }
   }
 

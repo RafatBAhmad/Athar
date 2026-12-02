@@ -78,3 +78,63 @@ List<Wird> afterPrayerReminders(String title) => [
     ];
 
 bool isAfterPrayerReminder(String wirdId) => wirdId.startsWith(_afterPrayerPrefix);
+
+/// The five prayers an alarm can be set for.
+const alarmPrayers = [PrayerName.fajr, PrayerName.dhuhr, PrayerName.asr, PrayerName.maghrib, PrayerName.isha];
+
+/// Minutes before the adhan the user may choose; 0 rings at the adhan.
+const prayerAlarmLeads = [0, 5, 10, 15, 20, 30, 45, 60];
+
+/// An alarm for a prayer itself, at its time or some minutes before.
+class PrayerAlarm {
+  const PrayerAlarm(this.prayer, {this.style = AlarmStyle.none, this.minutesBefore = 0});
+  final PrayerName prayer;
+  final AlarmStyle style;
+  final int minutesBefore;
+
+  PrayerAlarm copyWith({AlarmStyle? style, int? minutesBefore}) =>
+      PrayerAlarm(prayer, style: style ?? this.style, minutesBefore: minutesBefore ?? this.minutesBefore);
+
+  /// Stored as `prayer:style:minutes`.
+  String encode() => '${prayer.name}:${style.name}:$minutesBefore';
+
+  @override
+  bool operator ==(Object other) =>
+      other is PrayerAlarm && other.prayer == prayer && other.style == style && other.minutesBefore == minutesBefore;
+  @override
+  int get hashCode => Object.hash(prayer, style, minutesBefore);
+}
+
+/// One alarm per prayer, off unless stored otherwise. Bad entries are skipped.
+Map<PrayerName, PrayerAlarm> parsePrayerAlarms(List<String> raw) {
+  final out = {for (final p in alarmPrayers) p: PrayerAlarm(p)};
+  for (final s in raw) {
+    final parts = s.split(':');
+    if (parts.length != 3) continue;
+    final p = PrayerName.values.asNameMap()[parts[0]];
+    final style = AlarmStyle.values.asNameMap()[parts[1]];
+    final minutes = int.tryParse(parts[2]);
+    if (p == null || !alarmPrayers.contains(p) || style == null || minutes == null || minutes < 0 || minutes > 120) continue;
+    out[p] = PrayerAlarm(p, style: style, minutesBefore: minutes);
+  }
+  return out;
+}
+
+const _prayerAlarmPrefix = 'prayer-alarm-';
+
+/// The prayer alarms that are on, shaped as awrad so the plan schedules
+/// them. [title] names the prayer ("صلاة الفجر").
+List<Wird> prayerAlarmAwrad(Iterable<PrayerAlarm> alarms, String Function(PrayerName) title) => [
+      for (final a in alarms)
+        if (a.style != AlarmStyle.none)
+          Wird(
+            id: '$_prayerAlarmPrefix${a.prayer.name}',
+            title: title(a.prayer),
+            anchor: PrayerAnchor(a.prayer, -a.minutesBefore),
+            kind: WirdKind.custom,
+            alarm: a.style,
+            order: 101,
+          ),
+    ];
+
+bool isPrayerAlarm(String wirdId) => wirdId.startsWith(_prayerAlarmPrefix);

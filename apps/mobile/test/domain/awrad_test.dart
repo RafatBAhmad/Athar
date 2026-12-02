@@ -43,4 +43,9 @@ void main() {
     expect(done[today], {'qiyam'});
     expect(done[today.addDays(-1)], {'duha'});
   });
+
+  test('a new wird goes after every other', () {
+    expect(nextWirdOrder(defaultAwrad), defaultAwrad.map((w) => w.order).reduce((a, b) => a > b ? a : b) + 1);
+    expect(nextWirdOrder(const []), 0);
+  });
 }

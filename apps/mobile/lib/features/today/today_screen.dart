@@ -14,6 +14,8 @@ import '../../domain/prayer/prayer_times.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../account/account_providers.dart';
 import '../alarms/alarm_sheet.dart';
+import '../alarms/full_screen_warning.dart';
+import '../awrad/awrad_screen.dart';
 import '../hijri/hijri_labels.dart';
 import 'today_state.dart';
 
@@ -89,6 +91,7 @@ class _TodayBody extends ConsumerWidget {
         const SizedBox(height: 12),
         const _QuickAccess(),
         const SizedBox(height: 12),
+        const FullScreenWarning(),
         _ConsistencyCard(state: state),
         const SizedBox(height: 12),
         _PlanCard(state: state),
@@ -484,7 +487,18 @@ class _AwradCard extends ConsumerWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: rows,
+        children: [
+          ...rows,
+          const SizedBox(height: 4),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              icon: const Icon(Icons.tune_rounded, size: 18),
+              label: Text(l.manageAwrad),
+              onPressed: () => context.push('/awrad'),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -532,6 +546,7 @@ class _WirdTile extends ConsumerWidget {
         onTap: readable
             ? () => context.push('/adhkar/$collection?wird=${item.wird.id}')
             : toggle,
+        onLongPress: () => showWirdEditor(context, wird: item.wird),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
           child: Row(
