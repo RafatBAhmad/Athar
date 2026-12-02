@@ -1,6 +1,6 @@
 # Athar: working notes
 
-- Mobile app lives in `apps/mobile` (Flutter 3.47, Dart 3.13). Package id `com.athar.app`.
+- Mobile app lives in `apps/mobile` (Flutter 3.47, Dart 3.13). Package id `com.daad.athar`.
 - Read `docs/ARCHITECTURE.md` before changing data flow. The event log is append-only: never update or delete events; write a compensating event.
 - `lib/domain` is pure Dart (no Flutter imports, no I/O). Every rule there gets a unit test in `test/domain`.
 - Events carry the **worship day** (Fajr to next Fajr) as `localDate`, not the calendar day.

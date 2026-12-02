@@ -53,6 +53,12 @@ const migrations = <String>[
     ('prayer', 'أذكار بعد الصلاة', 3),
     ('sleep', 'أذكار النوم', 4);
   ''',
+  // 2: Sign in with Apple. An account may have Google, Apple or both.
+  '''
+  ALTER TABLE users ALTER COLUMN google_sub DROP NOT NULL;
+  ALTER TABLE users ADD COLUMN apple_sub TEXT UNIQUE;
+  CREATE INDEX users_email ON users (lower(email));
+  ''',
 ];
 
 /// A pool of connections that replaces broken ones, so a database restart

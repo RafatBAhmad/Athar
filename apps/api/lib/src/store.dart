@@ -1,5 +1,7 @@
 import 'package:postgres/postgres.dart';
 
+import 'identity.dart';
+
 class User {
   const User({required this.id, required this.email, required this.name});
   final int id;
@@ -18,16 +20,36 @@ class Store {
   Store(this.db);
   final Pool<void> db;
 
-  Future<User> upsertGoogleUser({required String sub, required String email, required String name}) async {
-    final r = await db.execute(
-      Sql.named('''
-        INSERT INTO users (google_sub, email, name) VALUES (@sub, @email, @name)
-        ON CONFLICT (google_sub) DO UPDATE SET email = @email, name = @name, last_seen_at = now()
-        RETURNING id, email, name'''),
-      parameters: {'sub': sub, 'email': email, 'name': name},
-    );
-    return _user(r.single);
-  }
+  /// The account for [who], creating it on first sign-in. A verified email
+  /// already used with the other provider joins that account, so the same
+  /// person on an iPhone and an Android phone sees the same progress.
+  Future<User> signIn(Identity who) => db.runTx((tx) async {
+        final column = who.provider == 'apple' ? 'apple_sub' : 'google_sub';
+        final params = {'sub': who.sub, 'email': who.email, 'name': who.name};
+        // The name is kept when a provider sends none (Apple sends it once).
+        const keepName = "name = CASE WHEN @name = '' THEN users.name ELSE @name END";
+
+        var r = await tx.execute(
+          Sql.named('UPDATE users SET email = CASE WHEN @email = \'\' THEN email ELSE @email END, $keepName, '
+              'last_seen_at = now() WHERE $column = @sub RETURNING id, email, name'),
+          parameters: params,
+        );
+        if (r.isEmpty && who.linkable) {
+          r = await tx.execute(
+            Sql.named('UPDATE users SET $column = @sub, $keepName, last_seen_at = now() '
+                'WHERE id = (SELECT id FROM users WHERE lower(email) = @email AND $column IS NULL ORDER BY id LIMIT 1) '
+                'RETURNING id, email, name'),
+            parameters: params,
+          );
+        }
+        if (r.isEmpty) {
+          r = await tx.execute(
+            Sql.named('INSERT INTO users ($column, email, name) VALUES (@sub, @email, @name) RETURNING id, email, name'),
+            parameters: params,
+          );
+        }
+        return _user(r.single);
+      });
 
   Future<User?> userById(int id) async {
     final r = await db.execute(Sql.named('SELECT id, email, name FROM users WHERE id = @id'), parameters: {'id': id});

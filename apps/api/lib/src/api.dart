@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
-import 'google_auth.dart';
+import 'identity.dart';
 import 'pages.dart';
 import 'sessions.dart';
 import 'store.dart';
@@ -13,12 +13,14 @@ class Api {
   Api({
     required this.store,
     required this.google,
+    required this.apple,
     required this.sessions,
     required this.adminEmails,
     this.contactEmail = '',
   });
   final Store store;
-  final GoogleTokenVerifier google;
+  final TokenVerifier google;
+  final TokenVerifier apple;
   final Sessions sessions;
   final Set<String> adminEmails;
 
@@ -37,7 +39,8 @@ class Api {
       ..get('/health', (Request _) => Response.ok('ok'))
       ..get('/', (Request _) => _html(homePage()))
       ..get('/privacy', (Request _) => _html(privacyPage(contactEmail: contactEmail, updated: privacyUpdated)))
-      ..post('/v1/auth/google', _signIn)
+      ..post('/v1/auth/google', (Request req) => _signIn(req, google, 'idToken'))
+      ..post('/v1/auth/apple', (Request req) => _signIn(req, apple, 'identityToken'))
       ..get('/v1/me', (Request req) => _withUser(req, (u) async => _json(_userJson(u))))
       ..get('/v1/adhkar', _adhkar)
       ..put('/v1/admin/adhkar/collections/<id>', (Request req, String id) => _admin(req, (u, body) async {
@@ -61,17 +64,29 @@ class Api {
     return const Pipeline().addMiddleware(_errors).addHandler(r.call);
   }
 
-  Future<Response> _signIn(Request req) async {
+  /// Exchanges a provider's token for our session. Apple also sends the
+  /// raw nonce, and on first sign-in the name the user shared.
+  Future<Response> _signIn(Request req, TokenVerifier verifier, String field) async {
     final body = await _body(req);
-    final token = body['idToken'];
-    if (token is! String) return _error(400, 'idToken is required');
-    final GoogleIdentity who;
+    final token = body[field];
+    if (token is! String) return _error(400, '$field is required');
+    Identity who;
     try {
-      who = await google.verify(token);
+      who = await verifier.verify(token, rawNonce: body['nonce'] as String?);
     } on AuthException catch (e) {
       return _error(401, e.reason);
     }
-    final user = await store.upsertGoogleUser(sub: who.sub, email: who.email, name: who.name);
+    final name = body['name'];
+    if (who.name.isEmpty && name is String && name.trim().isNotEmpty) {
+      who = Identity(
+        provider: who.provider,
+        sub: who.sub,
+        email: who.email,
+        emailVerified: who.emailVerified,
+        name: name.trim().length > 100 ? name.trim().substring(0, 100) : name.trim(),
+      );
+    }
+    final user = await store.signIn(who);
     return _json({'token': sessions.issue(user.id), 'user': _userJson(user)});
   }
 

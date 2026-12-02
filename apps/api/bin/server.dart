@@ -10,7 +10,8 @@ Future<void> main() async {
   await migrate(db);
   final api = Api(
     store: Store(db),
-    google: GoogleTokenVerifier(clientIds: config.googleClientIds, keys: googleKeys()),
+    google: TokenVerifier.google(clientIds: config.googleClientIds, keys: jwksKeys(googleKeys)),
+    apple: TokenVerifier.apple(clientIds: config.appleClientIds, keys: jwksKeys(appleKeys)),
     sessions: Sessions(config.sessionSecret),
     adminEmails: config.adminEmails,
     contactEmail: config.contactEmail,

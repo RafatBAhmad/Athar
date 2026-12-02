@@ -6,6 +6,7 @@ class Config {
     required this.databaseUrl,
     required this.sessionSecret,
     required this.googleClientIds,
+    this.appleClientIds = const {},
     required this.adminEmails,
     this.contactEmail = '',
     this.port = 8080,
@@ -20,6 +21,10 @@ class Config {
   /// OAuth client ids whose Google ID tokens are accepted (the web client
   /// the app asks tokens for, and the iOS client).
   final Set<String> googleClientIds;
+
+  /// Bundle ids whose Apple identity tokens are accepted. Empty disables
+  /// Sign in with Apple.
+  final Set<String> appleClientIds;
 
   /// Accounts that may edit shared content. Lower-case.
   final Set<String> adminEmails;
@@ -45,6 +50,7 @@ class Config {
       databaseUrl: need('DATABASE_URL'),
       sessionSecret: secret,
       googleClientIds: {for (final s in need('GOOGLE_CLIENT_IDS').split(',')) if (s.trim().isNotEmpty) s.trim()},
+      appleClientIds: {for (final s in (e['APPLE_CLIENT_IDS'] ?? '').split(',')) if (s.trim().isNotEmpty) s.trim()},
       adminEmails: list('ADMIN_EMAILS'),
       contactEmail: (e['CONTACT_EMAIL'] ?? '').trim(),
       port: int.tryParse(e['PORT'] ?? '') ?? 8080,

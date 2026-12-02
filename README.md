@@ -11,7 +11,7 @@ A Muslim life companion: prayer‑anchored daily devotions (awrad), Quran memori
 ```
 athar/
 ├── apps/
-│   ├── mobile/          Flutter app (Android + iOS), package id com.athar.app
+│   ├── mobile/          Flutter app (Android + iOS), package id com.daad.athar
 │   └── api/             Dart server on Railway: Google sign-in, shared adhkar content
 ├── packages/
 │   └── quran-data/      Verified Quran text (Tanzil Uthmani 1.1) and mushaf metadata

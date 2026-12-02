@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:athar_api/athar_api.dart';
+import 'package:crypto/crypto.dart';
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 import 'package:postgres/postgres.dart';
 import 'package:shelf/shelf.dart';
@@ -11,6 +12,7 @@ import 'package:test/test.dart';
 late RSAPrivateKey googlePrivate;
 late JWTKey googlePublic;
 const clientId = 'web-client.apps.googleusercontent.com';
+const bundleId = 'com.daad.athar';
 const admin = 'rafat.b.ahmad@gmail.com';
 
 String googleToken({
@@ -26,6 +28,25 @@ String googleToken({
       issuer: 'https://accounts.google.com',
       header: {'kid': kid},
     ).sign(googlePrivate, algorithm: JWTAlgorithm.RS256, expiresIn: expiresIn);
+
+/// An Apple identity token. Apple puts the SHA-256 of the app's nonce in it.
+String appleToken({
+  String sub = 'apple-1',
+  String email = admin,
+  String nonce = 'raw-nonce',
+  String aud = bundleId,
+}) =>
+    JWT(
+      {
+        'sub': sub,
+        'email': email,
+        'email_verified': 'true',
+        'aud': aud,
+        'nonce': sha256.convert(utf8.encode(nonce)).toString(),
+      },
+      issuer: 'https://appleid.apple.com',
+      header: {'kid': 'apple-key'},
+    ).sign(googlePrivate, algorithm: JWTAlgorithm.RS256, expiresIn: const Duration(minutes: 10));
 
 void main() {
   late Pool<void> db;
@@ -48,7 +69,8 @@ void main() {
     await migrate(db);
     api = Api(
       store: Store(db),
-      google: GoogleTokenVerifier(clientIds: {clientId}, keys: () async => {'test-key': googlePublic}),
+      google: TokenVerifier.google(clientIds: {clientId}, keys: () async => {'test-key': googlePublic}),
+      apple: TokenVerifier.apple(clientIds: {bundleId}, keys: () async => {'apple-key': googlePublic}),
       sessions: Sessions('a' * 40),
       adminEmails: {admin},
       contactEmail: 'support@example.com',
@@ -89,6 +111,35 @@ void main() {
 
     final other = await call('POST', '/v1/auth/google', body: {'idToken': googleToken(email: 'someone@gmail.com', sub: '222')});
     expect((await json(other))['user']['isAdmin'], isFalse);
+  });
+
+  test('Sign in with Apple checks the nonce and keeps the name shared once', () async {
+    Future<Response> apple(String token, {String nonce = 'raw-nonce', String? name}) => call('POST', '/v1/auth/apple',
+        body: {'identityToken': token, 'nonce': nonce, 'name': ?name});
+
+    final first = await json(await apple(appleToken(email: 'x@privaterelay.appleid.com'), name: 'رأفت'));
+    expect(first['user']['name'], 'رأفت');
+    // Apple sends the name only the first time; it is kept.
+    final again = await json(await apple(appleToken(email: 'x@privaterelay.appleid.com')));
+    expect(again['user']['id'], first['user']['id']);
+    expect(again['user']['name'], 'رأفت');
+
+    expect((await apple(appleToken(), nonce: 'replayed')).statusCode, 401);
+    expect((await apple(appleToken(aud: 'another.app'))).statusCode, 401);
+    expect((await call('POST', '/v1/auth/apple', body: {'identityToken': appleToken()})).statusCode, 401);
+  });
+
+  test('the same verified email on Google and Apple is one account', () async {
+    final google = await json(await call('POST', '/v1/auth/google', body: {'idToken': googleToken()}));
+    final apple = await json(await call('POST', '/v1/auth/apple',
+        body: {'identityToken': appleToken(sub: 'apple-2'), 'nonce': 'raw-nonce'}));
+    expect(apple['user']['id'], google['user']['id']);
+    expect(apple['user']['isAdmin'], isTrue);
+
+    // A private relay address cannot be matched, so it stays a separate account.
+    final hidden = await json(await call('POST', '/v1/auth/apple',
+        body: {'identityToken': appleToken(sub: 'apple-3', email: 'y@privaterelay.appleid.com'), 'nonce': 'raw-nonce'}));
+    expect(hidden['user']['id'], isNot(google['user']['id']));
   });
 
   test('tokens Google did not issue for us are refused', () async {

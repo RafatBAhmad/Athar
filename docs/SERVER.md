@@ -28,7 +28,7 @@ At <https://console.cloud.google.com>:
    name `athar-server`. No redirect URIs. Copy its **client ID**: this is
    `GOOGLE_SERVER_CLIENT_ID` for the app and goes into `GOOGLE_CLIENT_IDS` on
    the server.
-4. **Create credentials → OAuth client ID → Android**: package `com.athar.app`,
+4. **Create credentials → OAuth client ID → Android**: package `com.daad.athar`,
    SHA-1 from step 1. Nothing to copy; Google matches the app by package and
    certificate. When the app is on Google Play, add a second Android client
    with the SHA-1 of Play's **app signing key** (Play Console → Setup → App
