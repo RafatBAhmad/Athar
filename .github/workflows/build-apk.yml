@@ -13,6 +13,7 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: apps/mobile
@@ -50,6 +51,10 @@ jobs:
           flutter build apk --${{ inputs.mode }} --build-number=${{ github.run_number }}
           --dart-define=ATHAR_API_URL=${{ vars.ATHAR_API_URL }}
           --dart-define=GOOGLE_SERVER_CLIENT_ID=${{ vars.GOOGLE_SERVER_CLIENT_ID }}
+      # If the build dies without its own error, this shows whether the runner ran short.
+      - name: Runner memory and disk
+        if: failure()
+        run: free -h; df -h /; dmesg 2>/dev/null | grep -i -E 'killed process|out of memory' | tail -5 || true
       - uses: actions/upload-artifact@v5
         with:
           name: athar-${{ inputs.mode }}-apk-${{ github.run_number }}
