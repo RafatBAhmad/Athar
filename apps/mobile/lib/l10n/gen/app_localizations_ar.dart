@@ -1426,4 +1426,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToToday => 'عودة إلى اليوم';
+
+  @override
+  String get signInApple => 'سجّل الدخول بـApple';
 }

@@ -343,5 +343,6 @@
   "ofTimes": "of {count}",
   "adhkarDone": "May Allah accept it",
   "adhkarSaid": "{count, plural, =1{Said once} other{Said {count} times}}",
-  "backToToday": "Back to Today"
+  "backToToday": "Back to Today",
+  "signInApple": "Sign in with Apple"
 }

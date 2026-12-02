@@ -36,6 +36,7 @@ class RemoteException implements Exception {
 /// The Athar server. Tests replace it.
 abstract class RemoteApi {
   Future<(String token, Account account)> signInWithGoogle(String idToken);
+  Future<(String token, Account account)> signInWithApple(String identityToken, String rawNonce, String name);
   Future<Account> me(String token);
 
   /// Null when the content has not changed since [etag].
@@ -76,6 +77,13 @@ class HttpRemoteApi implements RemoteApi {
   @override
   Future<(String, Account)> signInWithGoogle(String idToken) async {
     final j = await _send('POST', 'v1/auth/google', body: {'idToken': idToken});
+    return (j['token']! as String, Account.fromJson((j['user']! as Map).cast()));
+  }
+
+  @override
+  Future<(String, Account)> signInWithApple(String identityToken, String rawNonce, String name) async {
+    final j = await _send('POST', 'v1/auth/apple',
+        body: {'identityToken': identityToken, 'nonce': rawNonce, if (name.isNotEmpty) 'name': name});
     return (j['token']! as String, Account.fromJson((j['user']! as Map).cast()));
   }
 

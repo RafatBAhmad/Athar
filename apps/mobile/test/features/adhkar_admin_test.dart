@@ -45,6 +45,25 @@ void main() {
     await app.dispose(tester);
   });
 
+  testWidgets('on iPhone, Sign in with Apple is offered first', (tester) async {
+    final app = await pumpAthar(tester, now: now, server: FakeRemoteApi(), iPhone: true);
+    await openSettings(tester);
+    expect(find.text('سجّل الدخول بـApple'), findsOneWidget);
+    app.apple!.email = 'rafat.b.ahmad@gmail.com';
+    await tester.tap(find.text('سجّل الدخول بـApple'));
+    await tester.pumpAndSettle();
+    expect(find.text('إدارة الأذكار'), findsOneWidget);
+    await app.dispose(tester);
+  });
+
+  testWidgets('on Android only Google is offered', (tester) async {
+    final app = await pumpAthar(tester, now: now, server: FakeRemoteApi());
+    await openSettings(tester);
+    expect(find.text('سجّل الدخول بـApple'), findsNothing);
+    expect(find.text('سجّل الدخول بحساب Google'), findsOneWidget);
+    await app.dispose(tester);
+  });
+
   testWidgets('the developer adds a dhikr from the app and it is saved on the server', (tester) async {
     final server = FakeRemoteApi();
     final app = await pumpAthar(tester, now: now, server: server);

@@ -2161,6 +2161,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'عودة إلى اليوم'**
   String get backToToday;
+
+  /// No description provided for @signInApple.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول بـApple'**
+  String get signInApple;
 }
 
 class _AppLocalizationsDelegate

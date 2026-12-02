@@ -18,28 +18,37 @@ class AccountSection extends ConsumerWidget {
     final session = ref.watch(sessionProvider);
     final account = session.value?.account;
 
-    Future<void> signIn() async {
+    Future<void> signIn(Future<bool> Function(SessionNotifier n) how) async {
       final messenger = ScaffoldMessenger.of(context);
       try {
-        await ref.read(sessionProvider.notifier).signIn();
+        await how(ref.read(sessionProvider.notifier));
       } catch (_) {
         messenger.showSnackBar(SnackBar(content: Text(l.signInFailed)));
       }
     }
+
+    final hasApple = ref.watch(appleIdentityProvider) != null;
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
         child: Text(l.account, style: AppText.muted(12.5)),
       ),
-      if (account == null)
+      if (account == null) ...[
+        if (hasApple)
+          ListTile(
+            leading: const Icon(Icons.apple),
+            title: Text(l.signInApple),
+            subtitle: Text(l.signInHint, style: AppText.muted(13)),
+            onTap: session.isLoading ? null : () => signIn((n) => n.signInWithApple()),
+          ),
         ListTile(
           leading: const Icon(Icons.account_circle_outlined),
           title: Text(l.signInGoogle),
-          subtitle: Text(l.signInHint, style: AppText.muted(13)),
-          onTap: session.isLoading ? null : signIn,
-        )
-      else ...[
+          subtitle: hasApple ? null : Text(l.signInHint, style: AppText.muted(13)),
+          onTap: session.isLoading ? null : () => signIn((n) => n.signIn()),
+        ),
+      ] else ...[
         ListTile(
           leading: const Icon(Icons.account_circle_rounded, color: AppColors.sage),
           title: Text(account.name.isEmpty ? account.email : account.name),

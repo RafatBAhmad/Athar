@@ -6,6 +6,7 @@ import 'package:athar/app/router.dart';
 import 'package:athar/data/alarms/alarm_service.dart';
 import 'package:athar/data/backup/backup_files.dart';
 import 'package:athar/data/location/location_service.dart';
+import 'package:athar/data/remote/apple_identity.dart';
 import 'package:athar/data/remote/google_identity.dart';
 import 'package:athar/data/remote/remote_api.dart';
 import 'package:athar/data/remote/remote_config.dart';
@@ -111,6 +112,11 @@ class FakeRemoteApi implements RemoteApi {
     return (token, account);
   }
 
+  /// The fake Apple "identity token" is the email, as with Google.
+  @override
+  Future<(String, Account)> signInWithApple(String identityToken, String rawNonce, String name) =>
+      signInWithGoogle(identityToken);
+
   @override
   Future<Account> me(String token) async => _account(token);
 
@@ -157,6 +163,14 @@ class FakeGoogleIdentity implements GoogleIdentity {
   Future<void> signOut() async {}
 }
 
+/// Apple that signs in whoever [email] says, or cancels when it is null.
+class FakeAppleIdentity implements AppleIdentity {
+  String? email;
+  @override
+  Future<AppleCredential?> signIn() async =>
+      email == null ? null : AppleCredential(identityToken: email!, rawNonce: 'n');
+}
+
 class MemoryTokenStore implements TokenStore {
   String? token;
   @override
@@ -170,12 +184,15 @@ QuranText loadQuran() => _quran ??= QuranText.parse(
     File('../../packages/quran-data/source/tanzil/quran-uthmani.txt').readAsStringSync());
 
 class TestApp {
-  TestApp(this.db, this.alarms, this.files, this.location, this.google);
+  TestApp(this.db, this.alarms, this.files, this.location, this.google, this.apple);
   final AppDatabase db;
   final FakeAlarmScheduler alarms;
   final FakeBackupFiles files;
   final FakeLocationService location;
   final FakeGoogleIdentity google;
+
+  /// Set only when the test asked for an iPhone ([iPhone] in pumpAthar).
+  final FakeAppleIdentity? apple;
 
   Future<List<String>> eventTypes(WidgetTester tester) async =>
       (await tester.runAsync(() => db.select(db.events).get()))!.map((r) => r.type).toList();
@@ -199,6 +216,7 @@ Future<TestApp> pumpAthar(
   Future<void> Function(AppDatabase db)? seed,
   String? initialLocation,
   FakeRemoteApi? server,
+  bool iPhone = false,
 }) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
@@ -211,6 +229,7 @@ Future<TestApp> pumpAthar(
   final files = FakeBackupFiles();
   final location = FakeLocationService();
   final google = FakeGoogleIdentity();
+  final apple = iPhone && server != null ? FakeAppleIdentity() : null;
   await tester.pumpWidget(ProviderScope(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sp),
@@ -227,6 +246,7 @@ Future<TestApp> pumpAthar(
           : const RemoteConfig(apiUrl: 'https://api.test', googleServerClientId: 'client')),
       remoteApiProvider.overrideWithValue(server),
       googleIdentityProvider.overrideWithValue(server == null ? null : google),
+      appleIdentityProvider.overrideWithValue(apple),
       tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
       if (initialLocation != null) initialLocationProvider.overrideWithValue(initialLocation),
     ],
@@ -240,7 +260,7 @@ Future<TestApp> pumpAthar(
   } else {
     await tester.pumpAndSettle();
   }
-  return TestApp(db, alarms, files, location, google);
+  return TestApp(db, alarms, files, location, google, apple);
 }
 
 Wird wirdById(String id) => defaultAwrad.firstWhere((w) => w.id == id);

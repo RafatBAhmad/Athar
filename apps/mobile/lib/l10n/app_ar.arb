@@ -822,5 +822,6 @@
       }
     }
   },
-  "backToToday": "عودة إلى اليوم"
+  "backToToday": "عودة إلى اليوم",
+  "signInApple": "سجّل الدخول بـApple"
 }

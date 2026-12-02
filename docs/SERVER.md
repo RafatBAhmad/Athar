@@ -1,82 +1,76 @@
-# Server setup: Railway and Google sign-in
+# Server setup: Railway, Google and Apple sign-in
 
-The app works fully offline. The server (`apps/api`) adds accounts (Google
-sign-in) and shared content that the developer account edits from inside the
-app, starting with the adhkar. These steps are done once.
+The app works fully offline. The server (`apps/api`) adds optional accounts
+(Google, and Apple on iPhone) and shared content that the developer account
+edits from inside the app, starting with the adhkar.
 
-## 1. Upload key first
+App id on both platforms: `com.daad.athar`.
 
-Google sign-in on Android checks the app's signing certificate. Builds without
-the upload key are signed with a throwaway key that changes on every CI run,
-so sign-in would fail. Set up the upload key and its four secrets as described
-in [RELEASE.md](RELEASE.md) before continuing, then get its SHA-1:
+## Google: OAuth clients in the Shi5iApp project
 
-```bash
-keytool -list -v -keystore athar-upload.jks -alias upload | grep SHA1
-```
+Athar shares the **Shi5iApp** Google Cloud / Firebase project, but does **not**
+use Firebase Authentication. Shi5iApp's Firestore and Storage rules treat every
+Firebase-authenticated user as one of its own (`request.auth != null`), so
+enabling Firebase sign-in providers for Athar would let any Google account reach
+Shi5iApp's chats. Athar's server verifies Google and Apple tokens itself instead;
+no Firebase user is ever created for Athar.
 
-## 2. Google Cloud: two OAuth clients
+In Google Cloud → Google Auth Platform (project Shi5iApp):
 
-At <https://console.cloud.google.com>:
+- **Branding**: app name أثر; home page
+  `https://athar-api-production-d305f6d8.up.railway.app/`; privacy policy
+  `…/privacy`. **Audience**: External, In production. Only the basic scopes
+  (openid, email, profile) are requested, so there is no user cap and no review.
+- **Clients**:
+  - Web application `athar-server`: its client id is `GOOGLE_SERVER_CLIENT_ID`
+    for the app and goes into `GOOGLE_CLIENT_IDS` on the server.
+  - Android `athar-android-daad`: package `com.daad.athar`, SHA-1 of the upload
+    key (see [RELEASE.md](RELEASE.md)). When the app is on Google Play, add a
+    second Android client with the SHA-1 of Play's app signing key.
+  - iOS (for Google sign-in on iPhone): bundle id `com.daad.athar`, team
+    `8NUQAGMTWT`. Add its client id to `GOOGLE_CLIENT_IDS` too, and to the iOS
+    app's `Info.plist` (`GIDClientID` and the reversed id as a URL scheme).
 
-1. Create a project named `Athar`.
-2. **APIs & Services → OAuth consent screen**: External; app name أثر; your
-   email as support and developer contact. Scopes: only the defaults (email,
-   profile, openid). Publish the app (status "In production") so any Google
-   account can sign in.
-3. **Credentials → Create credentials → OAuth client ID → Web application**,
-   name `athar-server`. No redirect URIs. Copy its **client ID**: this is
-   `GOOGLE_SERVER_CLIENT_ID` for the app and goes into `GOOGLE_CLIENT_IDS` on
-   the server.
-4. **Create credentials → OAuth client ID → Android**: package `com.daad.athar`,
-   SHA-1 from step 1. Nothing to copy; Google matches the app by package and
-   certificate. When the app is on Google Play, add a second Android client
-   with the SHA-1 of Play's **app signing key** (Play Console → Setup → App
-   signing).
+## Apple
 
-## 3. Railway: database and server
+In Certificates, IDs & Profiles, the App ID `com.daad.athar` has **Sign In with
+Apple** (primary App ID) and **Push Notifications**. The app's
+`ios/Runner/Runner.entitlements` requests Sign in with Apple. The server checks
+Apple's signature, that the token was issued for `com.daad.athar`, and a nonce,
+so a captured token cannot be replayed.
 
-At <https://railway.com>:
+A verified email used with both Google and Apple is one account. Apple's private
+relay addresses (`…@privaterelay.appleid.com`) are not matched to anything.
 
-1. **New project → Deploy from GitHub repo** → `RafatBAhmad/Athar`.
-2. In the service's **Settings**: Root directory `apps/api`. Railway reads
-   `apps/api/railway.json` and builds the Dockerfile.
-3. **New → Database → PostgreSQL** in the same project.
-4. In the server service's **Variables**:
+## Railway
 
-   | Variable | Value |
-   |---|---|
-   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (reference the database) |
-   | `SESSION_SECRET` | 48+ random characters, e.g. from `openssl rand -base64 48` |
-   | `GOOGLE_CLIENT_IDS` | the Web client ID from step 2 |
-   | `ADMIN_EMAILS` | `rafat.b.ahmad@gmail.com` |
-
-5. **Settings → Networking → Generate domain**. Open
-   `https://<domain>/health`; it answers `ok`. The server creates its tables on
-   first start.
-
-## 4. Tell the app builds where the server is
-
-GitHub → repository **Settings → Secrets and variables → Actions → Variables**:
+Project **Athar**: a service `athar-api` from this repository (root directory
+`/apps/api`, watch paths `/apps/api/**`) and a PostgreSQL database. Variables
+on `athar-api` (never on the database):
 
 | Variable | Value |
 |---|---|
-| `ATHAR_API_URL` | `https://<domain>` from Railway |
-| `GOOGLE_SERVER_CLIENT_ID` | the Web client ID |
+| `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` |
+| `SESSION_SECRET` | 48+ random characters; changing it signs everyone out |
+| `GOOGLE_CLIENT_IDS` | web client id, and the iOS client id, comma-separated |
+| `APPLE_CLIENT_IDS` | `com.daad.athar` (leave unset to turn Apple sign-in off) |
+| `ADMIN_EMAILS` | accounts that may edit shared content, comma-separated |
+| `CONTACT_EMAIL` | shown on the privacy page for questions and deletion |
+| `PORT` | `8080` |
 
-Run **build-apk**. In the installed app: Settings → الحساب → سجّل الدخول بحساب
-Google. Signed in as an admin email, **إدارة الأذكار** appears.
+The server creates and migrates its tables on start, and keeps a connection
+pool, so a database restart does not break it. `GET /health` answers `ok`.
+
+## App builds
+
+GitHub → Settings → Secrets and variables → Actions → **Variables**:
+`ATHAR_API_URL` and `GOOGLE_SERVER_CLIENT_ID`. Without them the app builds fully
+offline with account features hidden.
 
 Locally: `flutter run --dart-define=ATHAR_API_URL=… --dart-define=GOOGLE_SERVER_CLIENT_ID=…`.
 
 ## Who is an admin
 
-Any account whose verified Google email is listed in `ADMIN_EMAILS`
-(comma-separated). The server checks it on every request, so removing an email
-there revokes access at once. Every content change is recorded in the
-`content_audit` table with the account and time.
-
-## iOS
-
-Sign in with Apple and the iOS Google client come with the iOS release; they
-need an Apple Developer account.
+Accounts whose email is in `ADMIN_EMAILS`, checked on every request, so removing
+an email revokes access at once. Every content change is recorded in
+`content_audit` with the account and time.

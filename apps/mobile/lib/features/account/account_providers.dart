@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../data/remote/apple_identity.dart';
 import '../../data/remote/google_identity.dart';
 import '../../data/remote/remote_api.dart';
 import '../../data/remote/remote_config.dart';
@@ -21,6 +23,13 @@ final remoteApiProvider = Provider<RemoteApi?>((ref) {
 final googleIdentityProvider = Provider<GoogleIdentity?>((ref) {
   final c = ref.watch(remoteConfigProvider);
   return c.enabled ? GoogleSignInIdentity(c.googleServerClientId) : null;
+});
+
+/// Sign in with Apple, offered on iPhone only: on Android it would need a
+/// web page, and Google covers it there.
+final appleIdentityProvider = Provider<AppleIdentity?>((ref) {
+  final c = ref.watch(remoteConfigProvider);
+  return c.enabled && Platform.isIOS ? SignInWithAppleIdentity() : null;
 });
 
 final tokenStoreProvider = Provider<TokenStore>((ref) => SecureTokenStore());
@@ -68,6 +77,17 @@ class SessionNotifier extends AsyncNotifier<Session?> {
     final idToken = await google.idToken();
     if (idToken == null) return false;
     final (token, account) = await api.signInWithGoogle(idToken);
+    await _save(Session(token, account));
+    return true;
+  }
+
+  /// Returns false if the user cancelled the Apple sheet.
+  Future<bool> signInWithApple() async {
+    final api = ref.read(remoteApiProvider), apple = ref.read(appleIdentityProvider);
+    if (api == null || apple == null) return false;
+    final c = await apple.signIn();
+    if (c == null) return false;
+    final (token, account) = await api.signInWithApple(c.identityToken, c.rawNonce, c.name);
     await _save(Session(token, account));
     return true;
   }
