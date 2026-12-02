@@ -6,7 +6,7 @@ import 'package:shelf/shelf_io.dart';
 
 Future<void> main() async {
   final config = Config.fromEnvironment();
-  final db = await openDatabase(config.databaseUrl);
+  final db = openDatabase(config.databaseUrl);
   await migrate(db);
   final api = Api(
     store: Store(db),

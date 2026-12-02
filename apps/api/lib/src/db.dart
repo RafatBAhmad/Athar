@@ -55,30 +55,33 @@ const migrations = <String>[
   ''',
 ];
 
-Future<Connection> openDatabase(String url) {
+/// A pool of connections that replaces broken ones, so a database restart
+/// on Railway does not leave the server failing every query.
+Pool<void> openDatabase(String url) {
   final uri = Uri.parse(url);
   final userInfo = uri.userInfo.split(':');
-  return Connection.open(
-    Endpoint(
-      host: uri.host,
-      port: uri.hasPort ? uri.port : 5432,
-      database: uri.pathSegments.isEmpty ? 'postgres' : uri.pathSegments.first,
-      username: Uri.decodeComponent(userInfo.first),
-      password: userInfo.length > 1 ? Uri.decodeComponent(userInfo[1]) : null,
-    ),
-    settings: ConnectionSettings(
+  final local = uri.host.endsWith('.railway.internal') || uri.host == 'localhost' || uri.host == '127.0.0.1';
+  return Pool.withEndpoints(
+    [
+      Endpoint(
+        host: uri.host,
+        port: uri.hasPort ? uri.port : 5432,
+        database: uri.pathSegments.isEmpty ? 'postgres' : uri.pathSegments.first,
+        username: Uri.decodeComponent(userInfo.first),
+        password: userInfo.length > 1 ? Uri.decodeComponent(userInfo[1]) : null,
+      ),
+    ],
+    settings: PoolSettings(
+      maxConnectionCount: 5,
+      maxConnectionAge: const Duration(minutes: 30),
       // Railway's internal network is private; public URLs need TLS.
-      sslMode: uri.queryParameters['sslmode'] == 'require'
-          ? SslMode.require
-          : uri.host.endsWith('.railway.internal') || uri.host == 'localhost' || uri.host == '127.0.0.1'
-              ? SslMode.disable
-              : SslMode.require,
+      sslMode: uri.queryParameters['sslmode'] == 'require' || !local ? SslMode.require : SslMode.disable,
     ),
   );
 }
 
 /// Applies the migrations this database has not seen yet.
-Future<void> migrate(Connection db) async {
+Future<void> migrate(Pool<void> db) async {
   await db.execute('CREATE TABLE IF NOT EXISTS schema_migrations (version INT PRIMARY KEY, at TIMESTAMPTZ NOT NULL DEFAULT now())');
   final done = {for (final r in await db.execute('SELECT version FROM schema_migrations')) r[0]! as int};
   for (var i = 0; i < migrations.length; i++) {

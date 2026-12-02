@@ -16,7 +16,7 @@ class InvalidInput implements Exception {
 /// Database access for accounts and adhkar content.
 class Store {
   Store(this.db);
-  final Connection db;
+  final Pool<void> db;
 
   Future<User> upsertGoogleUser({required String sub, required String email, required String name}) async {
     final r = await db.execute(

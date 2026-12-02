@@ -28,7 +28,7 @@ String googleToken({
     ).sign(googlePrivate, algorithm: JWTAlgorithm.RS256, expiresIn: expiresIn);
 
 void main() {
-  late Connection db;
+  late Pool<void> db;
   late Handler api;
 
   setUpAll(() async {
@@ -41,7 +41,7 @@ void main() {
   });
 
   setUp(() async {
-    db = await openDatabase(Platform.environment['TEST_DATABASE_URL'] ??
+    db = openDatabase(Platform.environment['TEST_DATABASE_URL'] ??
         'postgres://athar@localhost:55432/athar_test');
     await db.execute('DROP SCHEMA public CASCADE');
     await db.execute('CREATE SCHEMA public');
@@ -161,6 +161,19 @@ void main() {
     expect((await call('GET', '/v1/adhkar', headers: {'if-none-match': etag})).statusCode, 304);
     await call('PUT', '/v1/admin/adhkar/items/x', body: dhikr, token: await signIn());
     expect((await call('GET', '/v1/adhkar', headers: {'if-none-match': etag})).statusCode, 200);
+  });
+
+  test('the server recovers when the database drops its connections', () async {
+    expect((await call('GET', '/v1/adhkar')).statusCode, 200);
+    // What a database restart on Railway does to open connections.
+    await Process.run('psql', [
+      Platform.environment['TEST_DATABASE_URL'] ?? 'postgres://athar@localhost:55432/athar_test',
+      '-c',
+      "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = current_database() AND pid <> pg_backend_pid()",
+    ]);
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    final statuses = [for (var i = 0; i < 3; i++) (await call('GET', '/v1/adhkar')).statusCode];
+    expect(statuses.last, 200, reason: 'statuses: $statuses');
   });
 
   test('sessions from another secret or expired are refused', () async {
