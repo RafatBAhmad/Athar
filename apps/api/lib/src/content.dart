@@ -32,6 +32,17 @@ String quranText(List<Object?> refs, TanzilText quran) => [
         ].join(' ')
     ].join('\n\n');
 
+/// The text of a source item: its `text`, or its `quran` references, with an
+/// optional `before` and `after` (the book's own words around the ayat),
+/// each separated by a blank line.
+String _itemText(Map<String, Object?> i, TanzilText quran) {
+  if (!i.containsKey('quran')) return i['text']! as String;
+  return [i['before'], quranText(i['quran']! as List, quran), i['after']]
+      .whereType<String>()
+      .where((t) => t.isNotEmpty)
+      .join('\n\n');
+}
+
 /// Resolves Quran references in a source collection into text.
 Map<String, Object?> buildCollection(Map<String, Object?> src, TanzilText quran) => {
       ...src,
@@ -39,7 +50,7 @@ Map<String, Object?> buildCollection(Map<String, Object?> src, TanzilText quran)
         for (final i in (src['items']! as List).cast<Map<String, Object?>>())
           {
             'id': i['id'],
-            'text': i.containsKey('quran') ? quranText(i['quran']! as List, quran) : i['text'],
+            'text': _itemText(i, quran),
             'repeat': i['repeat'] ?? 1,
             'note': i['note'] ?? '',
             'source': i['source'],

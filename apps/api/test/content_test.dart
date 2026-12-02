@@ -11,8 +11,15 @@ Map<String, Object?> _read(String path) => jsonDecode(File(path).readAsStringSyn
 void main() {
   final quran = TanzilText.load(tanzil);
 
-  // Both collections open with Ayat al-Kursi (item 02) and the three Quls (item 03).
-  for (final (name, count) in [('masa', 22), ('sabah', 24)]) {
+  void expectQuls(String text) {
+    for (final s in [112, 113, 114]) {
+      for (var a = 1; a <= quran.ayahCount(s); a++) {
+        expect(text, contains(quran.ayah(s, a)));
+      }
+    }
+  }
+
+  for (final (name, count) in [('masa', 22), ('sabah', 24), ('sleep', 15)]) {
     group(name, () {
       final src = _read('content/adhkar/$name.src.json');
       final built = _read('content/adhkar/$name.json');
@@ -25,15 +32,21 @@ void main() {
       });
 
       test('Quran items are Tanzil verbatim, with ayah numbers', () {
-        final kursi = items.firstWhere((i) => i['id'] == '$name-02')['text']! as String;
-        expect(kursi, '${quran.ayah(2, 255)} ﴿٢٥٥﴾');
-        final quls = items.firstWhere((i) => i['id'] == '$name-03')['text']! as String;
-        for (final s in [112, 113, 114]) {
-          for (var a = 1; a <= quran.ayahCount(s); a++) {
-            expect(quls, contains(quran.ayah(s, a)));
-          }
+        String text(String id) => items.firstWhere((i) => i['id'] == '$name-$id')['text']! as String;
+        // Every collection has Ayat al-Kursi as item 02.
+        expect(text('02'), '${quran.ayah(2, 255)} ﴿٢٥٥﴾');
+        if (name == 'sleep') {
+          // The book's words before and after the three Quls stay around them.
+          final first = text('01').split('\n\n');
+          expect(first, hasLength(5));
+          expect(first.first, startsWith('يَجْمَعُ كَفَّيْهِ'));
+          expect(first.last, startsWith('ثُمَّ يَمْسَحُ'));
+          expectQuls(text('01'));
+          expect(text('03'), '${quran.ayah(2, 285)} ﴿٢٨٥﴾ ${quran.ayah(2, 286)} ﴿٢٨٦﴾');
+        } else {
+          expectQuls(text('03'));
+          expect(text('03').split('\n\n'), hasLength(3));
         }
-        expect(quls.split('\n\n'), hasLength(3));
       });
 
       test('every dhikr has text, a source and a sane count', () {

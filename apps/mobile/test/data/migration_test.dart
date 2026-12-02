@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 void main() {
-  test('a schema 1 database upgrades, keeps its awrad and queues its events for sync', () async {
+  test('a schema 1 database upgrades, keeps its awrad, gains the sleep adhkar and queues its events for sync', () async {
     // Build the schema 1 tables by hand, as the first release created them.
     final raw = sqlite3.openInMemory();
     raw.execute('''
@@ -23,11 +23,13 @@ void main() {
     final db = AppDatabase(NativeDatabase.opened(raw));
     final repo = AwradRepository(db);
     final list = await repo.all();
-    expect(list.single.id, 'duha');
-    expect(list.single.alarm, AlarmStyle.none);
-    await repo.save(list.single.copyWith(alarm: AlarmStyle.call));
-    expect((await repo.all()).single.alarm, AlarmStyle.call);
-    expect(await db.customSelect('PRAGMA user_version').map((r) => r.read<int>('user_version')).getSingle(), 3);
+    // The user's own wird is kept, and the sleep adhkar (schema 4) joins it, silent.
+    expect(list.map((w) => w.id), ['duha', 'adhkar-nawm']);
+    expect(list.map((w) => w.alarm), [AlarmStyle.none, AlarmStyle.none]);
+    expect(list.last.anchor, sleepAdhkar.anchor);
+    await repo.save(list.first.copyWith(alarm: AlarmStyle.call));
+    expect((await repo.all()).first.alarm, AlarmStyle.call);
+    expect(await db.customSelect('PRAGMA user_version').map((r) => r.read<int>('user_version')).getSingle(), 4);
     expect((await db.select(db.pendingUploads).get()).map((r) => r.id), ['e1']);
     await db.close();
   });

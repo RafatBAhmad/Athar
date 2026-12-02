@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import '../../domain/awrad/wird.dart';
 
 part 'app_database.g.dart';
 
@@ -57,7 +58,7 @@ class AppDatabase extends _$AppDatabase {
   static QueryExecutor _open() => driftDatabase(name: 'athar');
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -73,6 +74,16 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(pendingUploads);
             // Everything recorded before sync existed still has to reach the server.
             await customStatement('INSERT INTO pending_uploads (id) SELECT id FROM events');
+          }
+          if (from < 4) {
+            // The sleep adhkar wird joined the starter set; phones set up before
+            // it get it too, without an alarm they did not choose.
+            final w = sleepAdhkar;
+            await customStatement(
+              'INSERT OR IGNORE INTO awrad (id, title, anchor_prayer, anchor_offset, kind, sort_order) '
+              'VALUES (?, ?, ?, ?, ?, ?)',
+              [w.id, w.title, w.anchor.prayer.name, w.anchor.offsetMinutes, w.kind.name, w.order],
+            );
           }
         },
       );

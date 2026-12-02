@@ -59,6 +59,14 @@ class Wird {
       );
 }
 
+/// Added in schema 4, so phones set up before it get it too.
+const sleepAdhkar = Wird(
+    id: 'adhkar-nawm',
+    title: 'أذكار النوم',
+    anchor: PrayerAnchor(PrayerName.isha, 60),
+    kind: WirdKind.adhkar,
+    order: 6);
+
 /// The starter set a new user gets. Every item is editable.
 const defaultAwrad = <Wird>[
   Wird(
@@ -101,13 +109,14 @@ const defaultAwrad = <Wird>[
       anchor: PrayerAnchor(PrayerName.isha, 30),
       kind: WirdKind.reading,
       order: 5),
+  sleepAdhkar,
   Wird(
       id: 'qiyam',
       title: 'قيام الليل',
       detail: 'ركعتان على الأقل',
       anchor: PrayerAnchor(PrayerName.nextFajr, -60),
       kind: WirdKind.prayer,
-      order: 6),
+      order: 7),
 ];
 
 /// A wird placed on today's timeline.

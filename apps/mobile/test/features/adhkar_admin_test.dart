@@ -116,7 +116,7 @@ void main() {
     expect(await app.eventTypes(tester), [DhikrSessionCompleted.kType, WirdCompleted.kType]);
     await tester.tap(find.text('عودة إلى اليوم'));
     await tester.pumpAndSettle();
-    expect(find.text('1/7'), findsOneWidget);
+    expect(find.text('1/8'), findsOneWidget);
     await app.dispose(tester);
   });
 

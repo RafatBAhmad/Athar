@@ -40,13 +40,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('صباح الخير، مريم'), findsOneWidget);
-    expect(find.text('0/6'), findsOneWidget);
+    expect(find.text('0/7'), findsOneWidget);
     expect(find.text('قيام الليل'), findsNothing);
     // Juz 'Amma recorded as known: 23 pages.
     expect((await app.eventTypes(tester)).where((t) => t == PageMemorized.kType), hasLength(23));
     // The starter reminders were scheduled after asking permission.
     expect(app.alarms.permissionRequests, isNotEmpty);
-    expect(app.alarms.current.map((a) => a.wird.id).toSet(), {'adhkar-sabah', 'adhkar-masa'});
+    expect(app.alarms.current.map((a) => a.wird.id).toSet(), {'adhkar-sabah', 'adhkar-masa', 'adhkar-nawm'});
     await app.dispose(tester);
   });
 
@@ -114,7 +114,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(await app.eventTypes(tester), [WirdCompleted.kType]);
-    expect(find.text('1/7'), findsOneWidget);
+    expect(find.text('1/8'), findsOneWidget);
     await app.dispose(tester);
   });
 

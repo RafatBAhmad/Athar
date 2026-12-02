@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 const today = LocalDate(2026, 10, 29); // a Thursday
 const model = InsightsModel();
-final awrad = defaultAwrad; // 7 awrad
+final awrad = defaultAwrad; // the starter set
 
 var _n = 0;
 ActEvent ev(EventPayload p, LocalDate d) {
@@ -113,7 +113,7 @@ void main() {
     ];
     final w = WeekReview.build(events: events, awrad: awrad, today: today);
     expect(w.awradDone, 12);
-    expect(w.awradPlanned, 49);
+    expect(w.awradPlanned, 7 * defaultAwrad.length);
     expect(w.pagesMemorized, 1);
     expect(w.pagesReviewed, 2);
     expect(w.mostMissedCount, 7);

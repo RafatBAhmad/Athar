@@ -23,6 +23,7 @@ void main() {
   test('the morning and evening awrad read their collections', () {
     expect(adhkarCollectionFor('adhkar-sabah'), 'sabah');
     expect(adhkarCollectionFor('adhkar-masa'), 'masa');
+    expect(adhkarCollectionFor('adhkar-nawm'), 'sleep');
     expect(adhkarCollectionFor('duha'), isNull);
   });
 
