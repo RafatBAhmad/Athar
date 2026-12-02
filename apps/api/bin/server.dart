@@ -8,6 +8,7 @@ Future<void> main() async {
   final config = Config.fromEnvironment();
   final db = openDatabase(config.databaseUrl);
   await migrate(db);
+  await seedContent(db, Directory('content/adhkar'));
   final api = Api(
     store: Store(db),
     google: TokenVerifier.google(clientIds: config.googleClientIds, keys: jwksKeys(googleKeys)),

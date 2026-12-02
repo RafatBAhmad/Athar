@@ -103,7 +103,8 @@ class _Card extends StatelessWidget {
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(d.text, textAlign: TextAlign.center, style: AppText.body(20).copyWith(height: 2)),
+              // The Quran font: adhkar are fully vowelled, and some are ayat in Uthmani script.
+              Text(d.text, textAlign: TextAlign.center, style: AppText.quran(22)),
               const SizedBox(height: 18),
               if (d.note.isNotEmpty) ...[
                 Text(d.note, textAlign: TextAlign.center, style: AppText.muted(13.5)),

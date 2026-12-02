@@ -292,6 +292,30 @@ void main() {
     expect(page['events'], isEmpty);
   });
 
+  test('content files fill an empty collection once, and never over edits', () async {
+    final doc = {
+      'collection': 'masa',
+      'title': 'أذكار المساء',
+      'items': [
+        {'id': 'masa-01', 'text': 'أ', 'repeat': 1, 'note': '', 'source': 'م'},
+        {'id': 'masa-02', 'text': 'ب', 'repeat': 3, 'note': 'ن', 'source': 'م'},
+      ],
+    };
+    expect(await seedCollection(db, doc), 2);
+    expect(await seedCollection(db, doc), 0); // already there
+    final content = await json(await call('GET', '/v1/adhkar'));
+    expect((content['items'] as List).map((i) => i['id']), ['masa-01', 'masa-02']);
+    expect((await db.execute("SELECT action, user_id FROM content_audit")).single.toList(), ['seed', null]);
+
+    // After the admin deletes everything, it stays deleted.
+    final token = await signIn();
+    for (final id in ['masa-01', 'masa-02']) {
+      await call('DELETE', '/v1/admin/adhkar/items/$id', token: token);
+    }
+    expect(await seedCollection(db, doc), 0);
+    expect((await json(await call('GET', '/v1/adhkar')))['items'], isEmpty);
+  });
+
   test('the home page and privacy policy are public', () async {
     final home = await call('GET', '/');
     expect(home.statusCode, 200);

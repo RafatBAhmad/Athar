@@ -1,5 +1,6 @@
 export 'src/api.dart';
 export 'src/config.dart';
+export 'src/content.dart';
 export 'src/db.dart';
 export 'src/identity.dart';
 export 'src/sessions.dart';
