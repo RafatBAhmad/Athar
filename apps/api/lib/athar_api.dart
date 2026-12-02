@@ -1,4 +1,5 @@
 export 'src/api.dart';
+export 'src/circles.dart';
 export 'src/config.dart';
 export 'src/content.dart';
 export 'src/db.dart';

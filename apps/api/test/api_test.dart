@@ -330,6 +330,96 @@ void main() {
     expect(cs.last, {'id': 'wake', 'title': 'أذكار الاستيقاظ من النوم', 'sort': 5});
   });
 
+  group('reading circles', () {
+    Future<Map<String, dynamic>> create(String token) async {
+      final r = await call('POST', '/v1/circles',
+          body: {'name': 'حلقة الفجر', 'bookTitle': 'رياض الصالحين', 'totalPages': 400, 'displayName': 'أبو عمر'},
+          token: token);
+      expect(r.statusCode, 200);
+      return json(r);
+    }
+
+    test('a leader shares a code; members see each other and their progress', () async {
+      final leader = await signIn();
+      final c = await create(leader);
+      expect(c['code'], matches(RegExp(r'^[A-Z2-9]{6}$')));
+      expect(c['isLeader'], isTrue);
+      expect((c['members'] as List).single['name'], 'أبو عمر');
+
+      final member = await signIn(email: 'someone@gmail.com', sub: '222');
+      // Codes are forgiving: case and spaces do not matter.
+      final code = (c['code'] as String).toLowerCase();
+      final joined = await json(await call('POST', '/v1/circles/join',
+          body: {'code': '${code.substring(0, 3)} ${code.substring(3)}', 'displayName': 'سارة'}, token: member));
+      expect(joined['isLeader'], isFalse);
+      expect((joined['members'] as List).map((m) => m['name']), containsAll(['أبو عمر', 'سارة']));
+
+      final id = c['id'];
+      final after = await json(await call('PUT', '/v1/circles/$id/progress', body: {'pagesRead': 120}, token: member));
+      expect((after['members'] as List).first, containsPair('name', 'سارة'));
+      expect((after['members'] as List).first['pagesRead'], 120);
+      // Never past the end of the book.
+      await call('PUT', '/v1/circles/$id/progress', body: {'pagesRead': 9999}, token: member);
+      final seen = await json(await call('GET', '/v1/circles/$id', token: leader));
+      expect((seen['members'] as List).firstWhere((m) => m['name'] == 'سارة')['pagesRead'], 400);
+      // No email is ever in a circle.
+      expect(jsonEncode(seen), isNot(contains('@')));
+
+      final list = await json(await call('GET', '/v1/circles', token: member));
+      expect((list['circles'] as List).single['bookTitle'], 'رياض الصالحين');
+    });
+
+    test('outsiders see nothing; a wrong code is not found', () async {
+      final c = await create(await signIn());
+      final outsider = await signIn(email: 'other@gmail.com', sub: '333');
+      expect((await call('GET', '/v1/circles/${c['id']}', token: outsider)).statusCode, 404);
+      expect((await call('PUT', '/v1/circles/${c['id']}/progress', body: {'pagesRead': 1}, token: outsider)).statusCode, 404);
+      expect((await call('POST', '/v1/circles/join', body: {'code': 'ZZZZZZ', 'displayName': 'x'}, token: outsider)).statusCode, 404);
+      expect((await call('POST', '/v1/circles/join', body: {'code': '12', 'displayName': 'x'}, token: outsider)).statusCode, 400);
+      expect((await call('GET', '/v1/circles')).statusCode, 401);
+    });
+
+    test('members leave, the leader removes or ends, and deleting an account leaves', () async {
+      final leader = await signIn();
+      final c = await create(leader);
+      final id = c['id'];
+      final a = await signIn(email: 'a@gmail.com', sub: '444');
+      final b = await signIn(email: 'b@gmail.com', sub: '555');
+      for (final t in [a, b]) {
+        await call('POST', '/v1/circles/join', body: {'code': c['code'], 'displayName': 'عضو'}, token: t);
+      }
+      // A member cannot remove another; the leader cannot leave.
+      final bId = ((await json(await call('GET', '/v1/circles/$id', token: b)))['members'] as List)
+          .firstWhere((m) => m['isMe'] == true)['userId'];
+      expect((await call('DELETE', '/v1/circles/$id/members/$bId', token: a)).statusCode, 404);
+      expect((await call('DELETE', '/v1/circles/$id/members/me', token: leader)).statusCode, 400);
+
+      expect((await call('DELETE', '/v1/circles/$id/members/me', token: a)).statusCode, 200);
+      expect((await call('DELETE', '/v1/circles/$id/members/$bId', token: leader)).statusCode, 200);
+      expect(((await json(await call('GET', '/v1/circles/$id', token: leader)))['members'] as List), hasLength(1));
+
+      // Only the leader ends it.
+      expect((await call('DELETE', '/v1/circles/$id', token: a)).statusCode, 404);
+      expect((await call('DELETE', '/v1/circles/$id', token: leader)).statusCode, 200);
+      expect((await json(await call('GET', '/v1/circles', token: leader)))['circles'], isEmpty);
+
+      // Deleting the leader's account ends their circles.
+      final c2 = await create(leader);
+      await call('POST', '/v1/circles/join', body: {'code': c2['code'], 'displayName': 'عضو'}, token: a);
+      await call('DELETE', '/v1/me', token: leader);
+      expect((await json(await call('GET', '/v1/circles', token: a)))['circles'], isEmpty);
+    });
+
+    test('the shared link shows the book and code, never the members', () async {
+      final c = await create(await signIn());
+      final page = await (await call('GET', '/c/${(c['code'] as String).toLowerCase()}')).readAsString();
+      expect(page, contains('رياض الصالحين'));
+      expect(page, contains(c['code'] as String));
+      expect(page, isNot(contains('أبو عمر')));
+      expect(await (await call('GET', '/c/ZZZZZZ')).readAsString(), contains('لم نجد هذه الحلقة'));
+    });
+  });
+
   test('the home page and privacy policy are public', () async {
     final home = await call('GET', '/');
     expect(home.statusCode, 200);

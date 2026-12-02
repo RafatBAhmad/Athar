@@ -59,6 +59,9 @@ String privacyPage({required String contactEmail, required String updated}) {
 <h2>المزامنة</h2>
 <p>ما دمت مسجّلاً الدخول، يُحفظ سجلّك في حسابك ليعود إليك على أي هاتف تدخل منه: أورادك وإنجازها، وحفظك ومراجعتك وتسميعك، وتدبّراتك، وكتبك وفوائدها، وإعداداتك (مدينتك وطريقة الحساب). لا يراه غيرك، ولا نستخدمه لأي غرض آخر.</p>
 
+<h2>حلقات القراءة</h2>
+<p>إن أنشأت حلقة قراءة لكتاب أو انضممت إلى واحدة بكودها، يرى كل أعضاء تلك الحلقة الاسم الذي اخترت أن تظهر به فيها وعدد الصفحات التي قرأتها من كتابها، ومتى حدّثته. لا يرون بريدك ولا شيئاً آخر من سجلّك. تخرج من الحلقة متى شئت، وقائدها يستطيع إخراج أي عضو أو إنهاء الحلقة، وحذف حسابك يُخرجك من كل حلقاتك.</p>
+
 <h2>المحتوى المشترك</h2>
 <p>يُنزّل التطبيق الأذكار من خادمنا ويحفظها على هاتفك للعمل بلا إنترنت. هذا الطلب لا يحمل حسابك ولا شيئاً من بياناتك.</p>
 
@@ -92,6 +95,8 @@ ${contact.isEmpty ? '' : '<h2>التواصل</h2><p>$contact</p>'}
 <p>The app works fully without an account. If you sign in with Google or Apple, our server stores your email, your name as Google or Apple provides it, your account identifier with them, and when the account was created and last used. We never ask for a password or access anything else in your account.</p>
 <h2>Sync</h2>
 <p>While you are signed in, your record is kept in your account so it comes back on any phone you sign in from: your awrad and their completion, memorization, reviews and recitations, reflections, books and benefits, and your settings (city and calculation method). No one else sees it, and we use it for nothing else.</p>
+<h2>Reading circles</h2>
+<p>If you create a reading circle for a book or join one with its code, every member of that circle sees the name you chose to show in it, how many pages of its book you have read, and when you last updated it. They never see your email or anything else in your record. You can leave a circle at any time; its leader can remove any member or end the circle; deleting your account takes you out of all of them.</p>
 <h2>Shared content</h2>
 <p>The app downloads adhkar from our server and keeps them on your phone for offline use. That request carries neither your account nor any of your data.</p>
 <h2>Where data is kept</h2>
@@ -105,3 +110,19 @@ ${contact.isEmpty ? '' : '<h2>التواصل</h2><p>$contact</p>'}
 ${contact.isEmpty ? '' : '<h2>Contact</h2><p>$contact</p>'}
 </div>''');
 }
+
+/// The page a shared circle link opens: what the circle reads and its code,
+/// to type in the app. Members are never shown here.
+String invitePage({required String code, String? name, String? bookTitle}) => _page('حلقة قراءة · أثر', name == null
+    ? '''
+<h1>لم نجد هذه الحلقة</h1>
+<p class="muted">ربما انتهت، أو في الكود خطأ.</p>'''
+    : '''
+<h1>${_escape(name)}</h1>
+<p>دعوة إلى حلقة قراءة في <strong>${_escape(bookTitle ?? '')}</strong>.</p>
+<p>افتح تطبيق أثر ← الكتب ← حلقات القراءة ← انضم بكود، واكتب:</p>
+<p style="font-size:2.4rem;letter-spacing:.3em;font-weight:700;color:var(--accent)" dir="ltr">${_escape(code)}</p>
+<hr>
+<div dir="ltr">
+<p>An invitation to a reading circle for <strong>${_escape(bookTitle ?? '')}</strong>. In the Athar app: Books → Reading circles → Join with a code, and enter the code above.</p>
+</div>''');

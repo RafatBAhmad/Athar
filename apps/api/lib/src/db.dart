@@ -85,6 +85,31 @@ const migrations = <String>[
   ALTER TABLE adhkar_items ADD CONSTRAINT adhkar_items_updated_by_fkey
     FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL;
   ''',
+  // 4: reading circles. A leader shares a code; members see each other's
+  // names (as each chose to show it) and how far they have read. Deleting
+  // the leader's account ends the circle.
+  '''
+  CREATE TABLE circles (
+    id BIGSERIAL PRIMARY KEY,
+    code TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    book_title TEXT NOT NULL,
+    book_author TEXT NOT NULL DEFAULT '',
+    total_pages INT NOT NULL,
+    leader_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
+  CREATE TABLE circle_members (
+    circle_id BIGINT NOT NULL REFERENCES circles(id) ON DELETE CASCADE,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    display_name TEXT NOT NULL,
+    pages_read INT NOT NULL DEFAULT 0,
+    joined_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (circle_id, user_id)
+  );
+  CREATE INDEX circle_members_user ON circle_members (user_id);
+  ''',
 ];
 
 /// A pool of connections that replaces broken ones, so a database restart

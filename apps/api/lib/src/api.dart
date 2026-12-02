@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
+import 'circles.dart';
 import 'identity.dart';
 import 'pages.dart';
 import 'sessions.dart';
@@ -29,6 +30,8 @@ class Api {
 
   /// Bump when the privacy policy's wording changes.
   static const privacyUpdated = '2026-12-02';
+
+  late final circles = Circles(store.db);
 
   bool isAdmin(User u) => adminEmails.contains(u.email.toLowerCase());
 
@@ -64,6 +67,34 @@ class Api {
             final body = await _body(req);
             final p = await store.putProfile(u, body['doc'], body['updatedAt']);
             return _json({'doc': p.doc, 'updatedAt': p.updatedAt});
+          }))
+      ..get('/c/<code>', (Request _, String code) async {
+            final c = await circles.preview(code);
+            return _html(invitePage(code: Circles.normaliseCode(code), name: c?.name, bookTitle: c?.bookTitle));
+          })
+      ..post('/v1/circles', (Request req) => _withUser(req, (u) async => _json(await circles.create(u, await _body(req)))))
+      ..post('/v1/circles/join', (Request req) => _withUser(req, (u) async {
+            final c = await circles.join(u, await _body(req));
+            return c == null ? _error(404, 'no circle with this code') : _json(c);
+          }))
+      ..get('/v1/circles', (Request req) => _withUser(req, (u) async => _json({'circles': await circles.mine(u)})))
+      ..get('/v1/circles/<id>', (Request req, String id) => _withUser(req, (u) async {
+            final c = await circles.circle(u, int.tryParse(id) ?? -1);
+            return c == null ? _error(404, 'not found') : _json(c);
+          }))
+      ..put('/v1/circles/<id>/progress', (Request req, String id) => _withUser(req, (u) async {
+            final cid = int.tryParse(id) ?? -1;
+            if (!await circles.setProgress(u, cid, (await _body(req))['pagesRead'])) return _error(404, 'not found');
+            return _json((await circles.circle(u, cid))!);
+          }))
+      ..delete('/v1/circles/<id>/members/<member>', (Request req, String id, String member) => _withUser(req, (u) async {
+            final m = member == 'me' ? u.id : int.tryParse(member) ?? -1;
+            if (!await circles.removeMember(u, int.tryParse(id) ?? -1, m)) return _error(404, 'not found');
+            return _json({'removed': true});
+          }))
+      ..delete('/v1/circles/<id>', (Request req, String id) => _withUser(req, (u) async {
+            if (!await circles.delete(u, int.tryParse(id) ?? -1)) return _error(404, 'not found');
+            return _json({'deleted': true});
           }))
       ..get('/v1/adhkar', _adhkar)
       ..put('/v1/admin/adhkar/collections/<id>', (Request req, String id) => _admin(req, (u, body) async {
