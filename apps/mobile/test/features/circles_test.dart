@@ -4,6 +4,7 @@ import 'package:athar/domain/events/act_event.dart';
 import 'package:athar/domain/shared/local_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../helpers.dart';
 
@@ -70,6 +71,25 @@ void main() {
     await tester.pumpAndSettle();
     final circle = server.circleStore.values.single;
     expect(circle.members.values.map((m) => m.$2), containsAll([0, 20]));
+    await app.dispose(tester);
+  });
+
+  testWidgets('an invitation link opens the join window with its code filled in', (tester) async {
+    final server = FakeRemoteApi();
+    final (leader, _) = await server.signInWithGoogle('leader@gmail.com');
+    final c = await server.createCircle(leader,
+        name: 'حلقة الفجر', bookTitle: 'رياض الصالحين', bookAuthor: '', totalPages: 400, displayName: 'أبو عمر');
+    final app = await pumpAthar(tester, now: now, server: server, prefs: {'user.name': 'سارة'});
+    await signIn(tester, app, 'member@gmail.com');
+
+    // As when the phone opens https://<server>/c/<code>.
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).push('/c/${c.code.toLowerCase()}');
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, c.code), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'انضم'));
+    await tester.pumpAndSettle();
+    expect(find.text('سارة (أنت)'), findsOneWidget);
+    expect(find.text('أبو عمر'), findsOneWidget);
     await app.dispose(tester);
   });
 

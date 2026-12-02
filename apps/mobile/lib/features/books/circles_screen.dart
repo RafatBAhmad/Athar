@@ -15,12 +15,31 @@ import '../account/account_providers.dart';
 import '../mushaf/strength_colors.dart';
 import 'circles_providers.dart';
 
-/// The user's reading circles, and joining one with a code.
-class CirclesScreen extends ConsumerWidget {
-  const CirclesScreen({super.key});
+/// The user's reading circles, and joining one with a code. Opened from an
+/// invitation link, it offers to join with [joinCode] at once.
+class CirclesScreen extends ConsumerStatefulWidget {
+  const CirclesScreen({super.key, this.joinCode});
+  final String? joinCode;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CirclesScreen> createState() => _CirclesScreenState();
+}
+
+class _CirclesScreenState extends ConsumerState<CirclesScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final code = widget.joinCode;
+    if (code == null || !isCircleCode(code)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // Wait for a saved sign-in to load before deciding.
+      final session = await ref.read(sessionProvider.future);
+      if (session != null && mounted) await joinCircleDialog(context, ref, code: normaliseCircleCode(code));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final signedIn = ref.watch(sessionProvider).value != null;
     final circles = ref.watch(circlesProvider);
@@ -277,11 +296,11 @@ class _MemberRow extends StatelessWidget {
 }
 
 /// Asks for a code and the name to show, then joins and opens the circle.
-Future<void> joinCircleDialog(BuildContext context, WidgetRef ref) async {
+Future<void> joinCircleDialog(BuildContext context, WidgetRef ref, {String code = ''}) async {
   final l = AppLocalizations.of(context);
   final result = await _askCircleDetails(context,
       title: l.joinCircle,
-      first: (label: l.circleCode, initial: '', ltr: true),
+      first: (label: l.circleCode, initial: code, ltr: true),
       name: ref.read(circleDisplayNameProvider),
       action: l.join,
       valid: (code, name) => isCircleCode(code) && name.trim().isNotEmpty);

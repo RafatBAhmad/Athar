@@ -4,6 +4,7 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
 import 'circles.dart';
+import 'config.dart';
 import 'identity.dart';
 import 'pages.dart';
 import 'sessions.dart';
@@ -18,8 +19,12 @@ class Api {
     required this.sessions,
     required this.adminEmails,
     this.contactEmail = '',
+    this.androidCertFingerprints = Config.defaultAndroidCertFingerprints,
+    this.appleAppIds = Config.defaultAppleAppIds,
   });
   final Store store;
+  final Set<String> androidCertFingerprints;
+  final Set<String> appleAppIds;
   final TokenVerifier google;
   final TokenVerifier apple;
   final Sessions sessions;
@@ -67,6 +72,34 @@ class Api {
             final body = await _body(req);
             final p = await store.putProfile(u, body['doc'], body['updatedAt']);
             return _json({'doc': p.doc, 'updatedAt': p.updatedAt});
+          }))
+      // Prove to Android and iOS that this server's /c/ links belong to the
+      // app, so they open it directly when it is installed.
+      ..get('/.well-known/assetlinks.json', (Request _) => _json([
+            {
+              'relation': ['delegate_permission/common.handle_all_urls'],
+              'target': {
+                'namespace': 'android_app',
+                'package_name': 'com.daad.athar',
+                'sha256_cert_fingerprints': androidCertFingerprints.toList(),
+              },
+            },
+          ]))
+      ..get('/.well-known/apple-app-site-association', (Request _) => _json({
+            'applinks': {
+              'apps': <String>[],
+              'details': [
+                {
+                  'appIDs': appleAppIds.toList(),
+                  'components': [
+                    {'/': '/c/*'},
+                  ],
+                  // Older iOS versions read these.
+                  'appID': appleAppIds.first,
+                  'paths': ['/c/*'],
+                },
+              ],
+            },
           }))
       ..get('/c/<code>', (Request _, String code) async {
             final c = await circles.preview(code);

@@ -10,7 +10,23 @@ class Config {
     required this.adminEmails,
     this.contactEmail = '',
     this.port = 8080,
+    this.androidCertFingerprints = defaultAndroidCertFingerprints,
+    this.appleAppIds = defaultAppleAppIds,
   });
+
+  /// The upload key's SHA-256. Google Play's app signing key is added with
+  /// ANDROID_CERT_SHA256 once the app is on Play.
+  static const defaultAndroidCertFingerprints = {
+    '09:3F:15:45:3A:62:E1:9F:C6:84:C8:B6:9C:01:37:9C:3B:4D:E1:62:13:59:52:21:97:FB:51:44:EF:8E:10:21',
+  };
+  static const defaultAppleAppIds = {'8NUQAGMTWT.com.daad.athar'};
+
+  /// Signing certificates of the Android app allowed to open this server's
+  /// circle links (`/.well-known/assetlinks.json`).
+  final Set<String> androidCertFingerprints;
+
+  /// Team-prefixed iOS app ids allowed to open them (apple-app-site-association).
+  final Set<String> appleAppIds;
 
   /// postgres://user:pass@host:port/db, as Railway's Postgres provides it.
   final String databaseUrl;
@@ -54,6 +70,11 @@ class Config {
       adminEmails: list('ADMIN_EMAILS'),
       contactEmail: (e['CONTACT_EMAIL'] ?? '').trim(),
       port: int.tryParse(e['PORT'] ?? '') ?? 8080,
+      // Extra fingerprints are added to the upload key's, not instead of it.
+      androidCertFingerprints: {
+        ...defaultAndroidCertFingerprints,
+        for (final s in (e['ANDROID_CERT_SHA256'] ?? '').split(',')) if (s.trim().isNotEmpty) s.trim().toUpperCase(),
+      },
     );
   }
 }

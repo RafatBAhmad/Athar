@@ -57,6 +57,7 @@ on `athar-api` (never on the database):
 | `ADMIN_EMAILS` | accounts that may edit shared content, comma-separated |
 | `CONTACT_EMAIL` | shown on the privacy page for questions and deletion |
 | `PORT` | `8080` |
+| `ANDROID_CERT_SHA256` | Google Play's app signing key SHA-256, once on Play (the upload key's is built in) |
 
 The server creates and migrates its tables on start, and keeps a connection
 pool, so a database restart does not break it. `GET /health` answers `ok`.
@@ -68,6 +69,17 @@ GitHub → Settings → Secrets and variables → Actions → **Variables**:
 offline with account features hidden.
 
 Locally: `flutter run --dart-define=ATHAR_API_URL=… --dart-define=GOOGLE_SERVER_CLIENT_ID=…`.
+
+## Circle links open the app
+
+`/c/<code>` links open Athar when it is installed. The server proves the
+links are the app's at `/.well-known/assetlinks.json` (package
+`com.daad.athar`, the upload key's SHA-256, plus `ANDROID_CERT_SHA256`) and
+`/.well-known/apple-app-site-association` (`8NUQAGMTWT.com.daad.athar`). The
+app's host is set in `android/app/build.gradle.kts` (`linkHost`) and
+`ios/Runner/Runner.entitlements` (`applinks:`); change both if the server's
+domain changes. On iPhone the App ID needs the **Associated Domains**
+capability.
 
 ## Who is an admin
 

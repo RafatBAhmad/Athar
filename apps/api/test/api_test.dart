@@ -420,6 +420,25 @@ void main() {
     });
   });
 
+  test('the app-link files name the app and its signing key', () async {
+    final android = jsonDecode(await (await call('GET', '/.well-known/assetlinks.json')).readAsString()) as List;
+    final target = (android.single as Map)['target'] as Map;
+    expect(target['package_name'], 'com.daad.athar');
+    expect(target['sha256_cert_fingerprints'], contains(startsWith('09:3F:15')));
+    final r = await call('GET', '/.well-known/apple-app-site-association');
+    expect(r.headers['content-type'], startsWith('application/json'));
+    final apple = jsonDecode(await r.readAsString()) as Map;
+    expect(jsonEncode(apple), contains('8NUQAGMTWT.com.daad.athar'));
+    expect(jsonEncode(apple), contains('/c/*'));
+    // A Play signing key from the environment is added beside the upload key.
+    final c = Config.fromEnvironment({
+      'DATABASE_URL': 'postgres://x', 'SESSION_SECRET': 'x' * 40, 'GOOGLE_CLIENT_IDS': 'a',
+      'ANDROID_CERT_SHA256': 'aa:bb',
+    });
+    expect(c.androidCertFingerprints, hasLength(2));
+    expect(c.androidCertFingerprints, contains('AA:BB'));
+  });
+
   test('the home page and privacy policy are public', () async {
     final home = await call('GET', '/');
     expect(home.statusCode, 200);

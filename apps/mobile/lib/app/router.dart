@@ -88,6 +88,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/benefits', builder: (_, _) => const BenefitReviewScreen()),
       GoRoute(path: '/circles', builder: (_, _) => const CirclesScreen()),
+      // An invitation link (https://<server>/c/CODE) opening the app.
+      GoRoute(path: '/c/:code', builder: (_, state) => CirclesScreen(joinCode: state.pathParameters['code'])),
       GoRoute(
         path: '/circles/:id',
         builder: (_, state) => CircleScreen(circleId: int.tryParse(state.pathParameters['id']!) ?? -1),

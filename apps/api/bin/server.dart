@@ -16,6 +16,8 @@ Future<void> main() async {
     sessions: Sessions(config.sessionSecret),
     adminEmails: config.adminEmails,
     contactEmail: config.contactEmail,
+    androidCertFingerprints: config.androidCertFingerprints,
+    appleAppIds: config.appleAppIds,
   );
   final server = await serve(
     const Pipeline().addMiddleware(logRequests()).addHandler(api.handler),

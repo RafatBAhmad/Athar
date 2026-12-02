@@ -28,6 +28,8 @@ android {
 
     defaultConfig {
         applicationId = "com.daad.athar"
+        // The server whose /c/ circle links open the app.
+        manifestPlaceholders["linkHost"] = "athar-api-production-d305f6d8.up.railway.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
