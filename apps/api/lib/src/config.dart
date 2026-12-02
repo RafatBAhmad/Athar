@@ -7,6 +7,7 @@ class Config {
     required this.sessionSecret,
     required this.googleClientIds,
     required this.adminEmails,
+    this.contactEmail = '',
     this.port = 8080,
   });
 
@@ -22,6 +23,9 @@ class Config {
 
   /// Accounts that may edit shared content. Lower-case.
   final Set<String> adminEmails;
+
+  /// Shown on the privacy page for account deletion and questions.
+  final String contactEmail;
   final int port;
 
   factory Config.fromEnvironment([Map<String, String>? env]) {
@@ -42,6 +46,7 @@ class Config {
       sessionSecret: secret,
       googleClientIds: {for (final s in need('GOOGLE_CLIENT_IDS').split(',')) if (s.trim().isNotEmpty) s.trim()},
       adminEmails: list('ADMIN_EMAILS'),
+      contactEmail: (e['CONTACT_EMAIL'] ?? '').trim(),
       port: int.tryParse(e['PORT'] ?? '') ?? 8080,
     );
   }

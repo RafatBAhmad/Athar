@@ -51,6 +51,7 @@ void main() {
       google: GoogleTokenVerifier(clientIds: {clientId}, keys: () async => {'test-key': googlePublic}),
       sessions: Sessions('a' * 40),
       adminEmails: {admin},
+      contactEmail: 'support@example.com',
     ).handler;
   });
 
@@ -161,6 +162,16 @@ void main() {
     expect((await call('GET', '/v1/adhkar', headers: {'if-none-match': etag})).statusCode, 304);
     await call('PUT', '/v1/admin/adhkar/items/x', body: dhikr, token: await signIn());
     expect((await call('GET', '/v1/adhkar', headers: {'if-none-match': etag})).statusCode, 200);
+  });
+
+  test('the home page and privacy policy are public', () async {
+    final home = await call('GET', '/');
+    expect(home.statusCode, 200);
+    expect(home.headers['content-type'], contains('text/html'));
+    final privacy = await (await call('GET', '/privacy')).readAsString();
+    expect(privacy, contains('سياسة الخصوصية'));
+    expect(privacy, contains('Privacy policy'));
+    expect(privacy, contains('mailto:support@example.com'));
   });
 
   test('the server recovers when the database drops its connections', () async {

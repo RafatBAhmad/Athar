@@ -13,6 +13,7 @@ Future<void> main() async {
     google: GoogleTokenVerifier(clientIds: config.googleClientIds, keys: googleKeys()),
     sessions: Sessions(config.sessionSecret),
     adminEmails: config.adminEmails,
+    contactEmail: config.contactEmail,
   );
   final server = await serve(
     const Pipeline().addMiddleware(logRequests()).addHandler(api.handler),

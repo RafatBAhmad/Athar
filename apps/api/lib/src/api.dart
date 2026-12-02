@@ -4,16 +4,29 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
 import 'google_auth.dart';
+import 'pages.dart';
 import 'sessions.dart';
 import 'store.dart';
 
 /// The HTTP API. Everything under /v1/admin needs an admin account.
 class Api {
-  Api({required this.store, required this.google, required this.sessions, required this.adminEmails});
+  Api({
+    required this.store,
+    required this.google,
+    required this.sessions,
+    required this.adminEmails,
+    this.contactEmail = '',
+  });
   final Store store;
   final GoogleTokenVerifier google;
   final Sessions sessions;
   final Set<String> adminEmails;
+
+  /// Shown on the privacy page. Set with CONTACT_EMAIL.
+  final String contactEmail;
+
+  /// Bump when the privacy policy's wording changes.
+  static const privacyUpdated = '2026-12-02';
 
   bool isAdmin(User u) => adminEmails.contains(u.email.toLowerCase());
 
@@ -22,6 +35,8 @@ class Api {
   Handler get handler {
     final r = Router()
       ..get('/health', (Request _) => Response.ok('ok'))
+      ..get('/', (Request _) => _html(homePage()))
+      ..get('/privacy', (Request _) => _html(privacyPage(contactEmail: contactEmail, updated: privacyUpdated)))
       ..post('/v1/auth/google', _signIn)
       ..get('/v1/me', (Request req) => _withUser(req, (u) async => _json(_userJson(u))))
       ..get('/v1/adhkar', _adhkar)
@@ -93,6 +108,9 @@ class Api {
         jsonEncode(body),
         headers: {'content-type': 'application/json; charset=utf-8', ...headers},
       );
+
+  static Response _html(String body) =>
+      Response.ok(body, headers: {'content-type': 'text/html; charset=utf-8'});
 
   static Response _error(int status, String message) => Response(
         status,
