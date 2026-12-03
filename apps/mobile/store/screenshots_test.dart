@@ -14,7 +14,6 @@ import 'package:athar/data/repositories/event_store.dart';
 import 'package:athar/domain/adhkar/adhkar.dart';
 import 'package:athar/domain/adhkar/tasbih.dart';
 import 'package:athar/domain/events/act_event.dart';
-import 'package:athar/domain/memorization/page_memory.dart';
 import 'package:athar/domain/shared/local_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
