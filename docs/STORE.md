@@ -83,8 +83,11 @@ CLAUDE.md): `build-aab` for Play, `build-ios` for TestFlight.
      User ID (App Functionality); User Content → Other User Content (App
      Functionality). Location: **not collected**.
    - Pricing: Free. Availability: all countries or chosen ones.
-   - Version 1.0: screenshots `01…08.png` in the **6.9" iPhone** slot (1290×2796
-     is accepted there), promotional text, description, keywords, support URL
+   - Version 1.0: screenshots `iphone-6.3/01…08.png` (1206×2622) in the
+     **iPhone with Dynamic Island (medium display)** slot, or `01…08.png`
+     (1290×2796) in the 6.9" slot; header `app-store-header.png`
+     (3840×1646, optional; `feature-graphic.png` is for Play only). The iPad
+     tab is not needed: the app is iPhone only. Promotional text, description, keywords, support URL
      `https://athar-api-production-d305f6d8.up.railway.app/`, privacy URL
      `…/privacy`.
    - App Review information: no sign-in is needed to review the app; Sign in

@@ -125,7 +125,13 @@ Your privacy
 
 ## Screenshots
 
-`store/screenshots/01…08.png` (1290×2796) for the App Store 6.9" slot and
-Google Play phone screenshots; `feature-graphic.png` (1024×500) for Play;
-`icon-512.png` for Play's app icon. Regenerate with the command at the top of
-`store/screenshots_test.dart`.
+- `store/screenshots/01…08.png` (1290×2796): Google Play phone screenshots
+  and the App Store 6.9" slot.
+- `store/screenshots/iphone-6.3/01…08.png` (1206×2622): the App Store
+  "iPhone with Dynamic Island (medium display)" 6.3" slot.
+- `feature-graphic.png` (1024×500): Google Play only.
+- `app-store-header.png` (3840×1646): the App Store product page header
+  (optional).
+- `icon-512.png`: Play's app icon.
+
+Regenerate with the command at the top of `store/screenshots_test.dart`.
