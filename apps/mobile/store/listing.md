@@ -121,7 +121,7 @@ Your privacy
 
 - Privacy policy: https://athar-api-production-d305f6d8.up.railway.app/privacy
 - Support / marketing: https://athar-api-production-d305f6d8.up.railway.app/
-- Support email: the address set as `CONTACT_EMAIL` on Railway.
+- Support email: rafat.b.ahmad@gmail.com (also `CONTACT_EMAIL` on Railway).
 
 ## Screenshots
 
