@@ -2060,5 +2060,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ivScreenOffHint =>
-      'You get a cue at each change even with the screen off.';
+      'The phone rings for a few seconds at each change, even with the screen off.';
 }

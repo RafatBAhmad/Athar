@@ -3233,7 +3233,7 @@ abstract class AppLocalizations {
   /// No description provided for @ivScreenOffHint.
   ///
   /// In ar, this message translates to:
-  /// **'يصلك تنبيه عند كل تبديل ولو أطفأت الشاشة.'**
+  /// **'يرنّ الهاتف بضع ثوانٍ عند كل تبديل، ولو أطفأت الشاشة.'**
   String get ivScreenOffHint;
 }
 

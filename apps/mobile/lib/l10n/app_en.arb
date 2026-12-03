@@ -522,5 +522,5 @@
   "ivCueWork": "Round {round}",
   "ivCueWorkBody": "Go: {time}",
   "ivCueDoneBody": "{rounds, plural, =1{1 round done} other{{rounds} rounds done}}",
-  "ivScreenOffHint": "You get a cue at each change even with the screen off."
+  "ivScreenOffHint": "The phone rings for a few seconds at each change, even with the screen off."
 }

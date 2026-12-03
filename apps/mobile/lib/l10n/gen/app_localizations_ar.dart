@@ -2114,5 +2114,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get ivScreenOffHint => 'يصلك تنبيه عند كل تبديل ولو أطفأت الشاشة.';
+  String get ivScreenOffHint =>
+      'يرنّ الهاتف بضع ثوانٍ عند كل تبديل، ولو أطفأت الشاشة.';
 }

@@ -203,25 +203,43 @@ class LocalNotificationsScheduler implements AlarmScheduler {
   static const _cueBase = 2000000000;
   static const _maxCues = 60;
 
+  /// The cues ring with the phone's alarm tone, repeating for a few seconds,
+  /// rather than the short notification sound. Android fixes a channel's
+  /// sound when it is created, so this is a new channel; the first one,
+  /// with the notification sound, is removed.
+  static const _cueChannel = 'interval_ring';
+  static const _oldCueChannel = 'interval_timer';
+  static const _cueRing = Duration(seconds: 4);
+  var _oldCueChannelGone = false;
+
   @override
   Future<void> scheduleCues(List<({DateTime at, String title, String body})> cues) async {
     await cancelCues();
+    if (!_oldCueChannelGone) {
+      _oldCueChannelGone = true;
+      await _plugin
+          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+          ?.deleteNotificationChannel(channelId: _oldCueChannel);
+    }
     for (final (i, c) in cues.take(_maxCues).indexed) {
       await _plugin.zonedSchedule(
         id: _cueBase + i,
         scheduledDate: tz.TZDateTime.from(c.at.toUtc(), tz.UTC),
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
-            'interval_timer',
+            _cueChannel,
             'المؤقت',
-            channelDescription: 'تنبيه عند كل تبديل بين العمل والاستراحة',
+            channelDescription: 'يرنّ عند كل تبديل بين العمل والاستراحة',
             importance: Importance.max,
             priority: Priority.max,
             category: AndroidNotificationCategory.alarm,
+            sound: const UriAndroidNotificationSound('content://settings/system/alarm_alert'),
             audioAttributesUsage: AudioAttributesUsage.alarm,
-            timeoutAfter: 15000,
+            // FLAG_INSISTENT: the tone repeats until the cue is taken down.
+            additionalFlags: Int32List.fromList([4]),
+            timeoutAfter: _cueRing.inMilliseconds,
           ),
-          iOS: DarwinNotificationDetails(presentSound: true, interruptionLevel: InterruptionLevel.active),
+          iOS: const DarwinNotificationDetails(presentSound: true, interruptionLevel: InterruptionLevel.active),
         ),
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         title: c.title,
