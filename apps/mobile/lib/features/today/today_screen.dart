@@ -528,6 +528,8 @@ class _WirdTile extends ConsumerWidget {
         ..showSnackBar(
           SnackBar(
             duration: const Duration(seconds: 3),
+            // With an action, a SnackBar stays until tapped unless told not to.
+            persist: false,
             content: Text(done ? l.wirdUndone : l.wirdDoneToast),
             action: SnackBarAction(
               label: l.undo,

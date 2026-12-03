@@ -38,4 +38,16 @@ void main() {
     expect(await app.eventTypes(tester), hasLength(2));
     await app.dispose(tester);
   });
+
+  testWidgets('the done toast goes away by itself', (tester) async {
+    final app = await pumpAthar(tester, now: now);
+    await tester.tap(find.text('أذكار الصباح'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('تراجع'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    expect(find.text('تراجع'), findsNothing);
+    await app.dispose(tester);
+  });
 }
