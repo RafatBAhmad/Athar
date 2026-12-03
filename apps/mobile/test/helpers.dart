@@ -383,8 +383,10 @@ Future<TestApp> pumpAthar(
   String? initialLocation,
   FakeRemoteApi? server,
   bool iPhone = false,
+  Size physicalSize = const Size(1170, 2532),
+  Widget Function(Widget app)? frame,
 }) async {
-  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.physicalSize = physicalSize;
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({...prefs, if (onboarded) 'app.onboarded': true});
@@ -416,7 +418,7 @@ Future<TestApp> pumpAthar(
       tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
       if (initialLocation != null) initialLocationProvider.overrideWithValue(initialLocation),
     ],
-    child: const AtharApp(),
+    child: frame == null ? const AtharApp() : frame(const AtharApp()),
   ));
   if (initialLocation?.startsWith('/call/') ?? false) {
     // The ringing animation never settles.

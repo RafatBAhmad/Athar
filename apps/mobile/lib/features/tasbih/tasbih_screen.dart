@@ -34,8 +34,17 @@ class TasbihScreen extends ConsumerStatefulWidget {
 class _TasbihScreenState extends ConsumerState<TasbihScreen> {
   final _counter = TasbihCounter();
   var _phrase = TasbihPhrase.subhanallah;
-  late final EventStore _store = ref.read(eventStoreProvider);
-  late LocalDate _day = ref.read(worshipDayProvider).date;
+  // Read now: leaving the screen records the unfinished count, and providers
+  // cannot be read while it closes.
+  late final EventStore _store;
+  late LocalDate _day;
+
+  @override
+  void initState() {
+    super.initState();
+    _store = ref.read(eventStoreProvider);
+    _day = ref.read(worshipDayProvider).date;
+  }
 
   void _record(int count) {
     if (count <= 0) return;

@@ -117,6 +117,24 @@ void main() {
     await app.dispose(tester);
   });
 
+  testWidgets('leaving the tasbih before a round is done keeps the count', (tester) async {
+    final app = await pumpAthar(tester, now: now);
+    await tester.tap(find.text('المسبحة'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.bySemanticsLabel('عدد التسبيح'));
+    }
+    await tester.pump();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    final sessions = await tester.runAsync(() => app.events());
+    expect([
+      for (final e in sessions!)
+        if (e.payload case DhikrSessionCompleted(:final count)) count
+    ], [5]);
+    await app.dispose(tester);
+  });
+
   testWidgets('the Hijri date opens a calendar with the next occasion', (tester) async {
     final app = await pumpAthar(tester, now: now);
     expect(find.text('22 جمادى الآخرة 1448 هـ'), findsOneWidget);

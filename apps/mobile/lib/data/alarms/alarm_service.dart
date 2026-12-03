@@ -221,7 +221,7 @@ class LocalNotificationsScheduler implements AlarmScheduler {
             audioAttributesUsage: AudioAttributesUsage.alarm,
             timeoutAfter: 15000,
           ),
-          iOS: DarwinNotificationDetails(presentSound: true, interruptionLevel: InterruptionLevel.timeSensitive),
+          iOS: DarwinNotificationDetails(presentSound: true, interruptionLevel: InterruptionLevel.active),
         ),
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         title: c.title,
