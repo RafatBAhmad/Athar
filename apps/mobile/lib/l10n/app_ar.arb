@@ -1121,5 +1121,105 @@
         "type": "String"
       }
     }
-  }
+  },
+  "clockTools": "المنبّه والمؤقت",
+  "tabAlarms": "المنبّه",
+  "tabStopwatch": "ساعة الإيقاف",
+  "tabIntervals": "مؤقت التمارين",
+  "clockAlarmDefault": "منبّه",
+  "clockAlarmBody": "الساعة {time}",
+  "@clockAlarmBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newAlarm": "منبّه جديد",
+  "editAlarm": "تعديل المنبّه",
+  "alarmLabel": "اسم المنبّه (اختياري)",
+  "alarmOnce": "مرة واحدة",
+  "alarmRepeats": "يتكرر",
+  "everyDay": "كل يوم",
+  "deleteAlarm": "احذف المنبّه",
+  "noClockAlarms": "لا منبّهات بعد. أضف منبّهاً لأي ساعة تريدها، مرة واحدة أو في أيام تختارها.",
+  "ringsToday": "اليوم",
+  "ringsTomorrow": "غداً",
+  "alarmOffLabel": "متوقف",
+  "swStart": "ابدأ",
+  "swPause": "أوقف",
+  "swResume": "تابع",
+  "swReset": "صفّر",
+  "swLap": "لفّة",
+  "swLapN": "لفّة {n}",
+  "@swLapN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ivWork": "العمل",
+  "ivRest": "الاستراحة",
+  "ivRounds": "الدورات",
+  "ivTotal": "المدة كاملة: {time}",
+  "@ivTotal": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ivRoundOf": "الدورة {round} من {rounds}",
+  "@ivRoundOf": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "ivPhaseWork": "عمل",
+  "ivPhaseRest": "استراحة",
+  "ivDone": "انتهى التمرين",
+  "ivStop": "أنهِ",
+  "ivCueRest": "استراحة",
+  "ivCueRestBody": "استراحة {time} قبل الدورة {round}",
+  "@ivCueRestBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "ivCueWork": "الدورة {round}",
+  "@ivCueWork": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "ivCueWorkBody": "ابدأ: {time}",
+  "@ivCueWorkBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ivCueDoneBody": "{rounds, plural, =1{أتممت دورة واحدة} =2{أتممت دورتين} few{أتممت {rounds} دورات} other{أتممت {rounds} دورة}}",
+  "@ivCueDoneBody": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "ivScreenOffHint": "يصلك تنبيه عند كل تبديل ولو أطفأت الشاشة."
 }

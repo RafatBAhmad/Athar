@@ -3007,6 +3007,234 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'يرنّ {time}'**
   String ringsAt(String time);
+
+  /// No description provided for @clockTools.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنبّه والمؤقت'**
+  String get clockTools;
+
+  /// No description provided for @tabAlarms.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنبّه'**
+  String get tabAlarms;
+
+  /// No description provided for @tabStopwatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة الإيقاف'**
+  String get tabStopwatch;
+
+  /// No description provided for @tabIntervals.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤقت التمارين'**
+  String get tabIntervals;
+
+  /// No description provided for @clockAlarmDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'منبّه'**
+  String get clockAlarmDefault;
+
+  /// No description provided for @clockAlarmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة {time}'**
+  String clockAlarmBody(String time);
+
+  /// No description provided for @newAlarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'منبّه جديد'**
+  String get newAlarm;
+
+  /// No description provided for @editAlarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المنبّه'**
+  String get editAlarm;
+
+  /// No description provided for @alarmLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المنبّه (اختياري)'**
+  String get alarmLabel;
+
+  /// No description provided for @alarmOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة واحدة'**
+  String get alarmOnce;
+
+  /// No description provided for @alarmRepeats.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتكرر'**
+  String get alarmRepeats;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل يوم'**
+  String get everyDay;
+
+  /// No description provided for @deleteAlarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف المنبّه'**
+  String get deleteAlarm;
+
+  /// No description provided for @noClockAlarms.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا منبّهات بعد. أضف منبّهاً لأي ساعة تريدها، مرة واحدة أو في أيام تختارها.'**
+  String get noClockAlarms;
+
+  /// No description provided for @ringsToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get ringsToday;
+
+  /// No description provided for @ringsTomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'غداً'**
+  String get ringsTomorrow;
+
+  /// No description provided for @alarmOffLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف'**
+  String get alarmOffLabel;
+
+  /// No description provided for @swStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get swStart;
+
+  /// No description provided for @swPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقف'**
+  String get swPause;
+
+  /// No description provided for @swResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع'**
+  String get swResume;
+
+  /// No description provided for @swReset.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفّر'**
+  String get swReset;
+
+  /// No description provided for @swLap.
+  ///
+  /// In ar, this message translates to:
+  /// **'لفّة'**
+  String get swLap;
+
+  /// No description provided for @swLapN.
+  ///
+  /// In ar, this message translates to:
+  /// **'لفّة {n}'**
+  String swLapN(int n);
+
+  /// No description provided for @ivWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'العمل'**
+  String get ivWork;
+
+  /// No description provided for @ivRest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستراحة'**
+  String get ivRest;
+
+  /// No description provided for @ivRounds.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدورات'**
+  String get ivRounds;
+
+  /// No description provided for @ivTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة كاملة: {time}'**
+  String ivTotal(String time);
+
+  /// No description provided for @ivRoundOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدورة {round} من {rounds}'**
+  String ivRoundOf(int round, int rounds);
+
+  /// No description provided for @ivPhaseWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمل'**
+  String get ivPhaseWork;
+
+  /// No description provided for @ivPhaseRest.
+  ///
+  /// In ar, this message translates to:
+  /// **'استراحة'**
+  String get ivPhaseRest;
+
+  /// No description provided for @ivDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى التمرين'**
+  String get ivDone;
+
+  /// No description provided for @ivStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنهِ'**
+  String get ivStop;
+
+  /// No description provided for @ivCueRest.
+  ///
+  /// In ar, this message translates to:
+  /// **'استراحة'**
+  String get ivCueRest;
+
+  /// No description provided for @ivCueRestBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'استراحة {time} قبل الدورة {round}'**
+  String ivCueRestBody(String time, int round);
+
+  /// No description provided for @ivCueWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدورة {round}'**
+  String ivCueWork(int round);
+
+  /// No description provided for @ivCueWorkBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ: {time}'**
+  String ivCueWorkBody(String time);
+
+  /// No description provided for @ivCueDoneBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{rounds, plural, =1{أتممت دورة واحدة} =2{أتممت دورتين} few{أتممت {rounds} دورات} other{أتممت {rounds} دورة}}'**
+  String ivCueDoneBody(int rounds);
+
+  /// No description provided for @ivScreenOffHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصلك تنبيه عند كل تبديل ولو أطفأت الشاشة.'**
+  String get ivScreenOffHint;
 }
 
 class _AppLocalizationsDelegate

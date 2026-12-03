@@ -56,6 +56,15 @@ class FakeAlarmScheduler implements AlarmScheduler {
   @override
   Future<bool> canRingFullScreen() async => fullScreen;
 
+  /// Interval timer cues currently set.
+  List<({DateTime at, String title, String body})> cues = const [];
+
+  @override
+  Future<void> scheduleCues(List<({DateTime at, String title, String body})> c) async => cues = c;
+
+  @override
+  Future<void> cancelCues() async => cues = const [];
+
   @override
   Future<void> openFullScreenSettings() async => fullScreenSettingsOpened++;
 

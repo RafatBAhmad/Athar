@@ -139,6 +139,7 @@ class _QuickAccess extends StatelessWidget {
         item(Icons.auto_stories_outlined, l.adhkarLibrary, '/adhkar'),
         item(Icons.radio_button_checked_rounded, l.tasbih, '/tasbih'),
         item(Icons.calendar_month_outlined, l.hijriCalendar, '/hijri'),
+        item(Icons.alarm_rounded, l.clockTools, '/clock'),
       ]),
     );
   }

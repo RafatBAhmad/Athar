@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:isolate';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +14,7 @@ import '../data/repositories/event_store.dart';
 import '../data/repositories/places.dart';
 import '../data/repositories/settings_repository.dart';
 import '../domain/alarms/alarm_plan.dart';
+import '../domain/alarms/clock.dart';
 import '../domain/awrad/wird.dart';
 import '../domain/events/act_event.dart';
 import '../domain/memorization/page_memory.dart';
@@ -249,6 +251,36 @@ class PrayerAlarmsNotifier extends Notifier<Map<PrayerName, PrayerAlarm>> {
 
 final prayerAlarmsProvider =
     NotifierProvider<PrayerAlarmsNotifier, Map<PrayerName, PrayerAlarm>>(PrayerAlarmsNotifier.new);
+
+/// Alarms at times the user chose.
+class ClockAlarmsNotifier extends Notifier<List<ClockAlarm>> {
+  @override
+  List<ClockAlarm> build() => [
+        for (final s in ref.watch(settingsRepositoryProvider).clockAlarms) ?_decode(s),
+      ];
+
+  static ClockAlarm? _decode(String s) {
+    try {
+      return ClockAlarm.fromJson((jsonDecode(s) as Map).cast());
+    } on Object {
+      return null;
+    }
+  }
+
+  Future<void> save(ClockAlarm a) => _store([
+        for (final x in state) x.id == a.id ? a : x,
+        if (!state.any((x) => x.id == a.id)) a,
+      ]);
+
+  Future<void> remove(String id) => _store([for (final x in state) if (x.id != id) x]);
+
+  Future<void> _store(List<ClockAlarm> list) async {
+    state = list;
+    await ref.read(settingsRepositoryProvider).setClockAlarms([for (final a in list) jsonEncode(a.toJson())]);
+  }
+}
+
+final clockAlarmsProvider = NotifierProvider<ClockAlarmsNotifier, List<ClockAlarm>>(ClockAlarmsNotifier.new);
 
 /// Whether a reminder for the adhkar comes after each prayer.
 class AfterPrayerReminderNotifier extends Notifier<bool> {

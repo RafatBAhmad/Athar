@@ -13,6 +13,7 @@ import '../features/awrad/awrad_screen.dart';
 import '../features/books/benefit_review_screen.dart';
 import '../features/books/books_screen.dart';
 import '../features/books/circles_screen.dart';
+import '../features/clock/clock_screen.dart';
 import '../features/alarms/wird_focus_screen.dart';
 import '../features/insights/insights_screen.dart';
 import '../features/mushaf/mushaf_map_screen.dart';
@@ -74,6 +75,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/adhkar', builder: (_, _) => const AdhkarLibraryScreen()),
       GoRoute(path: '/tasbih', builder: (_, _) => const TasbihScreen()),
+      GoRoute(path: '/clock', builder: (_, _) => const ClockScreen()),
       GoRoute(path: '/hijri', builder: (_, _) => const HijriCalendarScreen()),
       GoRoute(path: '/settings/reading', builder: (_, _) => const ReadingSettingsScreen()),
       GoRoute(path: '/settings/prayer-alarms', builder: (_, _) => const PrayerAlarmsScreen()),

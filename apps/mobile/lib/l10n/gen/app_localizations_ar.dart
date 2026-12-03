@@ -1976,4 +1976,143 @@ class AppLocalizationsAr extends AppLocalizations {
   String ringsAt(String time) {
     return 'يرنّ $time';
   }
+
+  @override
+  String get clockTools => 'المنبّه والمؤقت';
+
+  @override
+  String get tabAlarms => 'المنبّه';
+
+  @override
+  String get tabStopwatch => 'ساعة الإيقاف';
+
+  @override
+  String get tabIntervals => 'مؤقت التمارين';
+
+  @override
+  String get clockAlarmDefault => 'منبّه';
+
+  @override
+  String clockAlarmBody(String time) {
+    return 'الساعة $time';
+  }
+
+  @override
+  String get newAlarm => 'منبّه جديد';
+
+  @override
+  String get editAlarm => 'تعديل المنبّه';
+
+  @override
+  String get alarmLabel => 'اسم المنبّه (اختياري)';
+
+  @override
+  String get alarmOnce => 'مرة واحدة';
+
+  @override
+  String get alarmRepeats => 'يتكرر';
+
+  @override
+  String get everyDay => 'كل يوم';
+
+  @override
+  String get deleteAlarm => 'احذف المنبّه';
+
+  @override
+  String get noClockAlarms =>
+      'لا منبّهات بعد. أضف منبّهاً لأي ساعة تريدها، مرة واحدة أو في أيام تختارها.';
+
+  @override
+  String get ringsToday => 'اليوم';
+
+  @override
+  String get ringsTomorrow => 'غداً';
+
+  @override
+  String get alarmOffLabel => 'متوقف';
+
+  @override
+  String get swStart => 'ابدأ';
+
+  @override
+  String get swPause => 'أوقف';
+
+  @override
+  String get swResume => 'تابع';
+
+  @override
+  String get swReset => 'صفّر';
+
+  @override
+  String get swLap => 'لفّة';
+
+  @override
+  String swLapN(int n) {
+    return 'لفّة $n';
+  }
+
+  @override
+  String get ivWork => 'العمل';
+
+  @override
+  String get ivRest => 'الاستراحة';
+
+  @override
+  String get ivRounds => 'الدورات';
+
+  @override
+  String ivTotal(String time) {
+    return 'المدة كاملة: $time';
+  }
+
+  @override
+  String ivRoundOf(int round, int rounds) {
+    return 'الدورة $round من $rounds';
+  }
+
+  @override
+  String get ivPhaseWork => 'عمل';
+
+  @override
+  String get ivPhaseRest => 'استراحة';
+
+  @override
+  String get ivDone => 'انتهى التمرين';
+
+  @override
+  String get ivStop => 'أنهِ';
+
+  @override
+  String get ivCueRest => 'استراحة';
+
+  @override
+  String ivCueRestBody(String time, int round) {
+    return 'استراحة $time قبل الدورة $round';
+  }
+
+  @override
+  String ivCueWork(int round) {
+    return 'الدورة $round';
+  }
+
+  @override
+  String ivCueWorkBody(String time) {
+    return 'ابدأ: $time';
+  }
+
+  @override
+  String ivCueDoneBody(int rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rounds,
+      locale: localeName,
+      other: 'أتممت $rounds دورة',
+      few: 'أتممت $rounds دورات',
+      two: 'أتممت دورتين',
+      one: 'أتممت دورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ivScreenOffHint => 'يصلك تنبيه عند كل تبديل ولو أطفأت الشاشة.';
 }

@@ -66,6 +66,11 @@ abstract interface class AlarmScheduler {
   /// Opens the system page where the user allows full-screen alarms.
   Future<void> openFullScreenSettings();
 
+  /// Sounds at each change of an interval timer, so it is heard with the
+  /// screen off. Replaces any cues already set.
+  Future<void> scheduleCues(List<({DateTime at, String title, String body})> cues);
+  Future<void> cancelCues();
+
   /// Replaces every scheduled reminder with [alarms] (snoozes are kept).
   Future<void> replaceAll(List<PlannedAlarm> alarms, String Function(PlannedAlarm) bodyFor);
 
@@ -191,6 +196,47 @@ class LocalNotificationsScheduler implements AlarmScheduler {
     for (final a in alarms) {
       final payload = AlarmPayload(wirdId: a.wird.id, title: a.wird.title, body: bodyFor(a), style: a.style);
       await _schedule(a.id, a.at, payload);
+    }
+  }
+
+  /// Interval timer cues use ids from here, apart from reminders and snoozes.
+  static const _cueBase = 2000000000;
+  static const _maxCues = 60;
+
+  @override
+  Future<void> scheduleCues(List<({DateTime at, String title, String body})> cues) async {
+    await cancelCues();
+    for (final (i, c) in cues.take(_maxCues).indexed) {
+      await _plugin.zonedSchedule(
+        id: _cueBase + i,
+        scheduledDate: tz.TZDateTime.from(c.at.toUtc(), tz.UTC),
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'interval_timer',
+            'المؤقت',
+            channelDescription: 'تنبيه عند كل تبديل بين العمل والاستراحة',
+            importance: Importance.max,
+            priority: Priority.max,
+            category: AndroidNotificationCategory.alarm,
+            audioAttributesUsage: AudioAttributesUsage.alarm,
+            timeoutAfter: 15000,
+          ),
+          iOS: DarwinNotificationDetails(presentSound: true, interruptionLevel: InterruptionLevel.timeSensitive),
+        ),
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        title: c.title,
+        body: c.body,
+      );
+    }
+  }
+
+  @override
+  Future<void> cancelCues() async {
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      if (p.id >= _cueBase) await _plugin.cancel(id: p.id);
+    }
+    for (var i = 0; i < _maxCues; i++) {
+      await _plugin.cancel(id: _cueBase + i);
     }
   }
 

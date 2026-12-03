@@ -132,6 +132,12 @@ class SettingsRepository {
   List<String> get prayerAlarms => _prefs.getStringList(_kPrayerAlarms) ?? const [];
   Future<void> setPrayerAlarms(List<String> alarms) => _prefs.setStringList(_kPrayerAlarms, alarms);
 
+  static const _kClockAlarms = 'clock.alarms';
+
+  /// Alarms at times the user chose, each as JSON.
+  List<String> get clockAlarms => _prefs.getStringList(_kClockAlarms) ?? const [];
+  Future<void> setClockAlarms(List<String> alarms) => _prefs.setStringList(_kClockAlarms, alarms);
+
   static const _kAfterPrayer = 'prayer.afterReminder';
 
   /// Whether a reminder to read the adhkar comes after each prayer.
@@ -154,7 +160,7 @@ class SettingsRepository {
   static const _backupInts = {_kMemoDir, _kMemoPerDay, _kHijriOffset};
   static const _backupStrings = {_kPlace, _kMethod, _kMadhab, _kName, _kTheme, _kReadSpacing};
   static const _backupBools = {_kGps, _kReadTashkeel, _kAfterPrayer};
-  static const _backupStringLists = {_kFavorites, _kCircleLinks, _kPrayerAlarms};
+  static const _backupStringLists = {_kFavorites, _kCircleLinks, _kPrayerAlarms, _kClockAlarms};
 
   Map<String, Object> exportForBackup() => {
         for (final k in {..._backupDoubles, ..._backupInts, ..._backupStrings, ..._backupBools, ..._backupStringLists})

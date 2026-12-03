@@ -1923,4 +1923,142 @@ class AppLocalizationsEn extends AppLocalizations {
   String ringsAt(String time) {
     return 'Rings at $time';
   }
+
+  @override
+  String get clockTools => 'Alarm and timer';
+
+  @override
+  String get tabAlarms => 'Alarms';
+
+  @override
+  String get tabStopwatch => 'Stopwatch';
+
+  @override
+  String get tabIntervals => 'Interval timer';
+
+  @override
+  String get clockAlarmDefault => 'Alarm';
+
+  @override
+  String clockAlarmBody(String time) {
+    return 'It is $time';
+  }
+
+  @override
+  String get newAlarm => 'New alarm';
+
+  @override
+  String get editAlarm => 'Edit alarm';
+
+  @override
+  String get alarmLabel => 'Alarm name (optional)';
+
+  @override
+  String get alarmOnce => 'Once';
+
+  @override
+  String get alarmRepeats => 'Repeats';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get deleteAlarm => 'Delete alarm';
+
+  @override
+  String get noClockAlarms =>
+      'No alarms yet. Add one for any time, once or on the days you choose.';
+
+  @override
+  String get ringsToday => 'Today';
+
+  @override
+  String get ringsTomorrow => 'Tomorrow';
+
+  @override
+  String get alarmOffLabel => 'Off';
+
+  @override
+  String get swStart => 'Start';
+
+  @override
+  String get swPause => 'Pause';
+
+  @override
+  String get swResume => 'Resume';
+
+  @override
+  String get swReset => 'Reset';
+
+  @override
+  String get swLap => 'Lap';
+
+  @override
+  String swLapN(int n) {
+    return 'Lap $n';
+  }
+
+  @override
+  String get ivWork => 'Work';
+
+  @override
+  String get ivRest => 'Rest';
+
+  @override
+  String get ivRounds => 'Rounds';
+
+  @override
+  String ivTotal(String time) {
+    return 'Total: $time';
+  }
+
+  @override
+  String ivRoundOf(int round, int rounds) {
+    return 'Round $round of $rounds';
+  }
+
+  @override
+  String get ivPhaseWork => 'Work';
+
+  @override
+  String get ivPhaseRest => 'Rest';
+
+  @override
+  String get ivDone => 'Workout done';
+
+  @override
+  String get ivStop => 'Stop';
+
+  @override
+  String get ivCueRest => 'Rest';
+
+  @override
+  String ivCueRestBody(String time, int round) {
+    return '$time rest before round $round';
+  }
+
+  @override
+  String ivCueWork(int round) {
+    return 'Round $round';
+  }
+
+  @override
+  String ivCueWorkBody(String time) {
+    return 'Go: $time';
+  }
+
+  @override
+  String ivCueDoneBody(int rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rounds,
+      locale: localeName,
+      other: '$rounds rounds done',
+      one: '1 round done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ivScreenOffHint =>
+      'You get a cue at each change even with the screen off.';
 }

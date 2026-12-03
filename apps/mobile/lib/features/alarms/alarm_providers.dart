@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../data/alarms/alarm_service.dart';
 import '../../domain/alarms/alarm_plan.dart';
+import '../../domain/alarms/clock.dart';
 import '../../domain/awrad/wird.dart';
 import '../../domain/prayer/prayer_times.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -35,10 +36,31 @@ final alarmAwradProvider = Provider<List<Wird>?>((ref) {
   ];
 });
 
-/// What a reminder says: a prayer alarm set before the adhan says how long is left.
-String alarmBodyFor(AppLocalizations l, Wird w) => isPrayerAlarm(w.id) && w.anchor.offsetMinutes < 0
-    ? l.prayerAlarmSoon(-w.anchor.offsetMinutes, w.title)
-    : l.alarmBody(w.title);
+/// e.g. "5:30", or "17:05" past noon: alarms set by the clock show 24 hours.
+String clockTime(int hour, int minute) => '$hour:${minute.toString().padLeft(2, '0')}';
+
+/// The user's clock alarms, shaped as awrad for reminders and the call screen.
+final clockAlarmWirdsProvider = Provider<Map<String, Wird>>((ref) {
+  final l = lookupAppLocalizations(const Locale('ar'));
+  return {
+    for (final a in ref.watch(clockAlarmsProvider))
+      a.id: clockAlarmWird(a, title: l.clockAlarmDefault, time: clockTime(a.hour, a.minute)),
+  };
+});
+
+/// Anything that can ring, by id: for the call screen.
+final ringableProvider = Provider<List<Wird>>((ref) => [
+      ...?ref.watch(alarmAwradProvider),
+      ...ref.watch(clockAlarmWirdsProvider).values,
+    ]);
+
+/// What a reminder says: a prayer alarm set before the adhan says how long
+/// is left; a clock alarm says the time.
+String alarmBodyFor(AppLocalizations l, Wird w) => isClockAlarm(w.id)
+    ? l.clockAlarmBody(w.detail)
+    : isPrayerAlarm(w.id) && w.anchor.offsetMinutes < 0
+        ? l.prayerAlarmSoon(-w.anchor.offsetMinutes, w.title)
+        : l.alarmBody(w.title);
 
 /// Keeps the scheduled reminders in step with the awrad, the prayer
 /// settings and what has already been done. Watched by the home shell.
@@ -51,13 +73,16 @@ final alarmSyncProvider = Provider<void>((ref) {
   final now = ref.read(clockProvider)();
   final calc = PrayerCalculator(settings);
   final l = lookupAppLocalizations(const Locale('ar'));
-  final plan = planAlarms(
+  final clocks = ref.watch(clockAlarmWirdsProvider);
+  final clockPlan = planClockAlarms(ref.watch(clockAlarmsProvider), now, wirdOf: (a) => clocks[a.id]!);
+  final awradPlan = planAlarms(
     awrad: awrad,
     days: [today, calc.compute(today.date.addDays(1)), calc.compute(today.date.addDays(2))],
     now: now,
     done: completedByDay(events),
   );
-  final signature = plan.map((a) => '${a.id}@${a.at.millisecondsSinceEpoch}:${a.style.name}').join(',');
+  final plan = ([...awradPlan, ...clockPlan]..sort((a, b) => a.at.compareTo(b.at))).take(maxPendingAlarms).toList();
+  final signature = plan.map((a) => '${a.id}@${a.at.millisecondsSinceEpoch}:${a.style.name}:${a.wird.title}').join(',');
   final last = ref.read(_lastSignature);
   if (signature == last.value) return;
   last.value = signature;
@@ -92,6 +117,6 @@ Future<bool> setAfterPrayerReminder(WidgetRef ref, bool on) async {
 String routeForAlarm(AlarmPayload p, AlarmAction action) {
   if (isAfterPrayerReminder(p.wirdId)) return '/adhkar/prayer';
   if (p.style == AlarmStyle.call && action == AlarmAction.opened) return '/call/${p.wirdId}';
-  // A prayer alarm has no wird to open: it leads to the day.
-  return isPrayerAlarm(p.wirdId) ? '/today' : '/wird/${p.wirdId}';
+  // A prayer or clock alarm has no wird to open: it leads to the day.
+  return isPrayerAlarm(p.wirdId) || isClockAlarm(p.wirdId) ? '/today' : '/wird/${p.wirdId}';
 }
