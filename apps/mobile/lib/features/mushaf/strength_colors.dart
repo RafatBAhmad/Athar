@@ -11,9 +11,9 @@ abstract final class StrengthColors {
   /// An unmemorized page: a faint cell that suits either theme.
   static Color get empty => AppColors.text.withValues(alpha: 0.06);
 
-  /// Maps recall probability (0.6–1) onto ember → copper → glow.
-  static Color forRecall(double r) {
-    final t = ((r - 0.6) / 0.4).clamp(0.0, 1.0);
+  /// Maps firmness (0–1, see [PageMemory.firmness]) onto ember → copper → glow.
+  static Color forFirmness(double f) {
+    final t = f.clamp(0.0, 1.0);
     return t < 0.5
         ? Color.lerp(ember, copper, t * 2)!
         : Color.lerp(copper, AppColors.glow, (t - 0.5) * 2)!;

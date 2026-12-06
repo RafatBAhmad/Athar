@@ -346,8 +346,8 @@ class _ActionBar extends ConsumerWidget {
                   onPressed: () => context.push('/recite/$page'),
                 ),
                 const SizedBox(width: 4),
-                Text('${(memory.retrievability(now) * 100).round()}%',
-                    style: AppText.body(12.5, color: StrengthColors.forRecall(memory.retrievability(now).clamp(0.85, 1)))),
+                Text('${(memory.firmness(now) * 100).round()}%',
+                    style: AppText.body(12.5, color: StrengthColors.forFirmness(memory.firmness(now)))),
               ]),
               const SizedBox(height: 8),
               Row(children: [

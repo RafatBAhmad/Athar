@@ -150,14 +150,14 @@ class _PageSheet extends ConsumerWidget {
             if (m != null) ...[
               Row(children: [
                 Expanded(child: Text(l.strength, style: AppText.muted(13))),
-                Text('${(m.retrievability(now) * 100).round()}%',
-                    style: AppText.display(22, color: StrengthColors.forRecall(m.retrievability(now).clamp(0.85, 1)))),
+                Text('${(m.firmness(now) * 100).round()}%',
+                    style: AppText.display(22, color: StrengthColors.forFirmness(m.firmness(now)))),
               ]),
               const SizedBox(height: 6),
               ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: LinearProgressIndicator(
-                  value: m.retrievability(now),
+                  value: m.firmness(now),
                   minHeight: 7,
                   backgroundColor: AppColors.panel2,
                   color: AppColors.dawn,

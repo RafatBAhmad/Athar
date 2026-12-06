@@ -60,6 +60,26 @@ class PageMemory {
 
   bool isDue(DateTime now) => !now.isBefore(dueAt);
 
+  /// How firm the page is, 0–1, as shown to the user: the interval it has
+  /// earned (on a log scale up to the longest, sixty days), weighted by the
+  /// last grade, and fading as recall drops. Unlike [retrievability], it
+  /// does not jump to 100% after every review: a page recited with
+  /// difficulty stays visibly weaker than one recited perfectly.
+  double firmness(DateTime now) {
+    final span = math.log(1 + math.min(stabilityDays, firmDays)) / math.log(1 + firmDays);
+    final grade = switch (lastGrade) {
+      ReviewGrade.again => 0.4,
+      ReviewGrade.hard => 0.7,
+      ReviewGrade.good => 0.9,
+      ReviewGrade.easy => 1.0,
+      null => knownBefore ? 0.85 : 0.8,
+    };
+    return (grade * (0.35 + 0.65 * span) * retrievability(now)).clamp(0.0, 1.0);
+  }
+
+  /// The interval at which a page counts as fully firm.
+  static const firmDays = 60.0;
+
   /// Pages memorized within [days] are in near review (مراجعة قريبة).
   bool isRecent(DateTime now, {int days = 30}) =>
       !knownBefore && now.difference(memorizedAt).inDays < days;
@@ -87,7 +107,9 @@ class MemoryModel {
     // Reviewing a page that was closer to forgotten strengthens it more.
     final s = switch (grade) {
       ReviewGrade.again => math.max(minStabilityDays, m.stabilityDays * 0.3),
-      ReviewGrade.hard => m.stabilityDays * 1.2,
+      // A hard review means the page was weaker than thought: it comes back
+      // sooner, though not as soon as a forgotten one.
+      ReviewGrade.hard => math.max(minStabilityDays, m.stabilityDays * 0.7),
       ReviewGrade.good => m.stabilityDays * (1.8 + 1.2 * (1 - r)),
       ReviewGrade.easy => m.stabilityDays * (2.5 + 1.5 * (1 - r)),
     };

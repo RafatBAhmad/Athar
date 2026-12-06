@@ -184,4 +184,22 @@ void main() {
     }
     expect(m.stabilityDays, 60);
   });
+
+  test('firmness tells a hard review from an easy one, unlike recall', () {
+    const model = MemoryModel();
+    final m = PageMemory(page: 5, stabilityDays: 10, lastReviewed: t0, memorizedAt: t0, knownBefore: true);
+    final at = t0.add(const Duration(days: 10));
+    final hard = model.review(m, ReviewGrade.hard, at);
+    final easy = model.review(m, ReviewGrade.easy, at);
+    // Both are recalled for certain right after the review...
+    expect(hard.retrievability(at), 1);
+    expect(easy.retrievability(at), 1);
+    // ...but the hard one is weaker and comes back sooner.
+    expect(hard.firmness(at), lessThan(0.7));
+    expect(easy.firmness(at), greaterThan(0.85));
+    expect(hard.dueAt.isBefore(m.dueAt.add(const Duration(days: 10))), isTrue);
+    expect(hard.stabilityDays, lessThan(m.stabilityDays));
+    // A page fades as its review falls due.
+    expect(easy.firmness(easy.dueAt.add(const Duration(days: 30))), lessThan(easy.firmness(at)));
+  });
 }

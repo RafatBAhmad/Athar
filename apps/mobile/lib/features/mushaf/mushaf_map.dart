@@ -107,9 +107,9 @@ class _MapPainter extends CustomPainter {
         final rr = RRect.fromRectAndRadius(r, radius);
         final m = memory[page];
         if (m != null) {
-          final recall = m.retrievability(now);
-          final color = StrengthColors.forRecall(recall);
-          if (recall > 0.95) {
+          final firm = m.firmness(now);
+          final color = StrengthColors.forFirmness(firm);
+          if (firm > 0.85) {
             canvas.drawRRect(rr, glow..color = AppColors.glow.withValues(alpha: 0.45));
           }
           canvas.drawRRect(rr, fill..color = color);
