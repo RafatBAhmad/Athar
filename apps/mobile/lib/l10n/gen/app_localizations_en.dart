@@ -714,11 +714,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'New memorization continues from the first page you have not memorized from this end';
 
   @override
-  String newStartsAt(int page) {
-    return 'Your new memorization continues at page $page: it moves on from An-Nas or from Al-Fatiha';
-  }
-
-  @override
   String get knewPageBefore => 'I already know this page';
 
   @override

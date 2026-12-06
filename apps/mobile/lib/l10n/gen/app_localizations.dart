@@ -1220,12 +1220,6 @@ abstract class AppLocalizations {
   /// **'يبدأ الحفظ الجديد من أول صفحة لم تحفظها من هذا الطرف'**
   String get planDirectionHint;
 
-  /// No description provided for @newStartsAt.
-  ///
-  /// In ar, this message translates to:
-  /// **'حفظك الجديد يبدأ من الصفحة {page}، فالحفظ يمضي من الناس أو من الفاتحة'**
-  String newStartsAt(int page);
-
   /// No description provided for @knewPageBefore.
   ///
   /// In ar, this message translates to:

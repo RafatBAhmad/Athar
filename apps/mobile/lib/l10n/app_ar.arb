@@ -424,14 +424,6 @@
   "onbMemoMoreHint": "سجّل ما تحفظه جزءاً جزءاً من خريطة المصحف",
   "onbFinish": "ابدأ رحلتك",
   "planDirectionHint": "يبدأ الحفظ الجديد من أول صفحة لم تحفظها من هذا الطرف",
-  "newStartsAt": "حفظك الجديد يبدأ من الصفحة {page}، فالحفظ يمضي من الناس أو من الفاتحة",
-  "@newStartsAt": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      }
-    }
-  },
   "knewPageBefore": "أحفظ هذه الصفحة من قبل",
   "onbMemoDirTitle": "من أين تبدأ الحفظ؟",
   "onbFromNas": "من سورة الناس",

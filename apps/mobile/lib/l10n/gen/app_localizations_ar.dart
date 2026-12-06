@@ -731,11 +731,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'يبدأ الحفظ الجديد من أول صفحة لم تحفظها من هذا الطرف';
 
   @override
-  String newStartsAt(int page) {
-    return 'حفظك الجديد يبدأ من الصفحة $page، فالحفظ يمضي من الناس أو من الفاتحة';
-  }
-
-  @override
   String get knewPageBefore => 'أحفظ هذه الصفحة من قبل';
 
   @override

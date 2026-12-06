@@ -187,7 +187,6 @@
   "onbMemoMoreHint": "Record what you know juz by juz on the mushaf map",
   "onbFinish": "Start",
   "planDirectionHint": "New memorization continues from the first page you have not memorized from this end",
-  "newStartsAt": "Your new memorization continues at page {page}: it moves on from An-Nas or from Al-Fatiha",
   "knewPageBefore": "I already know this page",
   "onbMemoDirTitle": "Where do you start memorizing?",
   "onbFromNas": "From An-Nas",

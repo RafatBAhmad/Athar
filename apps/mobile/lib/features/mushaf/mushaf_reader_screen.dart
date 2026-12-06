@@ -311,8 +311,8 @@ class _ActionBar extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final all = ref.watch(pageMemoryProvider).value ?? const <int, PageMemory>{};
     final memory = all[page];
-    final next = nextNewPage(all, ref.watch(memorizationSettingsProvider).direction);
     final now = ref.watch(clockProvider)();
+    final chosen = memory?.gradeInSitting(now.toUtc());
     final actions = ref.read(memorizationActionsProvider);
     final messenger = ScaffoldMessenger.of(context);
 
@@ -332,27 +332,10 @@ class _ActionBar extends ConsumerWidget {
         color: AppColors.panel,
         border: Border(top: BorderSide(color: AppColors.line)),
       ),
-      child: memory == null && page == next
+      // Any page can be memorized now, whatever the plan suggests next, or
+      // recorded as known from before.
+      child: memory == null
           ? _MemorizeNew(page: page)
-          : memory == null
-          // New memorization only moves on from An-Nas or Al-Fatiha, so a page
-          // elsewhere can only be recorded as already known.
-          ? Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(l.newStartsAt(next!), // this page is unmemorized, so next exists
-                  textAlign: TextAlign.center, style: AppText.muted(12.5)),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                icon: const Icon(Icons.history_edu_rounded),
-                label: Text(l.knewPageBefore),
-                onPressed: () async {
-                  HapticFeedback.mediumImpact();
-                  await actions.recordKnown([page], PriorStrength.medium);
-                  messenger
-                    ..hideCurrentSnackBar()
-                    ..showSnackBar(SnackBar(content: Text(l.memorizedLogged)));
-                },
-              ),
-            ])
           : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
                 Expanded(child: Text(l.howWasReview, style: AppText.muted(12.5))),
@@ -375,7 +358,9 @@ class _ActionBar extends ConsumerWidget {
                   (ReviewGrade.easy, l.gradeEasy),
                 ]) ...[
                   Expanded(
-                    child: g == ReviewGrade.good
+                    // The grade given in this sitting shows as chosen; tapping
+                    // another replaces it.
+                    child: g == chosen
                         ? FilledButton(style: _compact, onPressed: () => review(g), child: _label(label))
                         : OutlinedButton(style: _compact, onPressed: () => review(g), child: _label(label)),
                   ),
@@ -443,6 +428,18 @@ class _MemorizeNewState extends ConsumerState<_MemorizeNew> {
           messenger
             ..hideCurrentSnackBar()
             ..showSnackBar(SnackBar(content: Text(n > 0 ? l.memorizedAfter(n) : l.memorizedLogged)));
+        },
+      ),
+      TextButton.icon(
+        icon: const Icon(Icons.history_edu_rounded, size: 18),
+        label: Text(l.knewPageBefore),
+        onPressed: () async {
+          HapticFeedback.mediumImpact();
+          await ref.read(memorizationActionsProvider).recordKnown([widget.page], PriorStrength.medium);
+          await ref.read(sharedPreferencesProvider).remove(_key);
+          messenger
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(l.memorizedLogged)));
         },
       ),
     ]);

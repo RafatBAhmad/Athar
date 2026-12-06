@@ -32,17 +32,44 @@ void main() {
     await app.dispose(tester);
   });
 
-  testWidgets('a page off the plan can only be recorded as known', (tester) async {
+  testWidgets('any page can be memorized now or recorded as known, off the plan', (tester) async {
     final app = await pumpAthar(tester, now: now);
     push(tester, '/page/300');
     await tester.pumpAndSettle();
+    await tester.tap(find.text('حفظتها اليوم'));
+    await tester.pumpAndSettle();
+    final events = (await tester.runAsync(() => app.events()))!;
+    expect([for (final e in events) if (e.payload case PageMemorized(:final page, :final stabilityDays)) (page, stabilityDays)],
+        [(300, null)]);
+    expect(find.text('جيدة'), findsOneWidget); // now reviewable
 
-    expect(find.text('حفظتها اليوم'), findsNothing);
-    expect(find.textContaining('يبدأ من الصفحة 604'), findsOneWidget);
+    push(tester, '/page/301');
+    await tester.pumpAndSettle();
     await tester.tap(find.text('أحفظ هذه الصفحة من قبل'));
     await tester.pumpAndSettle();
-    expect(await app.eventTypes(tester), [PageMemorized.kType]);
-    expect(find.text('جيدة'), findsOneWidget); // now reviewable
+    expect(await app.eventTypes(tester), [PageMemorized.kType, PageMemorized.kType]);
+    expect(find.text('جيدة'), findsOneWidget);
+    await app.dispose(tester);
+  });
+
+  testWidgets('the grade given shows as chosen, and another replaces it', (tester) async {
+    final app = await pumpAthar(tester, now: now);
+    push(tester, '/page/300');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('أحفظ هذه الصفحة من قبل'));
+    await tester.pumpAndSettle();
+    Finder chosen(String label) => find.ancestor(of: find.text(label), matching: find.byType(FilledButton));
+    expect(chosen('جيدة'), findsNothing);
+
+    await tester.tap(find.text('جيدة'));
+    await tester.pumpAndSettle();
+    expect(chosen('جيدة'), findsOneWidget);
+    await tester.tap(find.text('متقنة'));
+    await tester.pumpAndSettle();
+    expect(chosen('متقنة'), findsOneWidget);
+    expect(chosen('جيدة'), findsNothing);
+    // Known for 10 days, then one easy review (×2.5), not good and easy stacked.
+    expect(find.text('سُجّلت المراجعة. القادمة بعد 25 يوماً'), findsOneWidget);
     await app.dispose(tester);
   });
 

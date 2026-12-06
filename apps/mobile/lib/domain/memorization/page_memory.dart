@@ -14,6 +14,8 @@ class PageMemory {
     this.lapses = 0,
     this.knownBefore = false,
     this.repetitions,
+    this.lastGrade,
+    this.beforeLastReview,
   });
 
   final int page;
@@ -31,6 +33,16 @@ class PageMemory {
 
   /// Times the page was repeated while it was memorized, if counted.
   final int? repetitions;
+
+  /// The grade of the latest review, and the state just before it, so a
+  /// second grade in the same sitting replaces the first instead of
+  /// stacking on it.
+  final ReviewGrade? lastGrade;
+  final PageMemory? beforeLastReview;
+
+  /// The grade given in the current sitting, if any.
+  ReviewGrade? gradeInSitting(DateTime now) =>
+      lastGrade != null && now.difference(lastReviewed) < MemoryModel.sitting ? lastGrade : null;
 
   static const _factor = 19 / 81;
   static const _decay = -0.5;
@@ -55,13 +67,22 @@ class PageMemory {
 
 /// Turns page events into memory states. Pure: same events, same result.
 class MemoryModel {
-  const MemoryModel({this.initialStabilityDays = 1, this.minStabilityDays = 0.5});
+  const MemoryModel({this.initialStabilityDays = 1, this.minStabilityDays = 0.5, this.maxStabilityDays = 60});
 
   final double initialStabilityDays;
   final double minStabilityDays;
 
+  /// No page goes longer than this between reviews, however firm.
+  final double maxStabilityDays;
+
+  /// Grades of one page this close together are one review: the last
+  /// grade stands, as if the user changed their mind.
+  static const sitting = Duration(hours: 12);
+
   /// The state after a review graded [grade] at [at].
   PageMemory review(PageMemory m, ReviewGrade grade, DateTime at) {
+    final prior = m.beforeLastReview;
+    if (m.gradeInSitting(at) != null && prior != null) m = prior;
     final r = m.retrievability(at);
     // Reviewing a page that was closer to forgotten strengthens it more.
     final s = switch (grade) {
@@ -72,13 +93,15 @@ class MemoryModel {
     };
     return PageMemory(
       page: m.page,
-      stabilityDays: s,
+      stabilityDays: math.min(s, math.max(maxStabilityDays, m.stabilityDays)),
       lastReviewed: at,
       memorizedAt: m.memorizedAt,
       reviews: m.reviews + 1,
       lapses: m.lapses + (grade == ReviewGrade.again ? 1 : 0),
       knownBefore: m.knownBefore,
       repetitions: m.repetitions,
+      lastGrade: grade,
+      beforeLastReview: m,
     );
   }
 

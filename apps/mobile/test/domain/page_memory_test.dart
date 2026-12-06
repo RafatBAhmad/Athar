@@ -143,4 +143,45 @@ void main() {
     expect(MemoryModel.gradeFromMistakes(2), ReviewGrade.hard);
     expect(MemoryModel.gradeFromMistakes(4), ReviewGrade.again);
   });
+
+  test('grades in one sitting replace each other instead of stacking', () {
+    const model = MemoryModel();
+    final m = PageMemory(page: 5, stabilityDays: 10, lastReviewed: t0, memorizedAt: t0);
+    final at = t0.add(const Duration(days: 10));
+    final once = model.review(m, ReviewGrade.easy, at);
+    var tapped = model.review(m, ReviewGrade.good, at);
+    for (var i = 0; i < 4; i++) {
+      tapped = model.review(tapped, ReviewGrade.good, at.add(Duration(minutes: i)));
+    }
+    tapped = model.review(tapped, ReviewGrade.easy, at.add(const Duration(minutes: 5)));
+    expect(tapped.stabilityDays, closeTo(once.stabilityDays, 0.01));
+    expect(tapped.reviews, 1);
+    expect(tapped.gradeInSitting(at.add(const Duration(hours: 1))), ReviewGrade.easy);
+    expect(tapped.gradeInSitting(at.add(const Duration(hours: 13))), isNull);
+
+    // The next day is a new review that builds on it.
+    final later = model.review(tapped, ReviewGrade.good, at.add(const Duration(days: 1)));
+    expect(later.stabilityDays, greaterThan(tapped.stabilityDays));
+    expect(later.reviews, 2);
+  });
+
+  test('the same holds when replaying events', () {
+    final day = t0.add(const Duration(days: 3));
+    final pages = const MemoryModel().replay([
+      ev(const PageMemorized(page: 9, stabilityDays: 10), t0),
+      for (var i = 0; i < 5; i++) ev(const PageReviewed(page: 9, grade: ReviewGrade.good), day.add(Duration(seconds: i))),
+    ]);
+    final single = const MemoryModel()
+        .review(PageMemory(page: 9, stabilityDays: 10, lastReviewed: t0, memorizedAt: t0, knownBefore: true), ReviewGrade.good, day);
+    expect(pages[9]!.stabilityDays, closeTo(single.stabilityDays, 0.01));
+  });
+
+  test('no page goes more than sixty days between reviews', () {
+    const model = MemoryModel();
+    var m = PageMemory(page: 5, stabilityDays: 30, lastReviewed: t0, memorizedAt: t0);
+    for (var i = 1; i <= 6; i++) {
+      m = model.review(m, ReviewGrade.easy, m.dueAt);
+    }
+    expect(m.stabilityDays, 60);
+  });
 }
